@@ -3,8 +3,17 @@
 A Fabric 1.21.11 client built primarily for 2b2t — quiet, fast, and
 well-finished instead of a corny module dump.
 
-**Status: design phase — no client code yet.** The old client's source gets
-ported into the structure below module-by-module once it's dropped in.
+**Status: test-skeleton build.** A minimal Fabric 1.21.11 mod (entrypoints
+only — no GUI or modules yet) builds in GitHub Actions to prove the
+toolchain. The old client's source gets ported into the structure below
+module-by-module once it's dropped in.
+
+**Getting the jar:** open the [Actions tab](../../actions), open the latest
+**build** run, and download the `fable-1.21.11` artifact — inside is
+`fable-0.1.0.jar`. Drop it in your `mods/` folder with Fabric Loader
+≥ 0.20.1 and Fabric API 0.141.7 (+1.21.11) for Minecraft 1.21.11. It should
+load silently (watch for `[Fable]` in `latest.log`); the Right Shift GUI
+does not exist yet.
 
 - 📐 [Design spec](docs/DESIGN.md) — GUI layout (Right Shift), visual system,
   profiles / friends / configs / waypoints, module catalog by category

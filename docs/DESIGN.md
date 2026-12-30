@@ -1,9 +1,10 @@
 # Fable — Design Spec
 
-**Status: Design phase. No client code yet.**
-This document is the blueprint. The old client's source gets ported into this
-structure module-by-module once it's dropped in — nothing here is code, and
-nothing gets built until the source is inventoried (see §9).
+**Status: Scaffold/test-build phase.** A minimal Fabric 1.21.11 mod
+skeleton (entrypoints only, no features) builds via GitHub Actions —
+see §7. Everything in this document beyond that skeleton is still design.
+The old client's source gets ported into this structure module-by-module
+once it's dropped in and inventoried (see §9).
 
 **Target:** Fabric 1.21.11, built primarily for 2b2t (works fine elsewhere).
 **Name:** Fable.
