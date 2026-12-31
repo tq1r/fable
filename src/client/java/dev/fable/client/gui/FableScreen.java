@@ -186,7 +186,7 @@ public class FableScreen extends Screen {
 		return c.title + " 0";
 	}
 
-	private Button addButton(int x, int y, int w, int h, String label, Consumer<Button> onPress) {
+	private Button addButton(int x, int y, int w, int h, String label, Button.OnPress onPress) {
 		Button b = Button.builder(Component.literal(label), onPress).bounds(x, y, w, h).build();
 		this.addRenderableWidget(b);
 		this.widgets.add(b);

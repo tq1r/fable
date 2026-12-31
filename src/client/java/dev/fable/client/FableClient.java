@@ -35,9 +35,9 @@ public class FableClient implements ClientModInitializer {
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (this.openGuiKey.consumeClick()) {
-				if (client.currentScreen instanceof FableScreen) {
+				if (client.screen instanceof FableScreen) {
 					client.setScreen(null);
-				} else if (client.currentScreen == null) {
+				} else if (client.screen == null) {
 					client.setScreen(new FableScreen());
 				}
 			}
