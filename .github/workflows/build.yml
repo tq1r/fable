@@ -24,6 +24,21 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew build
+      - name: verify bundled Fabric API
+        run: |
+          python3 - <<'PY'
+          import glob, json, sys, zipfile
+          jars = [p for p in glob.glob("build/libs/fable-*.jar") if "sources" not in p]
+          assert len(jars) == 1, jars
+          z = zipfile.ZipFile(jars[0])
+          meta = json.loads(z.read("fabric.mod.json"))
+          nested = [n for n in z.namelist() if n.startswith("META-INF/jars/")]
+          print("jar:", jars[0])
+          print("nested:", nested)
+          print("fabric.mod.json jars entry:", meta.get("jars"))
+          ok = any("fabric-api" in n for n in nested) and bool(meta.get("jars"))
+          sys.exit(0 if ok else 1)
+          PY
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:

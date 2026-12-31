@@ -10,10 +10,12 @@ module-by-module once it's dropped in.
 
 **Getting the jar:** open the [Actions tab](../../actions), open the latest
 **build** run, and download the `fable-1.21.11` artifact — inside is
-`fable-0.1.0.jar`. Drop it in your `mods/` folder with Fabric Loader
-≥ 0.20.1 and Fabric API 0.141.7 (+1.21.11) for Minecraft 1.21.11. It should
-load silently (watch for `[Fable]` in `latest.log`); the Right Shift GUI
-does not exist yet.
+`fable-0.1.1.jar`. Drop it **alone** in your `mods/` folder on a
+Minecraft 1.21.11 profile with Fabric Loader ≥ 0.20.1: Fabric API
+0.141.7 (+1.21.11) is bundled inside the Fable jar (Jar-in-Jar), so do
+**not** add a separate `fabric-api` jar (delete any you already have).
+It should load silently (watch for `[Fable]` in `latest.log`); the
+Right Shift GUI does not exist yet.
 
 - 📐 [Design spec](docs/DESIGN.md) — GUI layout (Right Shift), visual system,
   profiles / friends / configs / waypoints, module catalog by category
