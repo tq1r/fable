@@ -27,6 +27,12 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Bundle Fabric API inside the Fable jar (Jar-in-Jar): Loom remaps it into
+	// META-INF/jars/ and adds the "jars" entry to the packaged fabric.mod.json,
+	// so players only drop fable-*.jar in mods/ — no separate Fabric API jar.
+	// (Fabric Loader itself still has to be installed via the launcher.)
+	include "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 
 processResources {
