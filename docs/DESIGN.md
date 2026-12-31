@@ -1,10 +1,14 @@
 # Fable — Design Spec
 
-**Status: GUI shell implemented (v0.2.0).** Right Shift opens the panel:
-sidebar navigation, category tabs, filter box and per-section empty states
-(§3 layout, vanilla widget buttons). Module cards/detail panel, profiles,
-friends and waypoints are next. The old client's source gets ported into
-this structure module-by-module once it's dropped in and inventoried (§9).
+**Status: NanoVG GUI implemented (v0.3.0).** Right Shift opens the panel,
+rendered with NanoVG (LWJGL 3.3.3 GL3, drawn at the front-buffer swap,
+GL state saved/restored, Inter font bundled under SIL OFL) in the §3
+OneClient-style layout: sidebar, header filter/sort, category tabs and a
+4-column card grid driven by a preview catalog (DESIGN §5 names;
+toggle/favorite/filter/sort/scroll work, no gameplay effect yet).
+Real modules, card detail panel, profiles, friends and waypoints are
+next. The old client's source gets ported into this structure
+module-by-module once it's dropped in and inventoried (§9).
 
 **Target:** Fabric 1.21.11, built primarily for 2b2t (works fine elsewhere).
 **Name:** Fable.

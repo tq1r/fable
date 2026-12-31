@@ -21,6 +21,12 @@
 			"dev.fable.client.FableClient"
 		]
 	},
+	"mixins": [
+		{
+			"config": "fable.client.mixins.json",
+			"environment": "client"
+		}
+	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~1.21.11",
