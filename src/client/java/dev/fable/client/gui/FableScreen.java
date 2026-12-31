@@ -384,9 +384,8 @@ public class FableScreen extends Screen {
 		// Panel + sidebar.
 		ui.roundedRect(0.0f, 0.0f, DW, DH, RADIUS, COLOR_PANEL);
 		ui.save();
-		ui.roundedRectPath(0.0f, 0.0f, DW, DH, RADIUS);
-		ui.clip();
-		ui.rect(0.0f, 0.0f, SIDEBAR_W, DH, COLOR_SIDEBAR);
+		ui.scissor(0.0f, 0.0f, SIDEBAR_W, DH);
+		ui.roundedRect(0.0f, 0.0f, SIDEBAR_W + RADIUS, DH, RADIUS, COLOR_SIDEBAR);
 		ui.restore();
 		ui.roundedRectOutline(0.0f, 0.0f, DW, DH, RADIUS, 1.0f, COLOR_BORDER);
 		ui.line(SIDEBAR_W, 12.0f, SIDEBAR_W, DH - 12.0f, 1.0f, COLOR_BORDER);

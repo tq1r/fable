@@ -190,9 +190,21 @@ public final class NanoUi {
 		NanoVG.nvgMoveTo(this.vg, x, y);
 		NanoVG.nvgLineTo(this.vg, right, y);
 		NanoVG.nvgLineTo(this.vg, right, bottom - r);
-		NanoVG.nvgQuadraticBezier(this.vg, right, bottom, right - r, bottom);
+		// Bottom-right corner: quarter arc approximated with segments.
+		for (int i = 1; i <= 6; i++) {
+			double a = (i / 6.0) * Math.PI / 2.0;
+			NanoVG.nvgLineTo(this.vg,
+				(right - r) + (float) Math.cos(a) * r,
+				(bottom - r) + (float) Math.sin(a) * r);
+		}
 		NanoVG.nvgLineTo(this.vg, x + r, bottom);
-		NanoVG.nvgQuadraticBezier(this.vg, x, bottom, x, bottom - r);
+		// Bottom-left corner.
+		for (int i = 1; i <= 6; i++) {
+			double a = Math.PI / 2.0 + (i / 6.0) * Math.PI / 2.0;
+			NanoVG.nvgLineTo(this.vg,
+				(x + r) + (float) Math.cos(a) * r,
+				(bottom - r) + (float) Math.sin(a) * r);
+		}
 		NanoVG.nvgClosePath(this.vg);
 		NanoVG.nvgFillColor(this.vg, color(argb));
 		NanoVG.nvgFill(this.vg);
