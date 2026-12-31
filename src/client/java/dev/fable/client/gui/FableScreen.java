@@ -635,12 +635,9 @@ public class FableScreen extends Screen {
 			ui.roundedRectOutline(x, y, CARD_W, CARD_H, 14.0f, 1.0f, 0xFF55586B);
 		}
 
-		// Name strip, clipped to the card's rounded corners.
-		ui.save();
-		ui.roundedRectPath(x, y, CARD_W, CARD_H, 14.0f);
-		ui.clip();
-		ui.rect(x, y + CARD_H - STRIP_H, CARD_W, STRIP_H, enabled ? COLOR_SALMON : COLOR_STRIP_OFF);
-		ui.restore();
+		// Name strip with the card's bottom corners rounded.
+		ui.roundedBottomRect(x, y + CARD_H - STRIP_H, CARD_W, STRIP_H, 14.0f,
+			enabled ? COLOR_SALMON : COLOR_STRIP_OFF);
 		ui.textMid(NanoUi.FONT_MEDIUM, 16.0f, x + CARD_W / 2.0f, y + CARD_H - STRIP_H / 2.0f + 1.0f,
 			e.name(), enabled ? COLOR_SALMON_TEXT : 0xFFC6C9D4, NanoUi.ALIGN_CENTER);
 

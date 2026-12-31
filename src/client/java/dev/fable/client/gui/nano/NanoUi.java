@@ -180,12 +180,23 @@ public final class NanoUi {
 		NanoVG.nvgIntersectScissor(this.vg, x, y, Math.max(0.0f, w), Math.max(0.0f, h));
 	}
 
-	/** Clip to the current path (call after building a path, before filling). */
-	public void clip() {
-		NanoVG.nvgClip(this.vg);
-	}
-
 	// ------------------------------------------------------------ shapes
+
+	/** Fill a rect whose bottom corners are rounded (top corners square). */
+	public void roundedBottomRect(float x, float y, float w, float h, float r, int argb) {
+		float right = x + w;
+		float bottom = y + h;
+		NanoVG.nvgBeginPath(this.vg);
+		NanoVG.nvgMoveTo(this.vg, x, y);
+		NanoVG.nvgLineTo(this.vg, right, y);
+		NanoVG.nvgLineTo(this.vg, right, bottom - r);
+		NanoVG.nvgQuadraticBezier(this.vg, right, bottom, right - r, bottom);
+		NanoVG.nvgLineTo(this.vg, x + r, bottom);
+		NanoVG.nvgQuadraticBezier(this.vg, x, bottom, x, bottom - r);
+		NanoVG.nvgClosePath(this.vg);
+		NanoVG.nvgFillColor(this.vg, color(argb));
+		NanoVG.nvgFill(this.vg);
+	}
 
 	public void roundedRect(float x, float y, float w, float h, float r, int argb) {
 		NanoVG.nvgBeginPath(this.vg);
