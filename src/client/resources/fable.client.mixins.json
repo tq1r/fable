@@ -1,0 +1,12 @@
+{
+	"required": false,
+	"package": "dev.fable.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"WindowSwapMixin",
+		"RenderSystemFlipMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}
