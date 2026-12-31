@@ -3,7 +3,7 @@
 	"id": "fable",
 	"version": "${version}",
 	"name": "Fable",
-	"description": "Fable client for Fabric 1.21.11, built primarily for 2b2t. Bundled build: Fabric API included via Jar-in-Jar, no separate API jar needed. Test-skeleton: GUI and modules land next.",
+	"description": "Fable client for Fabric 1.21.11, built primarily for 2b2t. Bundled build: Fabric API included via Jar-in-Jar, no separate API jar needed. Press Right Shift for the GUI (shell; modules land next).",
 	"authors": [
 		"tq1r"
 	],

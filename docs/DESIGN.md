@@ -1,10 +1,10 @@
 # Fable — Design Spec
 
-**Status: Scaffold/test-build phase.** A minimal Fabric 1.21.11 mod
-skeleton (entrypoints only, no features) builds via GitHub Actions —
-see §7. Everything in this document beyond that skeleton is still design.
-The old client's source gets ported into this structure module-by-module
-once it's dropped in and inventoried (see §9).
+**Status: GUI shell implemented (v0.2.0).** Right Shift opens the panel:
+sidebar navigation, category tabs, filter box and per-section empty states
+(§3 layout, vanilla widget buttons). Module cards/detail panel, profiles,
+friends and waypoints are next. The old client's source gets ported into
+this structure module-by-module once it's dropped in and inventoried (§9).
 
 **Target:** Fabric 1.21.11, built primarily for 2b2t (works fine elsewhere).
 **Name:** Fable.
