@@ -51,8 +51,11 @@ jobs:
           curl -fsSL -o yarn.jar "https://maven.fabricmc.net/net/fabricmc/yarn/1.21+build.9/yarn-1.21+build.9-v2.jar"
           echo "curl yarn exit: $?"
           ls -la yarn.jar
-          unzip -p yarn.jar mappings.tiny > yarn.tiny
-          echo "unzip exit: $?"
+          unzip -l yarn.jar
+          unzip -o -q yarn.jar -d yarnjar
+          TINY=$(find yarnjar -name 'mappings.tiny' | head -1)
+          echo "tiny file: $TINY"
+          cp "$TINY" yarn.tiny
           head -1 yarn.tiny
 
       - name: Delete previously committed decompilation (re-runs stay clean)
