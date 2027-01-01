@@ -31,12 +31,18 @@ jobs:
           curl -fsSL -o vineflower.jar \
             https://github.com/Vineflower/vineflower/releases/download/1.12.0/vineflower-1.12.0.jar
 
-      - name: Download tiny-remapper
+      - name: Download tiny-remapper + deps
         run: |
-          URL=$(curl -fsSL https://api.github.com/repos/FabricMC/tiny-remapper/releases/latest \
-            | jq -r '[.assets[] | select(.name | test("-all\\.jar$"))][0].browser_download_url')
-          echo "tiny-remapper: $URL"
-          curl -fsSL -o tiny-remapper.jar "$URL"
+          mkdir -p tr-libs
+          curl -fsSL -o tr-libs/tiny-remapper.jar \
+            https://maven.fabricmc.net/net/fabricmc/tiny-remapper/0.15.0/tiny-remapper-0.15.0.jar
+          curl -fsSL -o tr-libs/mapping-io.jar \
+            https://maven.fabricmc.net/net/fabricmc/mapping-io/0.7.1/mapping-io-0.7.1.jar
+          for a in asm asm-commons asm-tree asm-util; do
+            curl -fsSL -o "tr-libs/$a.jar" \
+              "https://repo1.maven.org/maven2/org/ow2/asm/$a/9.9.1/$a-9.9.1.jar"
+          done
+          ls -la tr-libs
 
       - name: Download Yarn mappings (MC 1.21)
         run: |
@@ -51,7 +57,7 @@ jobs:
 
       - name: Remap intermediary -> Yarn named
         run: |
-          java -jar tiny-remapper.jar \
+          java -cp 'tr-libs/*' net.fabricmc.tinyremapper.Main \
             bagel/bagel-client-1.21-v1.9.1.jar \
             bagel-yarn.jar \
             intermediary named \
@@ -69,3 +75,18 @@ jobs:
           git add decompiled-src
           git commit -m "Decompiled Bagel 1.21 jar (remapped to Yarn names) [skip ci]"
           git push
+
+      - name: Dump debug info on failure
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          {
+            echo "=== java ==="; java -version 2>&1 || true
+            echo "=== ls ==="; ls -la; ls -la tr-libs 2>&1 || true
+            echo "=== yarn head ==="; head -2 yarn.tiny 2>&1 || true
+            echo "=== remapper smoke ==="; java -cp 'tr-libs/*' net.fabricmc.tinyremapper.Main --help 2>&1 | head -20 || true
+          } > debug.log
+          git add debug.log
+          git commit -m "Decompile debug dump [skip ci]" || true
+          git push || true
