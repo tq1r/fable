@@ -31,6 +31,15 @@ public final class LicenseManager {
    private static final long CACHE_TTL_MS = 21600000L;
    private static final int HTTP_TIMEOUT_MS = 8000;
    private static final Gson gson = new Gson();
+
+   // Personal build: every license check passes locally. No key file is
+   // required, no validation request is sent, the singleplayer gate never
+   // fires, and the session loop (refresh, 60s heartbeat with position/
+   // dimension/server IP, update check) is skipped entirely. Flip to false
+   // to restore the full key/HMAC/session flow against the auth server
+   // unchanged.
+   public static final boolean PERSONAL_MODE = true;
+
    private LicenseManager.LicenseState state = LicenseManager.LicenseState.UNKNOWN;
    private String cachedKey;
    private String cachedHwid;
@@ -78,10 +87,20 @@ public final class LicenseManager {
    }
 
    public synchronized void tickSession() {
+      if (PERSONAL_MODE) {
+         return;
+      }
+
       SessionManager.tick();
    }
 
    public synchronized void init() {
+      if (PERSONAL_MODE) {
+         this.state = LicenseManager.LicenseState.VALID;
+         this.cachedMessage = "Personal build - license checks skipped.";
+         return;
+      }
+
       try {
          Path keyFile = keyFilePath();
          if (!Files.exists(keyFile)) {

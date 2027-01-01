@@ -15,6 +15,10 @@ are bundled Jar-in-Jar, so players only need Fabric Loader and the single
 
 ## License
 
-Put your license key in `fable-key.txt` in the game directory (or on your
-Desktop / `~/.fable/`). The client validates it against the auth backend on
-launch.
+Personal builds skip licensing entirely: `LicenseManager.PERSONAL_MODE = true`
+(in `src/main/java/dev/fable/client/license/LicenseManager.java`) makes every
+license check pass locally. No key file is needed, and the client makes no
+calls to the auth backend - no validation, no session refresh, no heartbeat,
+no update check. Flip it to `false` to restore the full key / HMAC / session
+flow (`fable-key.txt` in the game directory, Desktop, or `~/.fable/`, validated
+against the auth backend on launch).
