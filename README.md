@@ -18,8 +18,11 @@ Minecraft 1.21.11 profile with Fabric Loader ≥ 0.20.1: Fabric API
 0.141.7 (+1.21.11) and NanoVG (LWJGL 3.3.3 + natives) are bundled inside
 the Fable jar, so do **not** add a separate `fabric-api` jar (delete any
 you already have). The GUI bind is rebindable in Options > Controls >
-Fable. Note: the GUI needs the OpenGL backend (NanoVG disables itself
-with a log line under the Vulkan backend).
+Fable. Fable also replaces the main menu with its own title screen
+(FableTitleScreen via a setScreen mixin). If NanoVG cannot draw (e.g.
+Vulkan backend — check `latest.log` for `[Fable] NanoVG ...` lines),
+both screens fall back to a plain GuiGraphics renderer instead of
+showing only the blurred background.
 
 - 📐 [Design spec](docs/DESIGN.md) — GUI layout (Right Shift), visual system,
   profiles / friends / configs / waypoints, module catalog by category

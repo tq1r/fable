@@ -72,6 +72,20 @@ public final class NanoUi {
 		return INSTANCE;
 	}
 
+	/** True once NanoVG creation/loading has failed (GUI falls back to GuiGraphics). */
+	public boolean isUnavailable() {
+		return this.failed;
+	}
+
+	/** Cheap probe: is an OpenGL context current on this thread right now? */
+	public static boolean glContextAvailable() {
+		try {
+			return GLFW.glfwGetCurrentContext() != 0L;
+		} catch (Throwable t) {
+			return false;
+		}
+	}
+
 	// ------------------------------------------------------------ lifecycle
 
 	private boolean ensureContext() {
@@ -250,6 +264,13 @@ public final class NanoUi {
 		NanoVG.nvgStrokeWidth(this.vg, strokeW);
 		NanoVG.nvgStrokeColor(this.vg, color(argb));
 		NanoVG.nvgStroke(this.vg);
+	}
+
+	public void ellipse(float cx, float cy, float rx, float ry, int argb) {
+		NanoVG.nvgBeginPath(this.vg);
+		NanoVG.nvgEllipse(this.vg, cx, cy, rx, ry);
+		NanoVG.nvgFillColor(this.vg, color(argb));
+		NanoVG.nvgFill(this.vg);
 	}
 
 	public void ellipseOutline(float cx, float cy, float rx, float ry, float strokeW, int argb) {
