@@ -128,7 +128,10 @@ public final class FableClient implements ClientModInitializer {
          LICENSE.tickSession();
       }
 
-      UpdateChecker.tick("1.21");
+      if (!LicenseManager.PERSONAL_MODE) {
+         UpdateChecker.tick("1.21");
+      }
+
       if (firstLaunch && MC.player != null && MC.world != null) {
          firstLaunch = false;
          CONFIG.setSeenWelcome();
