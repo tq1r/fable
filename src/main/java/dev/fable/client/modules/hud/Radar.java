@@ -1,0 +1,129 @@
+package dev.fable.client.modules.hud;
+
+import dev.fable.client.FableClient;
+import dev.fable.client.event.GuiRenderListener;
+import dev.fable.client.gui.HudEditor;
+import dev.fable.client.module.settings.SliderSetting;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.client.gui.DrawContext;
+
+public final class Radar extends HudModule implements GuiRenderListener {
+   private final SliderSetting range = new SliderSetting("Range", "Detection radius in blocks.", 64.0, 16.0, 256.0, 16.0, " blocks");
+   private final SliderSetting size = new SliderSetting("Size", "Radar diameter in pixels.", 60.0, 40.0, 120.0, 10.0, "px");
+   private static final int RADAR_BG = -434891754;
+   private static final int RADAR_BORDER = -14013904;
+   private static final int PLAYER_DOT = -5723984;
+   private static final int OTHER_DOT = -11870592;
+   private static final int DIR_TEXT = -9934736;
+   private static final int CONE_COLOR = 816359600;
+
+   public Radar() {
+      super("Radar", "Circular minimap showing nearby players.");
+      this.addSetting(this.range);
+      this.addSetting(this.size);
+      FableClient.EVENTS.add(GuiRenderListener.class, this);
+   }
+
+   @Override
+   public void onGuiRender(GuiRenderListener.GuiRenderEvent event) {
+      if (this.isEnabled() && FableClient.MC.player != null && FableClient.MC.world != null) {
+         if (!FableClient.isDebugHudOpen()) {
+            DrawContext ctx = event.context;
+            int radarSize = (int)this.size.getValue();
+            int radius = radarSize / 2;
+            int detectionRange = (int)this.range.getValue();
+            int[] _pos = this.resolvePosition(4 + radius + 4, HudLayout.claim(HudLayout.Anchor.TOP_LEFT, radarSize + 16) + radius + 8);
+            int cx = _pos[0];
+            int cy = _pos[1];
+
+            for (int r = radius; r > 0; r--) {
+               this.drawCircle(ctx, cx, cy, r, -434891754);
+            }
+
+            this.drawCircle(ctx, cx, cy, radius, -14013904);
+            this.drawCircle(ctx, cx, cy, radius - 1, -14013904);
+            ctx.drawText(FableClient.MC.textRenderer, "N", cx - 2, cy - radius - 8, -9934736, false);
+            ctx.drawText(FableClient.MC.textRenderer, "S", cx - 2, cy + radius + 2, -9934736, false);
+            ctx.drawText(FableClient.MC.textRenderer, "E", cx + radius + 2, cy - 3, -9934736, false);
+            ctx.drawText(FableClient.MC.textRenderer, "W", cx - radius - 6, cy - 3, -9934736, false);
+            float yaw = FableClient.MC.player.getYaw();
+            this.drawCone(ctx, cx, cy, radius, yaw);
+            ctx.fill(cx - 2, cy - 2, cx + 2, cy + 2, -5723984);
+            int nearby = 0;
+            double px = FableClient.MC.player.getX();
+            double pz = FableClient.MC.player.getZ();
+            float yawRad = (float)Math.toRadians(yaw);
+
+            for (PlayerEntity other : FableClient.MC.world.getPlayers()) {
+               double dz;
+               double dx;
+               if (other != FableClient.MC.player
+                  && other.isAlive()
+                  && !(Math.sqrt((dx = other.getX() - px) * dx + (dz = other.getZ() - pz) * dz) > detectionRange)) {
+                  nearby++;
+                  double cosYaw = Math.cos(-yawRad);
+                  double sinYaw;
+                  double rotX = dx * cosYaw - dz * (sinYaw = Math.sin(-yawRad));
+                  double scale;
+                  double radarX = rotX * (scale = (double)radius / detectionRange);
+                  double radarZ;
+                  double radarDist = Math.sqrt(radarX * radarX + (radarZ = (dx * sinYaw + dz * cosYaw) * scale) * radarZ);
+                  if (radarDist > radius - 3) {
+                     radarX = radarX / radarDist * (radius - 3);
+                     radarZ = radarZ / radarDist * (radius - 3);
+                  }
+
+                  int dotX = cx + (int)radarX;
+                  int dotY = cy + (int)radarZ;
+                  ctx.fill(dotX - 1, dotY - 1, dotX + 1, dotY + 1, -11870592);
+               }
+            }
+
+            String label = "RADAR  " + nearby + " nearby";
+            ctx.drawText(FableClient.MC.textRenderer, label, cx - FableClient.MC.textRenderer.getWidth(label) / 2, cy - radius - 18, -9934736, false);
+            HudEditor.registerBounds(this, cx - radius - 4, cy - radius - 18, radarSize + 8, radarSize + 24);
+         }
+      }
+   }
+
+   private void drawCircle(DrawContext ctx, int cx, int cy, int radius, int color) {
+      for (int y = -radius; y <= radius; y++) {
+         int halfWidth = (int)Math.sqrt(radius * radius - y * y);
+         ctx.fill(cx - halfWidth, cy + y, cx + halfWidth + 1, cy + y + 1, color);
+      }
+   }
+
+   private void drawCone(DrawContext ctx, int cx, int cy, int radius, float yaw) {
+      float coneHalfAngle = (float)Math.toRadians(30.0);
+      float yawRad = (float)Math.toRadians(yaw);
+      float leftAngle = yawRad - coneHalfAngle;
+      float rightAngle = yawRad + coneHalfAngle;
+      int x1 = cx;
+      int y1 = cy;
+      int x2 = cx + (int)(Math.sin(-leftAngle) * radius);
+      int y2 = cy + (int)(Math.cos(-leftAngle) * radius);
+      int x3 = cx + (int)(Math.sin(-rightAngle) * radius);
+      int y3 = cy + (int)(Math.cos(-rightAngle) * radius);
+      this.fillTriangle(ctx, x1, y1, x2, y2, x3, y3, 816359600);
+   }
+
+   private void fillTriangle(DrawContext ctx, int x1, int y1, int x2, int y2, int x3, int y3, int color) {
+      int minX = Math.min(Math.min(x1, x2), x3);
+      int maxX = Math.max(Math.max(x1, x2), x3);
+      int minY = Math.min(Math.min(y1, y2), y3);
+      int maxY = Math.max(Math.max(y1, y2), y3);
+      int area = (x2 - x1) * (y3 - y1) - (x3 - x1) * (y2 - y1);
+      if (area != 0) {
+         for (int py = minY; py <= maxY; py++) {
+            for (int px = minX; px <= maxX; px++) {
+               int w1 = (x2 - px) * (y3 - py) - (x3 - px) * (y2 - py);
+               int w2 = (x3 - px) * (y1 - py) - (x1 - px) * (y3 - py);
+               int w3 = (x1 - px) * (y2 - py) - (x2 - px) * (y1 - py);
+               if (w1 >= 0 && w2 >= 0 && w3 >= 0 || w1 <= 0 && w2 <= 0 && w3 <= 0) {
+                  ctx.fill(px, py, px + 1, py + 1, color);
+               }
+            }
+         }
+      }
+   }
+}

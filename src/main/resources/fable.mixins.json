@@ -1,0 +1,34 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.fable.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "MinecraftClientMixin",
+    "MouseMixin",
+    "WorldRendererMixin",
+    "KeyboardMixin",
+    "GameRendererMixin",
+    "CameraMixin",
+    "BackgroundRendererMixin",
+    "LightmapTextureManagerMixin",
+    "EntityRendererMixin",
+    "InGameHudMixin",
+    "KeyboardInputMixin",
+    "LicenseGateMixin",
+    "ConnectScreenMixin",
+    "TitleScreenMixin",
+    "ChatHudMixin",
+    "ArmorFeatureRendererMixin",
+    "ItemRendererMixin",
+    "HeldItemRendererMixin",
+    "BossBarHudMixin",
+    "ParticleManagerMixin",
+    "BypassMixin",
+    "LightDataMixin",
+    "WorldChunkMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

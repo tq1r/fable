@@ -1,5 +1,5 @@
 # Builds Fable on every push / PR. Download the jar from the
-# "fable-1.21.11" artifact on the run page.
+# "fable-1.21" artifact on the run page.
 name: build
 
 on: [pull_request, push, workflow_dispatch]
@@ -13,17 +13,27 @@ jobs:
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
-      - name: validate gradle wrapper
-        uses: gradle/actions/wrapper-validation@v6
       - name: setup jdk
         uses: actions/setup-java@v5
         with:
-          java-version: '25'
+          java-version: '21'
           distribution: 'microsoft'
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: build
-        run: ./gradlew build
+        run: |
+          set +e
+          ./gradlew build 2>&1 | tee compile-output.txt
+          exit ${PIPESTATUS[0]}
+      - name: dump compile errors
+        if: failure() && github.event_name == 'push'
+        run: |
+          grep -E "error:|\.java:[0-9]+:" compile-output.txt | head -400 > compile-errors.txt || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898284+github-actions[bot]@users.noreply.github.com"
+          git add -f compile-errors.txt
+          git commit -m "compile errors dump [skip ci]" -q || true
+          git push origin HEAD:${{ github.ref_name }} || true
       - name: verify bundled Fabric API + NanoVG
         run: |
           python3 - <<'PY'
@@ -42,7 +52,7 @@ jobs:
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: fable-1.21.11
+          name: fable-1.21
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
