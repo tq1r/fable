@@ -195,8 +195,8 @@ public final class StaffWatch extends HudModule implements GuiRenderListener, Up
                String display = null;
                if (entry.getDisplayName() != null) {
                   display = entry.getDisplayName().getString();
-               } else if (entry.getProfile() != null && entry.getProfile().getName() != null) {
-                  display = entry.getProfile().getName();
+               } else if (entry.getProfile() != null && entry.getProfile().name() != null) {
+                  display = entry.getProfile().name();
                }
 
                if (display != null) {
@@ -213,7 +213,7 @@ public final class StaffWatch extends HudModule implements GuiRenderListener, Up
                   PlayerListEntry entry = e.getValue();
                   String displayName = entry.getDisplayName() != null
                      ? entry.getDisplayName().getString()
-                     : (entry.getProfile() != null && entry.getProfile().getName() != null ? entry.getProfile().getName() : lowerName);
+                     : (entry.getProfile() != null && entry.getProfile().name() != null ? entry.getProfile().name() : lowerName);
                   StringBuilder fullText = new StringBuilder();
                   Team team = null;
 

@@ -60,10 +60,10 @@ public final class PingHud extends HudModule implements GuiRenderListener {
                }
 
                ctx.fill(x - 2, y - 2, x + textWidth + 2, y + 11, -2146430956);
-               ctx.getMatrices().push();
-               ctx.getMatrices().scale((float)this.scale.getValue(), (float)this.scale.getValue(), 1.0F);
+               ctx.getMatrices().pushMatrix();
+               ctx.getMatrices().scale((float)this.scale.getValue(), (float)this.scale.getValue());
                ctx.drawText(FableClient.MC.textRenderer, text, x, y, color, false);
-               ctx.getMatrices().pop();
+               ctx.getMatrices().popMatrix();
                this.registerBounds(x - 2, y - 2, textWidth + 4, 13);
             }
          }

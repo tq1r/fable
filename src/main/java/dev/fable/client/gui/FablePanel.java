@@ -1,5 +1,6 @@
 package dev.fable.client.gui;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import dev.fable.client.FableClient;
 import dev.fable.client.module.Category;
 import dev.fable.client.module.Module;
@@ -12,6 +13,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.util.Identifier;
 import net.minecraft.client.gui.DrawContext;
 
@@ -315,7 +317,7 @@ public final class FablePanel {
       int iconY = iy + (28 - iconSize) / 2;
       Identifier iconId = getCategoryIcon(this.category, this.kind);
       if (iconId != null) {
-         ctx.drawTexture(iconId, iconX, iconY, 1.0F, 1.0F, iconSize, iconSize, 16, 16);
+         ctx.drawTexture(RenderPipelines.GUI_TEXTURED, iconId, iconX, iconY, 1.0F, 1.0F, iconSize, iconSize, 16, 16);
       } else {
          ctx.fill(iconX, iconY, iconX + iconSize, iconY + iconSize, ColorUtil.withAlpha(ClickGui.CREAM, alpha));
       }

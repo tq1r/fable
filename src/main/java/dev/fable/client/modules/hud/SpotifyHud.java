@@ -8,6 +8,7 @@ import dev.fable.client.util.ColorUtil;
 import dev.fable.client.util.SpotifyArtCache;
 import dev.fable.client.util.SpotifyService;
 import dev.fable.client.util.SpotifyState;
+import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.util.Identifier;
 import net.minecraft.client.gui.DrawContext;
 
@@ -52,7 +53,7 @@ public final class SpotifyHud extends HudModule {
             int artY = this.y + (38 - artSize) / 2;
             int textX = this.x + 8;
             if (artId != null) {
-               ctx.drawTexture(artId, artX, artY, 0.0F, 0.0F, artSize, artSize, artSize, artSize);
+               ctx.drawTexture(RenderPipelines.GUI_TEXTURED, artId, artX, artY, 0.0F, 0.0F, artSize, artSize, artSize, artSize);
                textX = artX + artSize + 6;
             }
 

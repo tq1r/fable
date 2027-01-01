@@ -112,10 +112,10 @@ public final class Coordinates extends HudModule {
    private void drawLine(DrawContext context, int x, int y, String text, int color) {
       int width = FableClient.MC.textRenderer.getWidth(text);
       context.fill(x - 2, y - 2, x + width + 2, y + 11, -2146430956);
-      context.getMatrices().push();
-      context.getMatrices().scale((float)this.scale.getValue(), (float)this.scale.getValue(), 1.0F);
+      context.getMatrices().pushMatrix();
+      context.getMatrices().scale((float)this.scale.getValue(), (float)this.scale.getValue());
       context.drawText(FableClient.MC.textRenderer, text, x, y, color, false);
-      context.getMatrices().pop();
+      context.getMatrices().popMatrix();
    }
 
    private String getBiomeName(BlockPos pos) {

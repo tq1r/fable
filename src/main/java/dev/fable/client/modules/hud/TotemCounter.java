@@ -49,10 +49,10 @@ public final class TotemCounter extends HudModule implements GuiRenderListener {
 
             int textWidth = FableClient.MC.textRenderer.getWidth(text);
             ctx.fill(x - 2, y - 2, x + textWidth + 2, y + 11, -2146167786);
-            ctx.getMatrices().push();
-            ctx.getMatrices().scale((float)this.scale.getValue(), (float)this.scale.getValue(), 1.0F);
+            ctx.getMatrices().pushMatrix();
+            ctx.getMatrices().scale((float)this.scale.getValue(), (float)this.scale.getValue());
             ctx.drawTextWithShadow(FableClient.MC.textRenderer, Text.literal(text), x, y, color);
-            ctx.getMatrices().pop();
+            ctx.getMatrices().popMatrix();
             this.registerBounds(x - 2, y - 2, textWidth + 4, 13);
          }
       }
