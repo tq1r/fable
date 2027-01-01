@@ -8,7 +8,6 @@ import dev.fable.client.modules.render.PlayerESP;
 import dev.fable.client.modules.render.StorageESP;
 import dev.fable.client.theme.ColorMode;
 import dev.fable.client.theme.ColorModeContext;
-import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.List;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
@@ -16,18 +15,15 @@ import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.client.render.BufferRenderer;
-import net.minecraft.client.render.BufferBuilder;
-import net.minecraft.client.render.Tessellator;
-import net.minecraft.client.render.VertexFormats;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.client.render.Camera;
+import net.minecraft.client.render.RenderLayers;
+import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.client.render.GameRenderer;
-import net.minecraft.client.render.VertexFormat.DrawMode;
 import net.minecraft.client.font.TextRenderer.TextLayerType;
 import net.minecraft.client.render.VertexConsumerProvider.Immediate;
 import org.joml.Matrix4f;
+import org.joml.Matrix4fc;
 import org.lwjgl.opengl.GL11;
 
 public final class RenderUtils {
@@ -44,23 +40,23 @@ public final class RenderUtils {
 
    private static Vec3d getLerpedPos(PlayerEntity entity, float partialTicks) {
       Vec3d camera = getCameraPos();
-      double x = MathHelper.lerp(partialTicks, entity.prevX, entity.getX()) - camera.x;
-      double y = MathHelper.lerp(partialTicks, entity.prevY, entity.getY()) - camera.y;
-      double z = MathHelper.lerp(partialTicks, entity.prevZ, entity.getZ()) - camera.z;
+      double x = MathHelper.lerp(partialTicks, entity.lastX, entity.getX()) - camera.x;
+      double y = MathHelper.lerp(partialTicks, entity.lastY, entity.getY()) - camera.y;
+      double z = MathHelper.lerp(partialTicks, entity.lastZ, entity.getZ()) - camera.z;
       return new Vec3d(x, y, z);
    }
 
    private static Vec3d getLerpedPos(LivingEntity entity, float partialTicks) {
       Vec3d camera = getCameraPos();
-      double x = MathHelper.lerp(partialTicks, entity.prevX, entity.getX()) - camera.x;
-      double y = MathHelper.lerp(partialTicks, entity.prevY, entity.getY()) - camera.y;
-      double z = MathHelper.lerp(partialTicks, entity.prevZ, entity.getZ()) - camera.z;
+      double x = MathHelper.lerp(partialTicks, entity.lastX, entity.getX()) - camera.x;
+      double y = MathHelper.lerp(partialTicks, entity.lastY, entity.getY()) - camera.y;
+      double z = MathHelper.lerp(partialTicks, entity.lastZ, entity.getZ()) - camera.z;
       return new Vec3d(x, y, z);
    }
 
    private static Vec3d getCameraPos() {
       Camera camera = FableClient.MC.gameRenderer.getCamera();
-      return camera.getPos();
+      return camera.getCameraPos();
    }
 
    private static Vec3d getLookVec(Camera camera) {
@@ -97,8 +93,7 @@ public final class RenderUtils {
       if (esp != null) {
          beginLines();
          Matrix4f matrix = matrices.peek().getPositionMatrix();
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+         VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
          Vec3d look = safeLookVec();
 
          for (PlayerEntity player : players) {
@@ -144,8 +139,7 @@ public final class RenderUtils {
          Vec3d start = look.multiply(4.0);
          beginLines();
          Matrix4f matrix = matrices.peek().getPositionMatrix();
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+         VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
 
          for (PlayerEntity player : players) {
             int color = tracerColor(esp.getTracerColor(), esp.getColor(player, healthMode));
@@ -186,8 +180,7 @@ public final class RenderUtils {
          Vec3d start = look.multiply(4.0);
          beginLines();
          Matrix4f matrix = matrices.peek().getPositionMatrix();
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+         VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
          int idx = 0;
 
          for (PlayerEntity player : players) {
@@ -224,8 +217,7 @@ public final class RenderUtils {
    public static void drawEspBoxesAnimated(MatrixStack matrices, List<PlayerEntity> players, float partialTicks, ColorModeContext ctx, ColorMode mode) {
       beginLines();
       Matrix4f matrix = matrices.peek().getPositionMatrix();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+      VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
       Vec3d look = safeLookVec();
       int idx = 0;
 
@@ -264,10 +256,20 @@ public final class RenderUtils {
       endLines(buffer);
    }
 
-   private static void line(BufferBuilder buffer, Matrix4f matrix, float x1, float y1, float z1, float x2, float y2, float z2, int r, int g, int b, int a) {
+   private static void line(VertexConsumer buffer, Matrix4fc matrix, float x1, float y1, float z1, float x2, float y2, float z2, int r, int g, int b, int a) {
       batchLines++;
-      buffer.vertex(matrix, x1, y1, z1).color(r, g, b, a);
-      buffer.vertex(matrix, x2, y2, z2).color(r, g, b, a);
+      float dx = x2 - x1;
+      float dy = y2 - y1;
+      float dz = z2 - z1;
+      float len = (float)Math.sqrt(dx * dx + dy * dy + dz * dz);
+      if (len > 0.0F) {
+         dx /= len;
+         dy /= len;
+         dz /= len;
+      }
+
+      buffer.vertex(matrix, x1, y1, z1).color(r, g, b, a).normal(dx, dy, dz).lineWidth(1.0F);
+      buffer.vertex(matrix, x2, y2, z2).color(r, g, b, a).normal(dx, dy, dz).lineWidth(1.0F);
    }
 
    private static StorageESP storageEsp() {
@@ -285,8 +287,7 @@ public final class RenderUtils {
          GL11.glDisable(2929);
          GL11.glDisable(2884);
          Matrix4f matrix = matrices.peek().getPositionMatrix();
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+         VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.debugQuads());
          int r = color >> 16 & 0xFF;
          int g = color >> 8 & 0xFF;
          int b = color & 0xFF;
@@ -325,7 +326,7 @@ public final class RenderUtils {
          buffer.vertex(matrix, maxX, minY, maxZ).color(r, g, b, a);
          buffer.vertex(matrix, maxX, maxY, maxZ).color(r, g, b, a);
          buffer.vertex(matrix, maxX, maxY, minZ).color(r, g, b, a);
-         BufferRenderer.drawWithGlobalProgram(buffer.end());
+         FableClient.MC.getBufferBuilders().getEntityVertexConsumers().draw(RenderLayers.debugQuads());
          GL11.glEnable(2929);
          GL11.glEnable(2884);
          GL11.glDisable(3042);
@@ -341,47 +342,45 @@ public final class RenderUtils {
 
    private static void beginLines() {
       batchLines = 0;
-      RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-      RenderSystem.enableBlend();
-      RenderSystem.defaultBlendFunc();
-      RenderSystem.disableDepthTest();
-      RenderSystem.disableCull();
-      RenderSystem.lineWidth(2.5F);
+      GL11.glEnable(3042);
+      GL11.glBlendFunc(770, 771);
+      GL11.glDisable(2929);
+      GL11.glDisable(2884);
+      GL11.glLineWidth(2.5F);
    }
 
-   private static void endLines(BufferBuilder buffer) {
+   private static void endLines(VertexConsumer buffer) {
       if (batchLines == 0) {
-         buffer.vertex(IDENTITY, 0.0F, 0.0F, 0.0F).color(0, 0, 0, 0);
-         buffer.vertex(IDENTITY, 0.0F, 0.0F, 0.0F).color(0, 0, 0, 0);
+         buffer.vertex(IDENTITY, 0.0F, 0.0F, 0.0F).color(0, 0, 0, 0).normal(0.0F, 0.0F, 0.0F).lineWidth(1.0F);
+         buffer.vertex(IDENTITY, 0.0F, 0.0F, 0.0F).color(0, 0, 0, 0).normal(0.0F, 0.0F, 0.0F).lineWidth(1.0F);
       }
 
-      BufferRenderer.drawWithGlobalProgram(buffer.end());
-      RenderSystem.enableDepthTest();
-      RenderSystem.enableCull();
-      RenderSystem.disableBlend();
+      FableClient.MC.getBufferBuilders().getEntityVertexConsumers().draw(RenderLayers.lines());
+      GL11.glEnable(2929);
+      GL11.glEnable(2884);
+      GL11.glDisable(3042);
    }
 
-   private static void safeEndLines(BufferBuilder buffer) {
+   private static void safeEndLines(VertexConsumer buffer) {
       try {
          if (buffer != null) {
             if (batchLines == 0) {
-               buffer.vertex(IDENTITY, 0.0F, 0.0F, 0.0F).color(0, 0, 0, 0);
-               buffer.vertex(IDENTITY, 0.0F, 0.0F, 0.0F).color(0, 0, 0, 0);
+               buffer.vertex(IDENTITY, 0.0F, 0.0F, 0.0F).color(0, 0, 0, 0).normal(0.0F, 0.0F, 0.0F).lineWidth(1.0F);
+               buffer.vertex(IDENTITY, 0.0F, 0.0F, 0.0F).color(0, 0, 0, 0).normal(0.0F, 0.0F, 0.0F).lineWidth(1.0F);
             }
 
-            BufferRenderer.drawWithGlobalProgram(buffer.end());
+            FableClient.MC.getBufferBuilders().getEntityVertexConsumers().draw(RenderLayers.lines());
          }
       } catch (Throwable var5) {
       } finally {
-         RenderSystem.enableDepthTest();
-         RenderSystem.enableCull();
-         RenderSystem.disableBlend();
+         GL11.glEnable(2929);
+         GL11.glEnable(2884);
+         GL11.glDisable(3042);
       }
    }
 
    private static void drawFill(
-      BufferBuilder buffer, Matrix4f matrix, float minX, float minY, float minZ, float maxX, float maxY, float maxZ, int r, int g, int b, int fillAlpha
+      VertexConsumer buffer, Matrix4fc matrix, float minX, float minY, float minZ, float maxX, float maxY, float maxZ, int r, int g, int b, int fillAlpha
    ) {
       if (fillAlpha > 0) {
          buffer.vertex(matrix, minX, minY, minZ).color(r, g, b, fillAlpha);
@@ -412,10 +411,12 @@ public final class RenderUtils {
    }
 
    private static void drawBox(
-      BufferBuilder buffer, Matrix4f matrix, float minX, float minY, float minZ, float maxX, float maxY, float maxZ, int r, int g, int b, int a
+      VertexConsumer buffer, Matrix4fc matrix, float minX, float minY, float minZ, float maxX, float maxY, float maxZ, int r, int g, int b, int a
    ) {
       if (espFillAlpha > 0) {
-         drawFill(buffer, matrix, minX, minY, minZ, maxX, maxY, maxZ, r, g, b, espFillAlpha);
+         VertexConsumer fb = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.debugQuads());
+         drawFill(fb, matrix, minX, minY, minZ, maxX, maxY, maxZ, r, g, b, espFillAlpha);
+         FableClient.MC.getBufferBuilders().getEntityVertexConsumers().draw(RenderLayers.debugQuads());
       }
 
       line(buffer, matrix, minX, minY, minZ, maxX, minY, minZ, r, g, b, a);
@@ -441,11 +442,8 @@ public final class RenderUtils {
                GL11.glBlendFunc(770, 771);
                GL11.glDisable(2929);
                GL11.glDisable(2884);
-               RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-               RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                Matrix4f fm = matrices.peek().getPositionMatrix();
-               Tessellator ft = RenderSystem.renderThreadTesselator();
-               BufferBuilder fb = ft.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+               VertexConsumer fb = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.debugQuads());
                Vec3d cam = getCameraPos();
                Vec3d look = safeLookVec();
                boolean has = false;
@@ -468,7 +466,7 @@ public final class RenderUtils {
                }
 
                if (has) {
-                  BufferRenderer.drawWithGlobalProgram(fb.end());
+                  FableClient.MC.getBufferBuilders().getEntityVertexConsumers().draw(RenderLayers.debugQuads());
                }
 
                GL11.glEnable(2929);
@@ -480,8 +478,7 @@ public final class RenderUtils {
 
          beginLines();
          Matrix4f matrix = matrices.peek().getPositionMatrix();
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+         VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
          Vec3d camera = getCameraPos();
          Vec3d look = safeLookVec();
 
@@ -530,8 +527,7 @@ public final class RenderUtils {
          Vec3d cameraPos = getCameraPos();
          beginLines();
          Matrix4f matrix = matrices.peek().getPositionMatrix();
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+         VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
 
          for (StorageESP.StorageEntry entry : entries) {
             int color = tracerColor(esp.getTracerColor(), esp.getColor(entry));
@@ -573,11 +569,8 @@ public final class RenderUtils {
             GL11.glBlendFunc(770, 771);
             GL11.glDisable(2929);
             GL11.glDisable(2884);
-            RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
             Matrix4f fm = matrices.peek().getPositionMatrix();
-            Tessellator ft = RenderSystem.renderThreadTesselator();
-            BufferBuilder fb = ft.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+            VertexConsumer fb = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.debugQuads());
             Vec3d cam = getCameraPos();
             Vec3d look = safeLookVec();
             int idx = 0;
@@ -602,7 +595,7 @@ public final class RenderUtils {
             }
 
             if (has) {
-               BufferRenderer.drawWithGlobalProgram(fb.end());
+               FableClient.MC.getBufferBuilders().getEntityVertexConsumers().draw(RenderLayers.debugQuads());
             }
 
             GL11.glEnable(2929);
@@ -614,8 +607,7 @@ public final class RenderUtils {
 
       beginLines();
       Matrix4f matrix = matrices.peek().getPositionMatrix();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+      VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
       Vec3d camera = getCameraPos();
       Vec3d look = safeLookVec();
       int idx = 0;
@@ -662,8 +654,7 @@ public final class RenderUtils {
       Vec3d start = look.multiply(4.0);
       beginLines();
       Matrix4f matrix = matrices.peek().getPositionMatrix();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+      VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
       Vec3d cameraPos = getCameraPos();
       int idx = 0;
 
@@ -688,8 +679,7 @@ public final class RenderUtils {
    public static void drawItemBoxes(MatrixStack matrices, List<ItemEntity> items, float partialTicks) {
       beginLines();
       Matrix4f matrix = matrices.peek().getPositionMatrix();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+      VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
       Vec3d camera = getCameraPos();
       Vec3d look = safeLookVec();
 
@@ -722,8 +712,7 @@ public final class RenderUtils {
       Vec3d cameraPos = getCameraPos();
       beginLines();
       Matrix4f matrix = matrices.peek().getPositionMatrix();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+      VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
 
       for (ItemEntity item : items) {
          ItemESP itemEsp = itemEspModule();
@@ -761,8 +750,7 @@ public final class RenderUtils {
    public static void drawItemBoxesAnimated(MatrixStack matrices, List<ItemEntity> items, float partialTicks, ColorModeContext ctx, ColorMode mode) {
       beginLines();
       Matrix4f matrix = matrices.peek().getPositionMatrix();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+      VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
       Vec3d camera = getCameraPos();
       Vec3d look = safeLookVec();
       int idx = 0;
@@ -796,8 +784,7 @@ public final class RenderUtils {
       Vec3d start = look.multiply(4.0);
       beginLines();
       Matrix4f matrix = matrices.peek().getPositionMatrix();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+      VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
       Vec3d cameraPos = getCameraPos();
       int idx = 0;
 
@@ -826,8 +813,7 @@ public final class RenderUtils {
       int a = color >> 24 & 0xFF;
       beginLines();
       Matrix4f matrix = matrices.peek().getPositionMatrix();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+      VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
       Vec3d camera = getCameraPos();
       double relX = x - camera.x;
       double relY = y - camera.y;
@@ -857,9 +843,9 @@ public final class RenderUtils {
 
    private static Vec3d getLerpedEntityPos(LivingEntity entity, float partialTicks) {
       Vec3d camera = getCameraPos();
-      double x = MathHelper.lerp(partialTicks, entity.prevX, entity.getX()) - camera.x;
-      double y = MathHelper.lerp(partialTicks, entity.prevY, entity.getY()) - camera.y;
-      double z = MathHelper.lerp(partialTicks, entity.prevZ, entity.getZ()) - camera.z;
+      double x = MathHelper.lerp(partialTicks, entity.lastX, entity.getX()) - camera.x;
+      double y = MathHelper.lerp(partialTicks, entity.lastY, entity.getY()) - camera.y;
+      double z = MathHelper.lerp(partialTicks, entity.lastZ, entity.getZ()) - camera.z;
       return new Vec3d(x, y, z);
    }
 
@@ -868,8 +854,7 @@ public final class RenderUtils {
       if (esp != null) {
          beginLines();
          Matrix4f matrix = matrices.peek().getPositionMatrix();
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+         VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
          Vec3d look = safeLookVec();
 
          for (LivingEntity mob : mobs) {
@@ -920,8 +905,7 @@ public final class RenderUtils {
          Vec3d start = look.multiply(4.0);
          beginLines();
          Matrix4f matrix = matrices.peek().getPositionMatrix();
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+         VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
 
          for (LivingEntity mob : mobs) {
             int color = tracerColor(esp.getTracerColor(), esp.getColor(mob));
@@ -956,8 +940,7 @@ public final class RenderUtils {
    public static void drawMobBoxesAnimated(MatrixStack matrices, List<LivingEntity> mobs, float partialTicks, ColorModeContext ctx, ColorMode mode) {
       beginLines();
       Matrix4f matrix = matrices.peek().getPositionMatrix();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+      VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
       Vec3d look = safeLookVec();
       int idx = 0;
 
@@ -1002,8 +985,7 @@ public final class RenderUtils {
       Vec3d start = look.multiply(4.0);
       beginLines();
       Matrix4f matrix = matrices.peek().getPositionMatrix();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+      VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
       int idx = 0;
 
       for (LivingEntity mob : mobs) {
@@ -1138,8 +1120,7 @@ public final class RenderUtils {
       float fy = (float)(y - camera.y);
       beginLines();
       Matrix4f matrix = matrices.peek().getPositionMatrix();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+      VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
       line(buffer, matrix, x1, fy, z1, x2, fy, z1, r, g, b, a);
       line(buffer, matrix, x2, fy, z1, x2, fy, z2, r, g, b, a);
       line(buffer, matrix, x2, fy, z2, x1, fy, z2, r, g, b, a);
@@ -1164,22 +1145,19 @@ public final class RenderUtils {
 
    public static void renderChams(MatrixStack matrices, Camera camera, List<Entity> targets, int color, boolean throughWalls) {
       if (!targets.isEmpty()) {
-         Vec3d camPos = camera.getPos();
+         Vec3d camPos = camera.getCameraPos();
          batchLines = 0;
-         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-         RenderSystem.enableBlend();
-         RenderSystem.defaultBlendFunc();
+         GL11.glEnable(3042);
+         GL11.glBlendFunc(770, 771);
          if (throughWalls) {
-            RenderSystem.disableDepthTest();
+            GL11.glDisable(2929);
          } else {
-            RenderSystem.enableDepthTest();
+            GL11.glEnable(2929);
          }
 
-         RenderSystem.disableCull();
-         RenderSystem.lineWidth(2.5F);
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+         GL11.glDisable(2884);
+         GL11.glLineWidth(2.5F);
+         VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
          int r = color >> 16 & 0xFF;
          int g = color >> 8 & 0xFF;
          int b = color & 0xFF;
@@ -1204,30 +1182,27 @@ public final class RenderUtils {
          }
 
          if (batchLines == 0) {
-            buffer.vertex(IDENTITY, 0.0F, 0.0F, 0.0F).color(0, 0, 0, 0);
-            buffer.vertex(IDENTITY, 0.0F, 0.0F, 0.0F).color(0, 0, 0, 0);
+            buffer.vertex(IDENTITY, 0.0F, 0.0F, 0.0F).color(0, 0, 0, 0).normal(0.0F, 0.0F, 0.0F).lineWidth(1.0F);
+            buffer.vertex(IDENTITY, 0.0F, 0.0F, 0.0F).color(0, 0, 0, 0).normal(0.0F, 0.0F, 0.0F).lineWidth(1.0F);
          }
 
-         BufferRenderer.drawWithGlobalProgram(buffer.end());
-         RenderSystem.enableDepthTest();
-         RenderSystem.enableCull();
-         RenderSystem.disableBlend();
+         FableClient.MC.getBufferBuilders().getEntityVertexConsumers().draw(RenderLayers.lines());
+         GL11.glEnable(2929);
+         GL11.glEnable(2884);
+         GL11.glDisable(3042);
       }
    }
 
    public static void renderTrajectory(MatrixStack matrices, Camera camera, List<Vec3d> points, int color) {
       if (points.size() >= 2) {
-         Vec3d camPos = camera.getPos();
+         Vec3d camPos = camera.getCameraPos();
          batchLines = 0;
-         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-         RenderSystem.enableBlend();
-         RenderSystem.defaultBlendFunc();
-         RenderSystem.disableDepthTest();
-         RenderSystem.disableCull();
-         RenderSystem.lineWidth(2.5F);
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+         GL11.glEnable(3042);
+         GL11.glBlendFunc(770, 771);
+         GL11.glDisable(2929);
+         GL11.glDisable(2884);
+         GL11.glLineWidth(2.5F);
+         VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
          Matrix4f matrix = matrices.peek().getPositionMatrix();
          int r = color >> 16 & 0xFF;
          int g = color >> 8 & 0xFF;
@@ -1258,20 +1233,17 @@ public final class RenderUtils {
    }
 
    public static void renderHoleBox(MatrixStack matrices, Camera camera, BlockPos pos, int color) {
-      Vec3d camPos = camera.getPos();
+      Vec3d camPos = camera.getCameraPos();
       double ox = pos.getX() - camPos.x;
       double oy = pos.getY() - camPos.y;
       double oz = pos.getZ() - camPos.z;
       batchLines = 0;
-      RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-      RenderSystem.enableBlend();
-      RenderSystem.defaultBlendFunc();
-      RenderSystem.enableDepthTest();
-      RenderSystem.disableCull();
-      RenderSystem.lineWidth(2.5F);
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+      GL11.glEnable(3042);
+      GL11.glBlendFunc(770, 771);
+      GL11.glEnable(2929);
+      GL11.glDisable(2884);
+      GL11.glLineWidth(2.5F);
+      VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
       Matrix4f matrix = matrices.peek().getPositionMatrix();
       int r = color >> 16 & 0xFF;
       int g = color >> 8 & 0xFF;
@@ -1282,20 +1254,17 @@ public final class RenderUtils {
    }
 
    public static void renderBlockOutline(MatrixStack matrices, Camera camera, BlockPos pos, int color) {
-      Vec3d camPos = camera.getPos();
+      Vec3d camPos = camera.getCameraPos();
       double ox = pos.getX() - camPos.x;
       double oy = pos.getY() - camPos.y;
       double oz = pos.getZ() - camPos.z;
       batchLines = 0;
-      RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-      RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
-      RenderSystem.enableBlend();
-      RenderSystem.defaultBlendFunc();
-      RenderSystem.disableDepthTest();
-      RenderSystem.disableCull();
-      RenderSystem.lineWidth(2.5F);
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+      GL11.glEnable(3042);
+      GL11.glBlendFunc(770, 771);
+      GL11.glDisable(2929);
+      GL11.glDisable(2884);
+      GL11.glLineWidth(2.5F);
+      VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
       Matrix4f matrix = matrices.peek().getPositionMatrix();
       int r = color >> 16 & 0xFF;
       int g = color >> 8 & 0xFF;
@@ -1334,19 +1303,18 @@ public final class RenderUtils {
 
       beginLines();
       Matrix4f matrix = matrices.peek().getPositionMatrix();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.begin(DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+      VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.lines());
       int segments = 32;
-      float prevX = (float)(cx + radius);
-      float prevZ = (float)cz;
+      float lastX = (float)(cx + radius);
+      float lastZ = (float)cz;
 
       for (int i = 1; i <= segments; i++) {
          double angle = (double)i / segments * Math.PI * 2.0;
          float x = (float)(cx + Math.cos(angle) * radius);
          float z = (float)(cz + Math.sin(angle) * radius);
-         line(buffer, matrix, prevX, (float)cy, prevZ, x, (float)cy, z, r, g, b, a);
-         prevX = x;
-         prevZ = z;
+         line(buffer, matrix, lastX, (float)cy, lastZ, x, (float)cy, z, r, g, b, a);
+         lastX = x;
+         lastZ = z;
       }
 
       endLines(buffer);
@@ -1367,20 +1335,18 @@ public final class RenderUtils {
       float fz0 = (float)(baseZ - camera.z);
       float fx1 = (float)(baseX + 16 - camera.x);
       float fz1 = (float)(baseZ + 16 - camera.z);
-      RenderSystem.setShader(GameRenderer::getPositionColorProgram);
-      RenderSystem.enableBlend();
-      RenderSystem.defaultBlendFunc();
-      RenderSystem.disableCull();
-      RenderSystem.disableDepthTest();
+      GL11.glEnable(3042);
+      GL11.glBlendFunc(770, 771);
+      GL11.glDisable(2884);
+      GL11.glDisable(2929);
       Matrix4f matrix = matrices.peek().getPositionMatrix();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.begin(DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+      VertexConsumer buffer = FableClient.MC.getBufferBuilders().getEntityVertexConsumers().getBuffer(RenderLayers.debugQuads());
       buffer.vertex(matrix, fx0, fy, fz0).color(r, g, b, a);
       buffer.vertex(matrix, fx1, fy, fz0).color(r, g, b, a);
       buffer.vertex(matrix, fx1, fy, fz1).color(r, g, b, a);
       buffer.vertex(matrix, fx0, fy, fz1).color(r, g, b, a);
-      BufferRenderer.drawWithGlobalProgram(buffer.end());
-      RenderSystem.enableDepthTest();
-      RenderSystem.enableCull();
+      FableClient.MC.getBufferBuilders().getEntityVertexConsumers().draw(RenderLayers.debugQuads());
+      GL11.glEnable(2929);
+      GL11.glEnable(2884);
    }
 }
