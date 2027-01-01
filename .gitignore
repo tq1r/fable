@@ -17,3 +17,6 @@ run/
 .DS_Store
 Thumbs.db
 *.log
+
+# User-supplied source dumps (reference only, never committed)
+google_drive/

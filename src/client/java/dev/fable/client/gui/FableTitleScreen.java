@@ -7,7 +7,6 @@ import com.mojang.blaze3d.platform.Window;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
@@ -17,27 +16,22 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.fabricmc.loader.api.FabricLoader;
 
 /**
- * Fable's custom main menu (reference: the Goobaa-style title screen):
- * centred logo tile + wordmark over the vanilla panorama background,
- * glass Singleplayer / Multiplayer / Mods buttons, version line at the
- * bottom-left, a red close (quit) button bottom-centre and a small
- * options gear bottom-right. Rendered with NanoVG when available, with
- * the same GuiGraphics fallback as {@link FableScreen} otherwise (e.g.
- * Vulkan backend). Installed by MinecraftTitleMixin, which redirects
- * every vanilla TitleScreen here.
+ * Fable's custom main menu, in the exact visual style of the old Aspirin
+ * client (warm monochrome theme via {@link ThemePalette}, Monocraft font,
+ * emblem + spaced wordmark over a dark backdrop with scrims, Aspirin pill
+ * buttons). Rendered with NanoVG when available, with the same
+ * GuiGraphics fallback as {@link FableScreen} otherwise (e.g. Vulkan
+ * backend). Installed by MinecraftTitleMixin, which redirects every
+ * vanilla TitleScreen here.
  */
 public class FableTitleScreen extends TitleScreen {
 	private static final float DW = 1560.0f;
 	private static final float DH = 860.0f;
 
-	private static final int COLOR_SALMON = 0xFFE88A7C;
-	private static final int COLOR_WHITE = 0xFFFFFFFF;
-	private static final int COLOR_RED = 0xFFFF6B6B;
-
 	private static final float BTN_W = 360.0f;
 	private static final float BTN_H = 46.0f;
 	private static final float BTN_X = DW / 2.0f - BTN_W / 2.0f;
-	private static final float BTN_Y0 = 430.0f;
+	private static final float BTN_Y0 = 420.0f;
 	private static final float BTN_GAP = 14.0f;
 
 	private record Transform(float logicalW, float logicalH, float pixelRatio, float scale,
@@ -80,8 +74,8 @@ public class FableTitleScreen extends TitleScreen {
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
 		this.lastMouseGuiX = mouseX;
 		this.lastMouseGuiY = mouseY;
-		// Vanilla panorama background (TitleScreen.renderBackground;
-		// NanoVG/fallback draw over it).
+		// Vanilla panorama background (TitleScreen.renderBackground);
+		// NanoVG/fallback draw over it.
 		this.renderBackground(graphics, mouseX, mouseY, delta);
 		boolean nanoUnavailable = !NanoUi.glContextAvailable() || NanoUi.get().isUnavailable();
 		boolean hookSilent = System.currentTimeMillis() - NanoHook.lastDrawMillis() > 1000L;
@@ -132,7 +126,8 @@ public class FableTitleScreen extends TitleScreen {
 		try {
 			if (FabricLoader.getInstance().isModLoaded("modmenu")) {
 				Class<?> cls = Class.forName("com.terraformersmc.modmenu.gui.ModMenuScreen");
-				Screen mods = (Screen) cls.getConstructor(Screen.class).newInstance(this);
+				net.minecraft.client.gui.screens.Screen mods =
+					(net.minecraft.client.gui.screens.Screen) cls.getConstructor(net.minecraft.client.gui.screens.Screen.class).newInstance(this);
 				mc.setScreen(mods);
 				return;
 			}
@@ -149,77 +144,79 @@ public class FableTitleScreen extends TitleScreen {
 		this.mouseX = (float) toDesignX(this.lastMouseGuiX, t);
 		this.mouseY = (float) toDesignY(this.lastMouseGuiY, t);
 		NanoUi ui = NanoUi.get();
-		if (!ui.beginFrame(t.logicalW, t.logicalH, t.pixelRatio, t.fbW, t.fbH)) {
+		if (!ui.beginFrame(t.logicalW(), t.logicalH(), t.pixelRatio(), t.fbW(), t.fbH())) {
 			return;
 		}
 		try {
-			// Soft darkening over the vanilla panorama, heavier at the bottom.
-			ui.rect(0.0f, 0.0f, t.logicalW, t.logicalH, 0x400A0E14);
+			ThemePalette.Palette P = ThemePalette.current();
+			// Aspirin-style backdrop: solid warm-dark theme background
+			// (the original cover texture is not in the old source zip)
+			// with a heavier scrim toward the bottom.
+			ui.rect(0.0f, 0.0f, t.logicalW(), t.logicalH(), P.bg());
 			ui.save();
-			ui.translate(t.offX, t.offY);
-			ui.scale(t.scale, t.scale);
+			ui.translate(t.offX(), t.offY());
+			ui.scale(t.scale(), t.scale());
 
 			for (int i = 0; i < 12; i++) {
 				float bandY = DH * 0.55f + (DH * 0.45f / 12.0f) * i;
-				int alpha = 36 + i * 16;
-				ui.rect(0.0f, bandY, DW, DH * 0.45f / 12.0f + 1.0f, (alpha << 24) | 0x05070C);
+				int alpha = 24 + i * 14;
+				ui.rect(0.0f, bandY, DW, DH * 0.45f / 12.0f + 1.0f, (alpha << 24) | (P.bg() & 0x00FFFFFF));
 			}
-			// Distant soft shapes + a pale glow, echoing a blurred scenic backdrop.
-			ui.circle(300.0f, 760.0f, 340.0f, 0x380A0E14);
-			ui.circle(1280.0f, 800.0f, 380.0f, 0x380A0E14);
-			ui.circle(1180.0f, 180.0f, 90.0f, 0x18FFFFFF);
-			ui.circle(1180.0f, 180.0f, 44.0f, 0x26FFFFFF);
+			// Faint distant shapes in theme panel tones.
+			ui.circle(260.0f, 760.0f, 320.0f, ThemePalette.withAlpha(P.panel(), 60));
+			ui.circle(1320.0f, 800.0f, 360.0f, ThemePalette.withAlpha(P.panel(), 60));
 
 			// Top-centre version line.
-			ui.textMid(NanoUi.FONT_REGULAR, 14.0f, DW / 2.0f, 20.0f,
-				"Minecraft 1.21.11 | Fabric 1.21.11", 0xCCFFFFFF, NanoUi.ALIGN_CENTER);
+			ui.textMid(NanoUi.monoFont(), 15.0f, DW / 2.0f, 24.0f,
+				"MINECRAFT 1.21.11 | FABRIC 1.21.11", P.creamDim(), NanoUi.ALIGN_CENTER);
 
-			// Logo tile with F + spark.
-			float tileSize = 92.0f;
-			float tileX = DW / 2.0f - tileSize / 2.0f;
-			float tileY = 168.0f;
-			ui.roundedRect(tileX, tileY, tileSize, tileSize, 22.0f, 0xFFF2F3F7);
-			ui.textMid(NanoUi.FONT_SEMIBOLD, 52.0f, DW / 2.0f, tileY + tileSize / 2.0f + 2.0f,
-				"F", 0xFF22242F, NanoUi.ALIGN_CENTER);
-			float sparkX = tileX + tileSize - 6.0f;
-			float sparkY = tileY - 2.0f;
-			ui.polygon(new float[]{
-				sparkX, sparkY - 11.0f,
-				sparkX + 6.0f, sparkY,
-				sparkX, sparkY + 11.0f,
-				sparkX - 6.0f, sparkY
-			}, COLOR_SALMON);
+			// Emblem: double ring with horizon line (Aspirin mark).
+			float emblemCx = DW / 2.0f;
+			float emblemCy = 208.0f;
+			float emblemR = 46.0f;
+			ui.circle(emblemCx, emblemCy, emblemR, ThemePalette.withAlpha(P.cream(), 28));
+			ui.circleOutline(emblemCx, emblemCy, emblemR, 2.4f, P.cream());
+			float innerR = Math.max(10.0f, emblemR - 12.0f);
+			ui.circleOutline(emblemCx, emblemCy, innerR, 1.8f, ThemePalette.withAlpha(P.cream(), 140));
+			float half = emblemR * 0.72f;
+			ui.line(emblemCx - half, emblemCy, emblemCx + half, emblemCy, 2.2f,
+				ThemePalette.withAlpha(P.cream(), 230));
 
-			ui.textMid(NanoUi.FONT_SEMIBOLD, 46.0f, DW / 2.0f, 312.0f, "FABLE CLIENT", COLOR_WHITE, NanoUi.ALIGN_CENTER);
+			// Spaced wordmark + tagline (Aspirin's title treatment).
+			ui.textMid(NanoUi.monoBoldFont(), 84.0f, DW / 2.0f, 318.0f, "F A B L E", P.cream(), NanoUi.ALIGN_CENTER);
+			ui.textMid(NanoUi.monoFont(), 21.0f, DW / 2.0f, 374.0f,
+				"Just what the doctor ordered.", P.creamDim(), NanoUi.ALIGN_CENTER);
 
 			String[] labels = {"Singleplayer", "Multiplayer", "Mods"};
 			for (int i = 0; i < labels.length; i++) {
 				float by = BTN_Y0 + i * (BTN_H + BTN_GAP);
 				boolean hover = inside(this.mouseX, this.mouseY, BTN_X, by, BTN_W, BTN_H);
-				ui.roundedRect(BTN_X, by, BTN_W, BTN_H, 10.0f, hover ? 0x40FFFFFF : 0x24FFFFFF);
-				ui.roundedRectOutline(BTN_X, by, BTN_W, BTN_H, 10.0f, 1.0f, hover ? COLOR_SALMON : 0x45FFFFFF);
-				ui.textMid(NanoUi.FONT_MEDIUM, 19.0f, DW / 2.0f, by + BTN_H / 2.0f + 1.0f,
-					labels[i], COLOR_WHITE, NanoUi.ALIGN_CENTER);
+				ui.roundedRect(BTN_X, by, BTN_W, BTN_H, 10.0f, hover ? P.panelHover() : P.panel());
+				ui.roundedRectOutline(BTN_X, by, BTN_W, BTN_H, 10.0f, 1.5f, hover ? P.creamDim() : P.line());
+				ui.textMid(NanoUi.monoFont(), 20.0f, DW / 2.0f, by + BTN_H / 2.0f + 1.0f,
+					labels[i], hover ? P.text() : P.muted(), NanoUi.ALIGN_CENTER);
 			}
 
 			// Bottom-left version, bottom-centre quit, bottom-right options gear.
-			ui.textMid(NanoUi.FONT_REGULAR, 13.0f, 22.0f, DH - 24.0f,
-				"Fable Client (0.3.1)", 0xBFFFFFFF, NanoUi.ALIGN_LEFT);
+			ui.textMid(NanoUi.monoFont(), 15.0f, 22.0f, DH - 24.0f,
+				"Fable 0.4.0", P.dim(), NanoUi.ALIGN_LEFT);
 
 			float closeSize = 36.0f;
 			float closeX = DW / 2.0f - closeSize / 2.0f;
 			float closeY = DH - 64.0f;
 			boolean hoverClose = inside(this.mouseX, this.mouseY, closeX, closeY, closeSize, closeSize);
-			ui.roundedRect(closeX, closeY, closeSize, closeSize, 8.0f, hoverClose ? 0xFF6E2A30 : 0xFF3A2226);
-			ui.line(closeX + 11.0f, closeY + 11.0f, closeX + 25.0f, closeY + 25.0f, 2.6f, COLOR_RED);
-			ui.line(closeX + 25.0f, closeY + 11.0f, closeX + 11.0f, closeY + 25.0f, 2.6f, COLOR_RED);
+			ui.roundedRect(closeX, closeY, closeSize, closeSize, 8.0f, hoverClose ? P.panelHover() : P.panel());
+			ui.roundedRectOutline(closeX, closeY, closeSize, closeSize, 8.0f, 1.5f, P.line());
+			int closeColor = hoverClose ? P.text() : P.muted();
+			ui.line(closeX + 11.0f, closeY + 11.0f, closeX + 25.0f, closeY + 25.0f, 2.6f, closeColor);
+			ui.line(closeX + 25.0f, closeY + 11.0f, closeX + 11.0f, closeY + 25.0f, 2.6f, closeColor);
 
 			float gearX = DW - 54.0f;
 			float gearY = DH - 46.0f;
 			boolean hoverGear = inside(this.mouseX, this.mouseY, gearX - 19.0f, gearY - 19.0f, 38.0f, 38.0f);
-			ui.circle(gearX, gearY, 19.0f, hoverGear ? 0x40FFFFFF : 0x24FFFFFF);
-			ui.circleOutline(gearX, gearY, 19.0f, 1.0f, hoverGear ? COLOR_SALMON : 0x45FFFFFF);
-			drawGear(ui, gearX, gearY, COLOR_WHITE);
+			ui.circle(gearX, gearY, 19.0f, hoverGear ? P.panelHover() : P.panel());
+			ui.circleOutline(gearX, gearY, 19.0f, 1.5f, hoverGear ? P.creamDim() : P.line());
+			drawGear(ui, gearX, gearY, hoverGear ? P.text() : P.muted());
 
 			ui.restore();
 		} finally {
@@ -268,26 +265,26 @@ public class FableTitleScreen extends TitleScreen {
 
 	private void drawFallback(GuiGraphics g) {
 		Transform t = computeTransform();
-		g.fill(0, 0, this.width, this.height, 0x400A0E14);
+		ThemePalette.Palette P = ThemePalette.current();
+		g.fill(0, 0, this.width, this.height, P.bg());
 
-		float tileSize = 92.0f;
-		fbRect(g, t, DW / 2.0f - tileSize / 2.0f, 168.0f, tileSize, tileSize, 0xFFF2F3F7);
-		fbTextCentered(g, t, DW / 2.0f, 168.0f + 40.0f, "F", 0xFF22242F);
-		fbTextCentered(g, t, DW / 2.0f, 292.0f, "FABLE CLIENT", COLOR_WHITE);
-		fbTextCentered(g, t, DW / 2.0f, 16.0f, "Minecraft 1.21.11 | Fabric 1.21.11", 0xCCFFFFFF);
+		fbTextCentered(g, t, DW / 2.0f, 16.0f, "MINECRAFT 1.21.11 | FABRIC 1.21.11", P.creamDim());
+		fbTextCentered(g, t, DW / 2.0f, 292.0f, "F A B L E", P.cream());
+		fbTextCentered(g, t, DW / 2.0f, 348.0f, "Just what the doctor ordered.", P.creamDim());
 
 		String[] labels = {"Singleplayer", "Multiplayer", "Mods"};
 		for (int i = 0; i < labels.length; i++) {
 			float by = BTN_Y0 + i * (BTN_H + BTN_GAP);
-			fbRect(g, t, BTN_X, by, BTN_W, BTN_H, 0x24FFFFFF);
-			fbTextCentered(g, t, DW / 2.0f, by + 18.0f, labels[i], COLOR_WHITE);
+			fbRect(g, t, BTN_X, by, BTN_W, BTN_H, P.line());
+			fbRect(g, t, BTN_X + 2.0f, by + 2.0f, BTN_W - 4.0f, BTN_H - 4.0f, P.panelHover());
+			fbTextCentered(g, t, DW / 2.0f, by + 18.0f, labels[i], P.text());
 		}
 
-		g.drawString(this.font, "Fable Client (0.3.1)", (int) fbX(22.0f, t), (int) fbY(DH - 30.0f, t), 0xBFFFFFFF, false);
+		g.drawString(this.font, "Fable 0.4.0", (int) fbX(22.0f, t), (int) fbY(DH - 30.0f, t), P.dim(), false);
 		float closeSize = 36.0f;
-		fbRect(g, t, DW / 2.0f - closeSize / 2.0f, DH - 64.0f, closeSize, closeSize, 0xFF3A2226);
-		fbTextCentered(g, t, DW / 2.0f, DH - 64.0f + 13.0f, "X", COLOR_RED);
-		fbTextCentered(g, t, DW - 54.0f, DH - 58.0f, "*", COLOR_WHITE);
+		fbRect(g, t, DW / 2.0f - closeSize / 2.0f, DH - 64.0f, closeSize, closeSize, P.panel());
+		fbTextCentered(g, t, DW / 2.0f, DH - 64.0f + 13.0f, "X", P.muted());
+		fbTextCentered(g, t, DW - 54.0f, DH - 58.0f, "*", P.muted());
 	}
 
 	// ------------------------------------------------------------ transforms
