@@ -11,8 +11,10 @@ import dev.fable.client.theme.ThemeManager;
 import dev.fable.client.util.ColorUtil;
 import dev.fable.client.util.SoundManager;
 import net.minecraft.text.Text;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.input.KeyInput;
 
 public final class SettingsOverlay extends Screen {
    private static final int PANEL_W = 320;
@@ -205,7 +207,10 @@ public final class SettingsOverlay extends Screen {
       return rowY - startY + 20;
    }
 
-   public boolean mouseClicked(double mouseX, double mouseY, int button) {
+   public boolean mouseClicked(Click click, boolean doubled) {
+      double mouseX = click.x();
+      double mouseY = click.y();
+      int button = click.button();
       if (button != 0) {
          return true;
       }
@@ -321,12 +326,12 @@ public final class SettingsOverlay extends Screen {
       return true;
    }
 
-   public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
-      if (keyCode == 256) {
+   public boolean keyPressed(KeyInput input) {
+      if (input.key() == 256) {
          this.client.setScreen(null);
          return true;
       } else {
-         return super.keyPressed(keyCode, scanCode, modifiers);
+         return super.keyPressed(input);
       }
    }
 
