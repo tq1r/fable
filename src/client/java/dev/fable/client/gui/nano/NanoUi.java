@@ -4,6 +4,7 @@ import dev.fable.Fable;
 
 import org.lwjgl.glfw.GLFW;
 import org.lwjgl.nanovg.NVGColor;
+import org.lwjgl.nanovg.NVGPaint;
 import org.lwjgl.nanovg.NanoVG;
 import org.lwjgl.nanovg.NanoVGGL3;
 import org.lwjgl.opengl.GL11;
@@ -206,6 +207,25 @@ public final class NanoUi {
 		}
 	}
 
+	/**
+	 * Begin a frame drawing into whatever framebuffer Minecraft currently
+	 * has bound (no explicit FBO bind / viewport change) — mirrors the old
+	 * Aspirin NVGRenderer, which drew inline during Screen.render so the
+	 * extracted GuiGraphics pass lands on top. GL state is still saved and
+	 * restored by {@link #endFrame()}.
+	 */
+	public boolean beginFrameInline(float logicalW, float logicalH, float pixelRatio) {
+		if (!ensureContext()) {
+			return false;
+		}
+		saveGlState();
+		GL15.glBindBuffer(GL21.GL_PIXEL_UNPACK_BUFFER, 0);
+		GL33.glBindSampler(0, 0);
+		NanoVG.nvgBeginFrame(this.vg, Math.max(1, Math.round(logicalW)), Math.max(1, Math.round(logicalH)), pixelRatio);
+		this.inFrame = true;
+		return true;
+	}
+
 	// ------------------------------------------------------------ transform / clip
 
 	public void save() {
@@ -294,6 +314,28 @@ public final class NanoUi {
 		NanoVG.nvgCircle(this.vg, cx, cy, r);
 		NanoVG.nvgFillColor(this.vg, color(argb));
 		NanoVG.nvgFill(this.vg);
+	}
+
+	/**
+	 * Soft box-gradient glow behind a rounded rect (Aspirin's NVGRenderer.glow):
+	 * solid-ish color inside the rect fading out over {@code spread} px.
+	 */
+	public void glow(float x, float y, float w, float h, float radius, float spread, int argb) {
+		try (org.lwjgl.system.MemoryStack stack = org.lwjgl.system.MemoryStack.stackPush()) {
+			NVGPaint paint = NVGPaint.malloc(stack);
+			NVGColor inner = color(argb);
+			// Copy inner (color() reuses a shared temp) then build the transparent twin.
+			float ir = inner.r(), ig = inner.g(), ib = inner.b(), ia = inner.a();
+			NVGColor outer = NVGColor.calloc(stack);
+			outer.r(ir).g(ig).b(ib).a(0.0f);
+			NVGColor innerCopy = NVGColor.calloc(stack);
+			innerCopy.r(ir).g(ig).b(ib).a(ia);
+			NanoVG.nvgBoxGradient(this.vg, x, y, w, h, radius, spread * 2.0f, innerCopy, outer, paint);
+			NanoVG.nvgBeginPath(this.vg);
+			NanoVG.nvgRoundedRect(this.vg, x - spread, y - spread, w + spread * 2.0f, h + spread * 2.0f, radius + spread);
+			NanoVG.nvgFillPaint(this.vg, paint);
+			NanoVG.nvgFill(this.vg);
+		}
 	}
 
 	public void circleOutline(float cx, float cy, float r, float strokeW, int argb) {

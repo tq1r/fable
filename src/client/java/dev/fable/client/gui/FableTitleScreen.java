@@ -1,5 +1,6 @@
 package dev.fable.client.gui;
 
+import dev.fable.client.FableClient;
 import dev.fable.client.gui.nano.NanoHook;
 import dev.fable.client.gui.nano.NanoUi;
 
@@ -134,7 +135,9 @@ public class FableTitleScreen extends TitleScreen {
 		} catch (Throwable ignored) {
 			// fall through to the Fable GUI
 		}
-		mc.setScreen(new FableScreen());
+		if (FableClient.CLICK_GUI != null) {
+			mc.setScreen(FableClient.CLICK_GUI.createScreen());
+		}
 	}
 
 	// ------------------------------------------------------------ NanoVG drawing
