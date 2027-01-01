@@ -4,8 +4,8 @@ import com.bagel.client.BagelClient;
 import com.bagel.client.event.GuiRenderListener;
 import com.bagel.client.gui.HudEditor;
 import com.bagel.client.module.settings.SliderSetting;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.class_1657;
+import net.minecraft.class_332;
 
 public final class Radar extends HudModule implements GuiRenderListener {
    private final SliderSetting range = new SliderSetting("Range", "Detection radius in blocks.", 64.0, 16.0, 256.0, 16.0, " blocks");
@@ -28,7 +28,7 @@ public final class Radar extends HudModule implements GuiRenderListener {
    public void onGuiRender(GuiRenderListener.GuiRenderEvent event) {
       if (this.isEnabled() && BagelClient.MC.field_1724 != null && BagelClient.MC.field_1687 != null) {
          if (!BagelClient.isDebugHudOpen()) {
-            DrawContext ctx = event.context;
+            class_332 ctx = event.context;
             int radarSize = (int)this.size.getValue();
             int radius = radarSize / 2;
             int detectionRange = (int)this.range.getValue();
@@ -54,7 +54,7 @@ public final class Radar extends HudModule implements GuiRenderListener {
             double pz = BagelClient.MC.field_1724.method_23321();
             float yawRad = (float)Math.toRadians(yaw);
 
-            for (PlayerEntity other : BagelClient.MC.field_1687.method_18456()) {
+            for (class_1657 other : BagelClient.MC.field_1687.method_18456()) {
                double dz;
                double dx;
                if (other != BagelClient.MC.field_1724
@@ -86,14 +86,14 @@ public final class Radar extends HudModule implements GuiRenderListener {
       }
    }
 
-   private void drawCircle(DrawContext ctx, int cx, int cy, int radius, int color) {
+   private void drawCircle(class_332 ctx, int cx, int cy, int radius, int color) {
       for (int y = -radius; y <= radius; y++) {
          int halfWidth = (int)Math.sqrt(radius * radius - y * y);
          ctx.method_25294(cx - halfWidth, cy + y, cx + halfWidth + 1, cy + y + 1, color);
       }
    }
 
-   private void drawCone(DrawContext ctx, int cx, int cy, int radius, float yaw) {
+   private void drawCone(class_332 ctx, int cx, int cy, int radius, float yaw) {
       float coneHalfAngle = (float)Math.toRadians(30.0);
       float yawRad = (float)Math.toRadians(yaw);
       float leftAngle = yawRad - coneHalfAngle;
@@ -107,7 +107,7 @@ public final class Radar extends HudModule implements GuiRenderListener {
       this.fillTriangle(ctx, x1, y1, x2, y2, x3, y3, 816359600);
    }
 
-   private void fillTriangle(DrawContext ctx, int x1, int y1, int x2, int y2, int x3, int y3, int color) {
+   private void fillTriangle(class_332 ctx, int x1, int y1, int x2, int y2, int x3, int y3, int color) {
       int minX = Math.min(Math.min(x1, x2), x3);
       int maxX = Math.max(Math.max(x1, x2), x3);
       int minY = Math.min(Math.min(y1, y2), y3);

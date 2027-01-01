@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.class_332;
 
 public final class ToastManager {
    private static final int MAX_TOASTS = 5;
@@ -147,7 +147,7 @@ public final class ToastManager {
       return 1.0F - inv * inv * inv;
    }
 
-   public void render(DrawContext context) {
+   public void render(class_332 context) {
       if (!this.toasts.isEmpty()) {
          int screenWidth = BagelClient.MC.method_22683().method_4486();
          int screenHeight = BagelClient.MC.method_22683().method_4502();
@@ -212,7 +212,7 @@ public final class ToastManager {
    }
 
    private void renderToast(
-      DrawContext ctx, Toast toast, int x, int y, int w, float alpha, long age, String seg1, String seg2, String seg3, int seg1W, int seg2W, int seg3W
+      class_332 ctx, Toast toast, int x, int y, int w, float alpha, long age, String seg1, String seg2, String seg3, int seg1W, int seg2W, int seg3W
    ) {
       int toneColor = toast.tone != null ? toast.tone.color : -5723984;
       fillRoundedRect(ctx, x, y, w, 20, 6, ColorUtil.withAlpha(-652929768, alpha));
@@ -258,7 +258,7 @@ public final class ToastManager {
       }
    }
 
-   private static void fillRoundedRect(DrawContext ctx, int x, int y, int w, int h, int r, int color) {
+   private static void fillRoundedRect(class_332 ctx, int x, int y, int w, int h, int r, int color) {
       for (int row = 0; row < h; row++) {
          int xStart = x;
          int xEnd = x + w;
@@ -278,7 +278,7 @@ public final class ToastManager {
       }
    }
 
-   private static void strokeRoundedRect(DrawContext ctx, int x, int y, int w, int h, int r, int color) {
+   private static void strokeRoundedRect(class_332 ctx, int x, int y, int w, int h, int r, int color) {
       ctx.method_25294(x + r, y, x + w - r, y + 1, color);
       ctx.method_25294(x + r, y + h - 1, x + w - r, y + h, color);
       ctx.method_25294(x, y + r, x + 1, y + h - r, color);

@@ -3,13 +3,13 @@ package com.bagel.client.mixin;
 import com.bagel.client.BagelClient;
 import com.bagel.client.license.LicenseManager;
 import com.bagel.client.toast.Toast;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.class_310;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(MinecraftClient.class)
+@Mixin(class_310.class)
 public class LicenseGateMixin {
    @Inject(at = @At("HEAD"), method = "method_29610", cancellable = true)
    private void bagel$blockSingleplayer(CallbackInfo ci) {

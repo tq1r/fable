@@ -13,8 +13,8 @@ import com.bagel.client.theme.ColorModeContext;
 import com.bagel.client.theme.ThemeManager;
 import com.bagel.client.util.RenderUtils;
 import java.util.ArrayList;
-import net.minecraft.client.network.AbstractClientPlayerEntity;
-import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.class_1657;
+import net.minecraft.class_742;
 
 public final class PlayerESP extends Module {
    private final CycleSetting style = new CycleSetting("Style", "Boxes, tracers, or both.", new String[]{"Boxes", "Tracers", "Both"}, 2);
@@ -47,13 +47,13 @@ public final class PlayerESP extends Module {
 
    private void onWorldRender(WorldRenderListener.WorldRenderEvent event) {
       if (this.isEnabled() && BagelClient.MC.field_1724 != null && BagelClient.MC.field_1687 != null) {
-         ArrayList<PlayerEntity> players = new ArrayList<>();
+         ArrayList<class_1657> players = new ArrayList<>();
          double maxDistSq = this.distance.getValue() * this.distance.getValue();
          double px = BagelClient.MC.field_1724.method_23317();
          double py = BagelClient.MC.field_1724.method_23318();
          double pz = BagelClient.MC.field_1724.method_23321();
 
-         for (AbstractClientPlayerEntity player : BagelClient.MC.field_1687.method_18456()) {
+         for (class_742 player : BagelClient.MC.field_1687.method_18456()) {
             double dz;
             double dy;
             double dx;
@@ -88,7 +88,7 @@ public final class PlayerESP extends Module {
       }
    }
 
-   public int getColor(PlayerEntity player, boolean healthMode) {
+   public int getColor(class_1657 player, boolean healthMode) {
       if (healthMode) {
          float health = player.method_6032() + player.method_6067();
          float maxHealth = 20.0F;

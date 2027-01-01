@@ -1,15 +1,15 @@
 package com.bagel.client.event;
 
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.class_332;
 
 public interface GuiRenderListener {
    void onGuiRender(GuiRenderListener.GuiRenderEvent var1);
 
    final class GuiRenderEvent {
-      public final DrawContext context;
+      public final class_332 context;
       public final float tickDelta;
 
-      public GuiRenderEvent(DrawContext context, float tickDelta) {
+      public GuiRenderEvent(class_332 context, float tickDelta) {
          this.context = context;
          this.tickDelta = tickDelta;
       }

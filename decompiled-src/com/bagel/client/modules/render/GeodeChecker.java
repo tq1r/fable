@@ -17,15 +17,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.util.math.BlockPos.Mutable;
-import net.minecraft.world.chunk.ChunkStatus;
-import net.minecraft.world.chunk.WorldChunk;
+import net.minecraft.class_2246;
+import net.minecraft.class_2248;
+import net.minecraft.class_2338;
+import net.minecraft.class_2680;
+import net.minecraft.class_2806;
+import net.minecraft.class_2818;
+import net.minecraft.class_310;
+import net.minecraft.class_3532;
+import net.minecraft.class_2338.class_2339;
 
 public final class GeodeChecker extends Module implements UpdateListener, WorldRenderListener {
    private final SliderSetting scanRadius = new SliderSetting("Scan Radius", "Chunk scan radius", 6.0, 2.0, 12.0, 1.0, " chunks");
@@ -34,8 +34,8 @@ public final class GeodeChecker extends Module implements UpdateListener, WorldR
    private final SliderSetting outlineOpacity = new SliderSetting("Outline Opacity", "Outline transparency", 255.0, 0.0, 255.0, 1.0, "");
    private final CheckboxSetting showBlocks = new CheckboxSetting("Block Highlights", "Highlight individual amethyst blocks (causes lag)", false);
    private final CheckboxSetting showAnomalies = new CheckboxSetting("Light Anomalies", "Highlight chunks with hidden underground light", true);
-   private static final Set<Block> AMETHYST_BLOCKS = Set.of(
-      Blocks.field_27160, Blocks.field_27161, Blocks.field_27162, Blocks.field_27163, Blocks.field_27164, Blocks.field_27159
+   private static final Set<class_2248> AMETHYST_BLOCKS = Set.of(
+      class_2246.field_27160, class_2246.field_27161, class_2246.field_27162, class_2246.field_27163, class_2246.field_27164, class_2246.field_27159
    );
    private final Map<Long, List<GeodeChecker.BlockEntry>> chunkAmethyst = new ConcurrentHashMap<>();
    private final List<GeodeChecker.GeodeCandidate> candidates = new ArrayList<>();
@@ -142,7 +142,7 @@ public final class GeodeChecker extends Module implements UpdateListener, WorldR
    @Override
    public void onUpdate(UpdateListener.UpdateEvent event) {
       if (this.isEnabled()) {
-         MinecraftClient mc = MinecraftClient.method_1551();
+         class_310 mc = class_310.method_1551();
          if (mc.field_1724 != null && mc.field_1687 != null) {
             if (this.showBlocks.isChecked() && (this.scanQueue.isEmpty() || System.currentTimeMillis() - this.lastFullScanMs > 5000L)) {
                this.rebuildScanQueue(mc);
@@ -161,12 +161,12 @@ public final class GeodeChecker extends Module implements UpdateListener, WorldR
       }
    }
 
-   private void rebuildScanQueue(MinecraftClient mc) {
+   private void rebuildScanQueue(class_310 mc) {
       this.scanQueue.clear();
       this.queuedKeys.clear();
       int r = (int)this.scanRadius.getValue();
-      int pcx = MathHelper.method_15357(mc.field_1724.method_23317()) >> 4;
-      int pcz = MathHelper.method_15357(mc.field_1724.method_23321()) >> 4;
+      int pcx = class_3532.method_15357(mc.field_1724.method_23317()) >> 4;
+      int pcz = class_3532.method_15357(mc.field_1724.method_23321()) >> 4;
 
       for (int r2 = 0; r2 <= r; r2++) {
          for (int dx = -r2; dx <= r2; dx++) {
@@ -184,28 +184,28 @@ public final class GeodeChecker extends Module implements UpdateListener, WorldR
       this.lastFullScanMs = System.currentTimeMillis();
    }
 
-   private void scanChunk(MinecraftClient mc, int cx, int cz) {
-      if (mc.field_1687.method_8402(cx, cz, ChunkStatus.field_12803, false) instanceof WorldChunk chunk) {
+   private void scanChunk(class_310 mc, int cx, int cz) {
+      if (mc.field_1687.method_8402(cx, cz, class_2806.field_12803, false) instanceof class_2818 chunk) {
          ArrayList var17 = new ArrayList();
          int baseX = cx << 4;
          int baseZ = cz << 4;
          int minY = mc.field_1687.method_31607();
          int maxY = minY + mc.field_1687.method_31605();
-         Mutable mpos = new Mutable();
+         class_2339 mpos = new class_2339();
 
          for (byte key = 0; key < 16; key += 2) {
             for (int z = 0; z < 16; z += 2) {
                for (int y = minY; y < maxY; y += 2) {
                   mpos.method_10103(baseX + key, y, baseZ + z);
 
-                  BlockState state;
+                  class_2680 state;
                   try {
                      state = chunk.method_8320(mpos);
                   } catch (Exception e) {
                      continue;
                   }
 
-                  Block block = state.method_26204();
+                  class_2248 block = state.method_26204();
                   if (AMETHYST_BLOCKS.contains(block)) {
                      var17.add(new GeodeChecker.BlockEntry(mpos.method_10263(), mpos.method_10264(), mpos.method_10260(), block));
                   }
@@ -273,14 +273,14 @@ public final class GeodeChecker extends Module implements UpdateListener, WorldR
    @Override
    public void onWorldRender(WorldRenderListener.WorldRenderEvent event) {
       if (this.isEnabled()) {
-         MinecraftClient mc = MinecraftClient.method_1551();
+         class_310 mc = class_310.method_1551();
          if (mc.field_1724 != null) {
             int fillA = (int)this.fillOpacity.getValue();
             int outlineA = (int)this.outlineOpacity.getValue();
             if (this.showBlocks.isChecked()) {
                for (GeodeChecker.GeodeCandidate g : this.candidates) {
                   for (GeodeChecker.BlockEntry be : g.blocks) {
-                     BlockPos pos = new BlockPos(be.x, be.y, be.z);
+                     class_2338 pos = new class_2338(be.x, be.y, be.z);
                      int c = be.isBudding() ? -4160260 : (be.isCluster() ? -2575106 : -5745161);
                      int fA = Math.min(fillA, be.isBudding() ? 150 : 100);
                      int oA = Math.min(outlineA, 255);
@@ -327,9 +327,9 @@ public final class GeodeChecker extends Module implements UpdateListener, WorldR
       final int x;
       final int y;
       final int z;
-      final Block block;
+      final class_2248 block;
 
-      BlockEntry(int x, int y, int z, Block block) {
+      BlockEntry(int x, int y, int z, class_2248 block) {
          this.x = x;
          this.y = y;
          this.z = z;
@@ -337,11 +337,11 @@ public final class GeodeChecker extends Module implements UpdateListener, WorldR
       }
 
       boolean isBudding() {
-         return this.block == Blocks.field_27160;
+         return this.block == class_2246.field_27160;
       }
 
       boolean isCluster() {
-         return this.block == Blocks.field_27161;
+         return this.block == class_2246.field_27161;
       }
    }
 

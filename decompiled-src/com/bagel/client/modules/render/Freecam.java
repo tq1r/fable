@@ -6,7 +6,7 @@ import com.bagel.client.module.Category;
 import com.bagel.client.module.Module;
 import com.bagel.client.module.settings.CheckboxSetting;
 import com.bagel.client.module.settings.SliderSetting;
-import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.class_746;
 
 public final class Freecam extends Module {
    public double x;
@@ -22,7 +22,7 @@ public final class Freecam extends Module {
    private final SliderSetting speed = new SliderSetting("Speed", "Camera fly speed, in blocks per tick.", 1.0, 0.25, 5.0, 0.25, " blocks");
    private final CheckboxSetting showBody = new CheckboxSetting("Show Body", "Render your player where you left it.", true);
    private double speedMult = 1.0;
-   private ClientPlayerEntity anchor;
+   private class_746 anchor;
 
    public Freecam() {
       super("Freecam", "Fly the camera around without moving your player.", Category.WORLD);
@@ -83,7 +83,7 @@ public final class Freecam extends Module {
 
    private void onUpdate(UpdateListener.UpdateEvent event) {
       if (this.isActive()) {
-         ClientPlayerEntity player = BagelClient.MC.field_1724;
+         class_746 player = BagelClient.MC.field_1724;
          if (this.anchor != player) {
             this.anchor = player;
             this.x = player.method_23317();

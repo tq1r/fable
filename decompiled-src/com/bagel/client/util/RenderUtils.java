@@ -10,23 +10,23 @@ import com.bagel.client.theme.ColorMode;
 import com.bagel.client.theme.ColorModeContext;
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.List;
-import net.minecraft.client.font.TextRenderer.TextLayerType;
-import net.minecraft.client.render.BufferBuilder;
-import net.minecraft.client.render.BufferRenderer;
-import net.minecraft.client.render.Camera;
-import net.minecraft.client.render.GameRenderer;
-import net.minecraft.client.render.Tessellator;
-import net.minecraft.client.render.VertexFormats;
-import net.minecraft.client.render.VertexConsumerProvider.Immediate;
-import net.minecraft.client.render.VertexFormat.DrawMode;
-import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.ItemEntity;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.util.math.Vec3d;
+import net.minecraft.class_1297;
+import net.minecraft.class_1309;
+import net.minecraft.class_1542;
+import net.minecraft.class_1657;
+import net.minecraft.class_2338;
+import net.minecraft.class_243;
+import net.minecraft.class_286;
+import net.minecraft.class_287;
+import net.minecraft.class_289;
+import net.minecraft.class_290;
+import net.minecraft.class_3532;
+import net.minecraft.class_4184;
+import net.minecraft.class_4587;
+import net.minecraft.class_757;
+import net.minecraft.class_293.class_5596;
+import net.minecraft.class_327.class_6415;
+import net.minecraft.class_4597.class_4598;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
 
@@ -42,41 +42,41 @@ public final class RenderUtils {
       return (PlayerESP)BagelClient.MODULES.getByName("PlayerESP");
    }
 
-   private static Vec3d getLerpedPos(PlayerEntity entity, float partialTicks) {
-      Vec3d camera = getCameraPos();
-      double x = MathHelper.method_16436(partialTicks, entity.field_6014, entity.method_23317()) - camera.field_1352;
-      double y = MathHelper.method_16436(partialTicks, entity.field_6036, entity.method_23318()) - camera.field_1351;
-      double z = MathHelper.method_16436(partialTicks, entity.field_5969, entity.method_23321()) - camera.field_1350;
-      return new Vec3d(x, y, z);
+   private static class_243 getLerpedPos(class_1657 entity, float partialTicks) {
+      class_243 camera = getCameraPos();
+      double x = class_3532.method_16436(partialTicks, entity.field_6014, entity.method_23317()) - camera.field_1352;
+      double y = class_3532.method_16436(partialTicks, entity.field_6036, entity.method_23318()) - camera.field_1351;
+      double z = class_3532.method_16436(partialTicks, entity.field_5969, entity.method_23321()) - camera.field_1350;
+      return new class_243(x, y, z);
    }
 
-   private static Vec3d getLerpedPos(LivingEntity entity, float partialTicks) {
-      Vec3d camera = getCameraPos();
-      double x = MathHelper.method_16436(partialTicks, entity.field_6014, entity.method_23317()) - camera.field_1352;
-      double y = MathHelper.method_16436(partialTicks, entity.field_6036, entity.method_23318()) - camera.field_1351;
-      double z = MathHelper.method_16436(partialTicks, entity.field_5969, entity.method_23321()) - camera.field_1350;
-      return new Vec3d(x, y, z);
+   private static class_243 getLerpedPos(class_1309 entity, float partialTicks) {
+      class_243 camera = getCameraPos();
+      double x = class_3532.method_16436(partialTicks, entity.field_6014, entity.method_23317()) - camera.field_1352;
+      double y = class_3532.method_16436(partialTicks, entity.field_6036, entity.method_23318()) - camera.field_1351;
+      double z = class_3532.method_16436(partialTicks, entity.field_5969, entity.method_23321()) - camera.field_1350;
+      return new class_243(x, y, z);
    }
 
-   private static Vec3d getCameraPos() {
-      Camera camera = BagelClient.MC.field_1773.method_19418();
+   private static class_243 getCameraPos() {
+      class_4184 camera = BagelClient.MC.field_1773.method_19418();
       return camera.method_19326();
    }
 
-   private static Vec3d getLookVec(Camera camera) {
+   private static class_243 getLookVec(class_4184 camera) {
       double yawRad = Math.toRadians(camera.method_19330());
       double pitchRad = Math.toRadians(camera.method_19329());
       double x = -Math.sin(yawRad) * Math.cos(pitchRad);
       double y = -Math.sin(pitchRad);
       double z = Math.cos(yawRad) * Math.cos(pitchRad);
-      return new Vec3d(x, y, z);
+      return new class_243(x, y, z);
    }
 
-   private static boolean isBehindCamera(Vec3d look, double x, double y, double z) {
+   private static boolean isBehindCamera(class_243 look, double x, double y, double z) {
       return x * look.field_1352 + y * look.field_1351 + z * look.field_1350 < 0.0;
    }
 
-   private static boolean isBoxBehindCamera(Vec3d look, float minX, float minY, float minZ, float maxX, float maxY, float maxZ) {
+   private static boolean isBoxBehindCamera(class_243 look, float minX, float minY, float minZ, float maxX, float maxY, float maxZ) {
       double cx = (minX + maxX) / 2.0F;
       double cy = (minY + maxY) / 2.0F;
       double cz = (minZ + maxZ) / 2.0F;
@@ -87,27 +87,27 @@ public final class RenderUtils {
       return cx * look.field_1352 + cy * look.field_1351 + cz * look.field_1350 + diag < 0.0;
    }
 
-   private static Vec3d safeLookVec() {
-      Camera camera = BagelClient.MC.field_1773.method_19418();
+   private static class_243 safeLookVec() {
+      class_4184 camera = BagelClient.MC.field_1773.method_19418();
       return camera == null ? null : getLookVec(camera);
    }
 
-   public static void drawEspBoxes(MatrixStack matrices, List<PlayerEntity> players, float partialTicks, boolean healthMode) {
+   public static void drawEspBoxes(class_4587 matrices, List<class_1657> players, float partialTicks, boolean healthMode) {
       PlayerESP esp = esp();
       if (esp != null) {
          beginLines();
          Matrix4f matrix = matrices.method_23760().method_23761();
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
-         Vec3d look = safeLookVec();
+         class_289 tessellator = RenderSystem.renderThreadTesselator();
+         class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
+         class_243 look = safeLookVec();
 
-         for (PlayerEntity player : players) {
+         for (class_1657 player : players) {
             int color = esp.getColor(player, healthMode);
             int r = color >> 16 & 0xFF;
             int g = color >> 8 & 0xFF;
             int b = color & 0xFF;
             int a = color >> 24 & 0xFF;
-            Vec3d pos = getLerpedPos(player, partialTicks);
+            class_243 pos = getLerpedPos(player, partialTicks);
             float half = player.method_17681() / 2.0F + 0.1F;
             float height = player.method_17682() + 0.1F;
             float minX = (float)pos.field_1352 - half;
@@ -136,25 +136,25 @@ public final class RenderUtils {
       }
    }
 
-   public static void drawEspTracers(MatrixStack matrices, List<PlayerEntity> players, float partialTicks, boolean healthMode) {
+   public static void drawEspTracers(class_4587 matrices, List<class_1657> players, float partialTicks, boolean healthMode) {
       PlayerESP esp = esp();
       if (esp != null) {
-         Camera camera = BagelClient.MC.field_1773.method_19418();
-         Vec3d look = getLookVec(camera);
-         Vec3d start = look.method_1021(4.0);
+         class_4184 camera = BagelClient.MC.field_1773.method_19418();
+         class_243 look = getLookVec(camera);
+         class_243 start = look.method_1021(4.0);
          beginLines();
          Matrix4f matrix = matrices.method_23760().method_23761();
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
+         class_289 tessellator = RenderSystem.renderThreadTesselator();
+         class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
 
-         for (PlayerEntity player : players) {
+         for (class_1657 player : players) {
             int color = tracerColor(esp.getTracerColor(), esp.getColor(player, healthMode));
             int r = color >> 16 & 0xFF;
             int g = color >> 8 & 0xFF;
             int b = color & 0xFF;
             int a = color >> 24 & 0xFF;
-            Vec3d pos = getLerpedPos(player, partialTicks);
-            Vec3d end = new Vec3d(pos.field_1352, pos.field_1351 + player.method_17682() / 2.0F, pos.field_1350);
+            class_243 pos = getLerpedPos(player, partialTicks);
+            class_243 end = new class_243(pos.field_1352, pos.field_1351 + player.method_17682() / 2.0F, pos.field_1350);
             if (!isBehindCamera(look, end.field_1352, end.field_1351, end.field_1350)) {
                line(
                   buffer,
@@ -178,27 +178,27 @@ public final class RenderUtils {
    }
 
    public static void drawEspTracersAnimated(
-      MatrixStack matrices, List<PlayerEntity> players, float partialTicks, PlayerESP esp, ColorModeContext ctx, ColorMode mode
+      class_4587 matrices, List<class_1657> players, float partialTicks, PlayerESP esp, ColorModeContext ctx, ColorMode mode
    ) {
       if (esp != null) {
-         Camera camera = BagelClient.MC.field_1773.method_19418();
-         Vec3d look = getLookVec(camera);
-         Vec3d start = look.method_1021(4.0);
+         class_4184 camera = BagelClient.MC.field_1773.method_19418();
+         class_243 look = getLookVec(camera);
+         class_243 start = look.method_1021(4.0);
          beginLines();
          Matrix4f matrix = matrices.method_23760().method_23761();
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
+         class_289 tessellator = RenderSystem.renderThreadTesselator();
+         class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
          int idx = 0;
 
-         for (PlayerEntity player : players) {
+         for (class_1657 player : players) {
             ctx.targetIndex = idx++;
             int color = mode.resolve(ctx);
             int r = color >> 16 & 0xFF;
             int g = color >> 8 & 0xFF;
             int b = color & 0xFF;
             int a = color >> 24 & 0xFF;
-            Vec3d pos = getLerpedPos(player, partialTicks);
-            Vec3d end = new Vec3d(pos.field_1352, pos.field_1351 + player.method_17682() / 2.0F, pos.field_1350);
+            class_243 pos = getLerpedPos(player, partialTicks);
+            class_243 end = new class_243(pos.field_1352, pos.field_1351 + player.method_17682() / 2.0F, pos.field_1350);
             if (!isBehindCamera(look, end.field_1352, end.field_1351, end.field_1350)) {
                line(
                   buffer,
@@ -221,22 +221,22 @@ public final class RenderUtils {
       }
    }
 
-   public static void drawEspBoxesAnimated(MatrixStack matrices, List<PlayerEntity> players, float partialTicks, ColorModeContext ctx, ColorMode mode) {
+   public static void drawEspBoxesAnimated(class_4587 matrices, List<class_1657> players, float partialTicks, ColorModeContext ctx, ColorMode mode) {
       beginLines();
       Matrix4f matrix = matrices.method_23760().method_23761();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
-      Vec3d look = safeLookVec();
+      class_289 tessellator = RenderSystem.renderThreadTesselator();
+      class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
+      class_243 look = safeLookVec();
       int idx = 0;
 
-      for (PlayerEntity player : players) {
+      for (class_1657 player : players) {
          ctx.targetIndex = idx++;
          int color = mode.resolve(ctx);
          int r = color >> 16 & 0xFF;
          int g = color >> 8 & 0xFF;
          int b = color & 0xFF;
          int a = color >> 24 & 0xFF;
-         Vec3d pos = getLerpedPos(player, partialTicks);
+         class_243 pos = getLerpedPos(player, partialTicks);
          float half = player.method_17681() / 2.0F + 0.1F;
          float height = player.method_17682() + 0.1F;
          float minX = (float)pos.field_1352 - half;
@@ -264,7 +264,7 @@ public final class RenderUtils {
       endLines(buffer);
    }
 
-   private static void line(BufferBuilder buffer, Matrix4f matrix, float x1, float y1, float z1, float x2, float y2, float z2, int r, int g, int b, int a) {
+   private static void line(class_287 buffer, Matrix4f matrix, float x1, float y1, float z1, float x2, float y2, float z2, int r, int g, int b, int a) {
       batchLines++;
       buffer.method_22918(matrix, x1, y1, z1).method_1336(r, g, b, a);
       buffer.method_22918(matrix, x2, y2, z2).method_1336(r, g, b, a);
@@ -274,9 +274,9 @@ public final class RenderUtils {
       return (StorageESP)BagelClient.MODULES.getByName("StorageESP");
    }
 
-   public static void drawFilledBox(MatrixStack matrices, Camera camera, BlockPos pos, int color) {
+   public static void drawFilledBox(class_4587 matrices, class_4184 camera, class_2338 pos, int color) {
       try {
-         Vec3d camPos = getCameraPos();
+         class_243 camPos = getCameraPos();
          double x = pos.method_10263() - camPos.field_1352;
          double y = pos.method_10264() - camPos.field_1351;
          double z = pos.method_10260() - camPos.field_1350;
@@ -285,8 +285,8 @@ public final class RenderUtils {
          GL11.glDisable(2929);
          GL11.glDisable(2884);
          Matrix4f matrix = matrices.method_23760().method_23761();
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.method_60827(DrawMode.field_27382, VertexFormats.field_1576);
+         class_289 tessellator = RenderSystem.renderThreadTesselator();
+         class_287 buffer = tessellator.method_60827(class_5596.field_27382, class_290.field_1576);
          int r = color >> 16 & 0xFF;
          int g = color >> 8 & 0xFF;
          int b = color & 0xFF;
@@ -325,7 +325,7 @@ public final class RenderUtils {
          buffer.method_22918(matrix, maxX, minY, maxZ).method_1336(r, g, b, a);
          buffer.method_22918(matrix, maxX, maxY, maxZ).method_1336(r, g, b, a);
          buffer.method_22918(matrix, maxX, maxY, minZ).method_1336(r, g, b, a);
-         BufferRenderer.method_43433(buffer.method_60800());
+         class_286.method_43433(buffer.method_60800());
          GL11.glEnable(2929);
          GL11.glEnable(2884);
          GL11.glDisable(3042);
@@ -333,7 +333,7 @@ public final class RenderUtils {
       }
    }
 
-   public static void drawFilledAndOutlinedBox(MatrixStack matrices, Camera camera, BlockPos pos, int color) {
+   public static void drawFilledAndOutlinedBox(class_4587 matrices, class_4184 camera, class_2338 pos, int color) {
       int fillColor = color & 16777215 | 1006632960;
       drawFilledBox(matrices, camera, pos, fillColor);
       renderBlockOutline(matrices, camera, pos, color);
@@ -341,7 +341,7 @@ public final class RenderUtils {
 
    private static void beginLines() {
       batchLines = 0;
-      RenderSystem.setShader(GameRenderer::method_34540);
+      RenderSystem.setShader(class_757::method_34540);
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       RenderSystem.enableBlend();
       RenderSystem.defaultBlendFunc();
@@ -350,19 +350,19 @@ public final class RenderUtils {
       RenderSystem.lineWidth(2.5F);
    }
 
-   private static void endLines(BufferBuilder buffer) {
+   private static void endLines(class_287 buffer) {
       if (batchLines == 0) {
          buffer.method_22918(IDENTITY, 0.0F, 0.0F, 0.0F).method_1336(0, 0, 0, 0);
          buffer.method_22918(IDENTITY, 0.0F, 0.0F, 0.0F).method_1336(0, 0, 0, 0);
       }
 
-      BufferRenderer.method_43433(buffer.method_60800());
+      class_286.method_43433(buffer.method_60800());
       RenderSystem.enableDepthTest();
       RenderSystem.enableCull();
       RenderSystem.disableBlend();
    }
 
-   private static void safeEndLines(BufferBuilder buffer) {
+   private static void safeEndLines(class_287 buffer) {
       try {
          if (buffer != null) {
             if (batchLines == 0) {
@@ -370,7 +370,7 @@ public final class RenderUtils {
                buffer.method_22918(IDENTITY, 0.0F, 0.0F, 0.0F).method_1336(0, 0, 0, 0);
             }
 
-            BufferRenderer.method_43433(buffer.method_60800());
+            class_286.method_43433(buffer.method_60800());
          }
       } catch (Throwable var5) {
       } finally {
@@ -381,7 +381,7 @@ public final class RenderUtils {
    }
 
    private static void drawFill(
-      BufferBuilder buffer, Matrix4f matrix, float minX, float minY, float minZ, float maxX, float maxY, float maxZ, int r, int g, int b, int fillAlpha
+      class_287 buffer, Matrix4f matrix, float minX, float minY, float minZ, float maxX, float maxY, float maxZ, int r, int g, int b, int fillAlpha
    ) {
       if (fillAlpha > 0) {
          buffer.method_22918(matrix, minX, minY, minZ).method_1336(r, g, b, fillAlpha);
@@ -412,7 +412,7 @@ public final class RenderUtils {
    }
 
    private static void drawBox(
-      BufferBuilder buffer, Matrix4f matrix, float minX, float minY, float minZ, float maxX, float maxY, float maxZ, int r, int g, int b, int a
+      class_287 buffer, Matrix4f matrix, float minX, float minY, float minZ, float maxX, float maxY, float maxZ, int r, int g, int b, int a
    ) {
       if (espFillAlpha > 0) {
          drawFill(buffer, matrix, minX, minY, minZ, maxX, maxY, maxZ, r, g, b, espFillAlpha);
@@ -432,7 +432,7 @@ public final class RenderUtils {
       line(buffer, matrix, minX, minY, maxZ, minX, maxY, maxZ, r, g, b, a);
    }
 
-   public static void drawStorageBoxes(MatrixStack matrices, List<StorageESP.StorageEntry> entries) {
+   public static void drawStorageBoxes(class_4587 matrices, List<StorageESP.StorageEntry> entries) {
       StorageESP esp = storageEsp();
       if (esp != null) {
          if (espFillAlpha > 0) {
@@ -441,13 +441,13 @@ public final class RenderUtils {
                GL11.glBlendFunc(770, 771);
                GL11.glDisable(2929);
                GL11.glDisable(2884);
-               RenderSystem.setShader(GameRenderer::method_34540);
+               RenderSystem.setShader(class_757::method_34540);
                RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
                Matrix4f fm = matrices.method_23760().method_23761();
-               Tessellator ft = RenderSystem.renderThreadTesselator();
-               BufferBuilder fb = ft.method_60827(DrawMode.field_27382, VertexFormats.field_1576);
-               Vec3d cam = getCameraPos();
-               Vec3d look = safeLookVec();
+               class_289 ft = RenderSystem.renderThreadTesselator();
+               class_287 fb = ft.method_60827(class_5596.field_27382, class_290.field_1576);
+               class_243 cam = getCameraPos();
+               class_243 look = safeLookVec();
                boolean has = false;
 
                for (StorageESP.StorageEntry entry : entries) {
@@ -468,7 +468,7 @@ public final class RenderUtils {
                }
 
                if (has) {
-                  BufferRenderer.method_43433(fb.method_60800());
+                  class_286.method_43433(fb.method_60800());
                }
 
                GL11.glEnable(2929);
@@ -480,10 +480,10 @@ public final class RenderUtils {
 
          beginLines();
          Matrix4f matrix = matrices.method_23760().method_23761();
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
-         Vec3d camera = getCameraPos();
-         Vec3d look = safeLookVec();
+         class_289 tessellator = RenderSystem.renderThreadTesselator();
+         class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
+         class_243 camera = getCameraPos();
+         class_243 look = safeLookVec();
 
          for (StorageESP.StorageEntry entry : entries) {
             int color = esp.getColor(entry);
@@ -521,17 +521,17 @@ public final class RenderUtils {
       }
    }
 
-   public static void drawStorageTracers(MatrixStack matrices, List<StorageESP.StorageEntry> entries) {
+   public static void drawStorageTracers(class_4587 matrices, List<StorageESP.StorageEntry> entries) {
       StorageESP esp = storageEsp();
       if (esp != null) {
-         Camera camera = BagelClient.MC.field_1773.method_19418();
-         Vec3d look = getLookVec(camera);
-         Vec3d start = look.method_1021(4.0);
-         Vec3d cameraPos = getCameraPos();
+         class_4184 camera = BagelClient.MC.field_1773.method_19418();
+         class_243 look = getLookVec(camera);
+         class_243 start = look.method_1021(4.0);
+         class_243 cameraPos = getCameraPos();
          beginLines();
          Matrix4f matrix = matrices.method_23760().method_23761();
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
+         class_289 tessellator = RenderSystem.renderThreadTesselator();
+         class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
 
          for (StorageESP.StorageEntry entry : entries) {
             int color = tracerColor(esp.getTracerColor(), esp.getColor(entry));
@@ -539,7 +539,7 @@ public final class RenderUtils {
             int g = color >> 8 & 0xFF;
             int b = color & 0xFF;
             int a = color >> 24 & 0xFF;
-            Vec3d end = new Vec3d(
+            class_243 end = new class_243(
                entry.pos.method_10263() + 0.5 - cameraPos.field_1352,
                entry.pos.method_10264() + 0.5 - cameraPos.field_1351,
                entry.pos.method_10260() + 0.5 - cameraPos.field_1350
@@ -566,20 +566,20 @@ public final class RenderUtils {
       }
    }
 
-   public static void drawStorageBoxesAnimated(MatrixStack matrices, List<StorageESP.StorageEntry> entries, ColorModeContext ctx, ColorMode mode) {
+   public static void drawStorageBoxesAnimated(class_4587 matrices, List<StorageESP.StorageEntry> entries, ColorModeContext ctx, ColorMode mode) {
       if (espFillAlpha > 0) {
          try {
             GL11.glEnable(3042);
             GL11.glBlendFunc(770, 771);
             GL11.glDisable(2929);
             GL11.glDisable(2884);
-            RenderSystem.setShader(GameRenderer::method_34540);
+            RenderSystem.setShader(class_757::method_34540);
             RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
             Matrix4f fm = matrices.method_23760().method_23761();
-            Tessellator ft = RenderSystem.renderThreadTesselator();
-            BufferBuilder fb = ft.method_60827(DrawMode.field_27382, VertexFormats.field_1576);
-            Vec3d cam = getCameraPos();
-            Vec3d look = safeLookVec();
+            class_289 ft = RenderSystem.renderThreadTesselator();
+            class_287 fb = ft.method_60827(class_5596.field_27382, class_290.field_1576);
+            class_243 cam = getCameraPos();
+            class_243 look = safeLookVec();
             int idx = 0;
             boolean has = false;
 
@@ -602,7 +602,7 @@ public final class RenderUtils {
             }
 
             if (has) {
-               BufferRenderer.method_43433(fb.method_60800());
+               class_286.method_43433(fb.method_60800());
             }
 
             GL11.glEnable(2929);
@@ -614,10 +614,10 @@ public final class RenderUtils {
 
       beginLines();
       Matrix4f matrix = matrices.method_23760().method_23761();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
-      Vec3d camera = getCameraPos();
-      Vec3d look = safeLookVec();
+      class_289 tessellator = RenderSystem.renderThreadTesselator();
+      class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
+      class_243 camera = getCameraPos();
+      class_243 look = safeLookVec();
       int idx = 0;
 
       for (StorageESP.StorageEntry entry : entries) {
@@ -656,15 +656,15 @@ public final class RenderUtils {
       endLines(buffer);
    }
 
-   public static void drawStorageTracersAnimated(MatrixStack matrices, List<StorageESP.StorageEntry> entries, ColorModeContext ctx, ColorMode mode) {
-      Camera camera = BagelClient.MC.field_1773.method_19418();
-      Vec3d look = getLookVec(camera);
-      Vec3d start = look.method_1021(4.0);
+   public static void drawStorageTracersAnimated(class_4587 matrices, List<StorageESP.StorageEntry> entries, ColorModeContext ctx, ColorMode mode) {
+      class_4184 camera = BagelClient.MC.field_1773.method_19418();
+      class_243 look = getLookVec(camera);
+      class_243 start = look.method_1021(4.0);
       beginLines();
       Matrix4f matrix = matrices.method_23760().method_23761();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
-      Vec3d cameraPos = getCameraPos();
+      class_289 tessellator = RenderSystem.renderThreadTesselator();
+      class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
+      class_243 cameraPos = getCameraPos();
       int idx = 0;
 
       for (StorageESP.StorageEntry entry : entries) {
@@ -685,15 +685,15 @@ public final class RenderUtils {
       endLines(buffer);
    }
 
-   public static void drawItemBoxes(MatrixStack matrices, List<ItemEntity> items, float partialTicks) {
+   public static void drawItemBoxes(class_4587 matrices, List<class_1542> items, float partialTicks) {
       beginLines();
       Matrix4f matrix = matrices.method_23760().method_23761();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
-      Vec3d camera = getCameraPos();
-      Vec3d look = safeLookVec();
+      class_289 tessellator = RenderSystem.renderThreadTesselator();
+      class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
+      class_243 camera = getCameraPos();
+      class_243 look = safeLookVec();
 
-      for (ItemEntity item : items) {
+      for (class_1542 item : items) {
          int color = -1426733758;
          int r = color >> 16 & 0xFF;
          int g = color >> 8 & 0xFF;
@@ -715,24 +715,24 @@ public final class RenderUtils {
       endLines(buffer);
    }
 
-   public static void drawItemTracers(MatrixStack matrices, List<ItemEntity> items, float partialTicks) {
-      Camera camera = BagelClient.MC.field_1773.method_19418();
-      Vec3d look = getLookVec(camera);
-      Vec3d start = look.method_1021(4.0);
-      Vec3d cameraPos = getCameraPos();
+   public static void drawItemTracers(class_4587 matrices, List<class_1542> items, float partialTicks) {
+      class_4184 camera = BagelClient.MC.field_1773.method_19418();
+      class_243 look = getLookVec(camera);
+      class_243 start = look.method_1021(4.0);
+      class_243 cameraPos = getCameraPos();
       beginLines();
       Matrix4f matrix = matrices.method_23760().method_23761();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
+      class_289 tessellator = RenderSystem.renderThreadTesselator();
+      class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
 
-      for (ItemEntity item : items) {
+      for (class_1542 item : items) {
          ItemESP itemEsp = itemEspModule();
          int color = tracerColor(itemEsp == null ? null : itemEsp.getTracerColor(), -1426733758);
          int r = color >> 16 & 0xFF;
          int g = color >> 8 & 0xFF;
          int b = color & 0xFF;
          int a = color >> 24 & 0xFF;
-         Vec3d end = new Vec3d(
+         class_243 end = new class_243(
             item.method_23317() - cameraPos.field_1352,
             item.method_23318() + item.method_17682() / 2.0F - cameraPos.field_1351,
             item.method_23321() - cameraPos.field_1350
@@ -758,16 +758,16 @@ public final class RenderUtils {
       endLines(buffer);
    }
 
-   public static void drawItemBoxesAnimated(MatrixStack matrices, List<ItemEntity> items, float partialTicks, ColorModeContext ctx, ColorMode mode) {
+   public static void drawItemBoxesAnimated(class_4587 matrices, List<class_1542> items, float partialTicks, ColorModeContext ctx, ColorMode mode) {
       beginLines();
       Matrix4f matrix = matrices.method_23760().method_23761();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
-      Vec3d camera = getCameraPos();
-      Vec3d look = safeLookVec();
+      class_289 tessellator = RenderSystem.renderThreadTesselator();
+      class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
+      class_243 camera = getCameraPos();
+      class_243 look = safeLookVec();
       int idx = 0;
 
-      for (ItemEntity item : items) {
+      for (class_1542 item : items) {
          ctx.targetIndex = idx++;
          int color = mode.resolve(ctx);
          int r = color >> 16 & 0xFF;
@@ -790,18 +790,18 @@ public final class RenderUtils {
       endLines(buffer);
    }
 
-   public static void drawItemTracersAnimated(MatrixStack matrices, List<ItemEntity> items, float partialTicks, ColorModeContext ctx, ColorMode mode) {
-      Camera camera = BagelClient.MC.field_1773.method_19418();
-      Vec3d look = getLookVec(camera);
-      Vec3d start = look.method_1021(4.0);
+   public static void drawItemTracersAnimated(class_4587 matrices, List<class_1542> items, float partialTicks, ColorModeContext ctx, ColorMode mode) {
+      class_4184 camera = BagelClient.MC.field_1773.method_19418();
+      class_243 look = getLookVec(camera);
+      class_243 start = look.method_1021(4.0);
       beginLines();
       Matrix4f matrix = matrices.method_23760().method_23761();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
-      Vec3d cameraPos = getCameraPos();
+      class_289 tessellator = RenderSystem.renderThreadTesselator();
+      class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
+      class_243 cameraPos = getCameraPos();
       int idx = 0;
 
-      for (ItemEntity item : items) {
+      for (class_1542 item : items) {
          ctx.targetIndex = idx++;
          int color = mode.resolve(ctx);
          int r = color >> 16 & 0xFF;
@@ -819,16 +819,16 @@ public final class RenderUtils {
       endLines(buffer);
    }
 
-   public static void drawBaseBeacon(MatrixStack matrices, double x, double y, double z, int color) {
+   public static void drawBaseBeacon(class_4587 matrices, double x, double y, double z, int color) {
       int r = color >> 16 & 0xFF;
       int g = color >> 8 & 0xFF;
       int b = color & 0xFF;
       int a = color >> 24 & 0xFF;
       beginLines();
       Matrix4f matrix = matrices.method_23760().method_23761();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
-      Vec3d camera = getCameraPos();
+      class_289 tessellator = RenderSystem.renderThreadTesselator();
+      class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
+      class_243 camera = getCameraPos();
       double relX = x - camera.field_1352;
       double relY = y - camera.field_1351;
       double relZ = z - camera.field_1350;
@@ -855,30 +855,30 @@ public final class RenderUtils {
       return (MobESP)BagelClient.MODULES.getByName("MobESP");
    }
 
-   private static Vec3d getLerpedEntityPos(LivingEntity entity, float partialTicks) {
-      Vec3d camera = getCameraPos();
-      double x = MathHelper.method_16436(partialTicks, entity.field_6014, entity.method_23317()) - camera.field_1352;
-      double y = MathHelper.method_16436(partialTicks, entity.field_6036, entity.method_23318()) - camera.field_1351;
-      double z = MathHelper.method_16436(partialTicks, entity.field_5969, entity.method_23321()) - camera.field_1350;
-      return new Vec3d(x, y, z);
+   private static class_243 getLerpedEntityPos(class_1309 entity, float partialTicks) {
+      class_243 camera = getCameraPos();
+      double x = class_3532.method_16436(partialTicks, entity.field_6014, entity.method_23317()) - camera.field_1352;
+      double y = class_3532.method_16436(partialTicks, entity.field_6036, entity.method_23318()) - camera.field_1351;
+      double z = class_3532.method_16436(partialTicks, entity.field_5969, entity.method_23321()) - camera.field_1350;
+      return new class_243(x, y, z);
    }
 
-   public static void drawMobBoxes(MatrixStack matrices, List<LivingEntity> mobs, float partialTicks) {
+   public static void drawMobBoxes(class_4587 matrices, List<class_1309> mobs, float partialTicks) {
       MobESP esp = mobEsp();
       if (esp != null) {
          beginLines();
          Matrix4f matrix = matrices.method_23760().method_23761();
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
-         Vec3d look = safeLookVec();
+         class_289 tessellator = RenderSystem.renderThreadTesselator();
+         class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
+         class_243 look = safeLookVec();
 
-         for (LivingEntity mob : mobs) {
+         for (class_1309 mob : mobs) {
             int color = esp.getColor(mob);
             int r = color >> 16 & 0xFF;
             int g = color >> 8 & 0xFF;
             int b = color & 0xFF;
             int a = color >> 24 & 0xFF;
-            Vec3d pos = getLerpedEntityPos(mob, partialTicks);
+            class_243 pos = getLerpedEntityPos(mob, partialTicks);
             float half = mob.method_17681() / 2.0F + 0.1F;
             float height = mob.method_17682() + 0.1F;
             if (look == null
@@ -912,25 +912,25 @@ public final class RenderUtils {
       }
    }
 
-   public static void drawMobTracers(MatrixStack matrices, List<LivingEntity> mobs, float partialTicks) {
+   public static void drawMobTracers(class_4587 matrices, List<class_1309> mobs, float partialTicks) {
       MobESP esp = mobEsp();
       if (esp != null) {
-         Camera camera = BagelClient.MC.field_1773.method_19418();
-         Vec3d look = getLookVec(camera);
-         Vec3d start = look.method_1021(4.0);
+         class_4184 camera = BagelClient.MC.field_1773.method_19418();
+         class_243 look = getLookVec(camera);
+         class_243 start = look.method_1021(4.0);
          beginLines();
          Matrix4f matrix = matrices.method_23760().method_23761();
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
+         class_289 tessellator = RenderSystem.renderThreadTesselator();
+         class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
 
-         for (LivingEntity mob : mobs) {
+         for (class_1309 mob : mobs) {
             int color = tracerColor(esp.getTracerColor(), esp.getColor(mob));
             int r = color >> 16 & 0xFF;
             int g = color >> 8 & 0xFF;
             int b = color & 0xFF;
             int a = color >> 24 & 0xFF;
-            Vec3d pos = getLerpedEntityPos(mob, partialTicks);
-            Vec3d end = new Vec3d(pos.field_1352, pos.field_1351 + mob.method_17682() / 2.0F, pos.field_1350);
+            class_243 pos = getLerpedEntityPos(mob, partialTicks);
+            class_243 end = new class_243(pos.field_1352, pos.field_1351 + mob.method_17682() / 2.0F, pos.field_1350);
             if (!isBehindCamera(look, end.field_1352, end.field_1351, end.field_1350)) {
                line(
                   buffer,
@@ -953,22 +953,22 @@ public final class RenderUtils {
       }
    }
 
-   public static void drawMobBoxesAnimated(MatrixStack matrices, List<LivingEntity> mobs, float partialTicks, ColorModeContext ctx, ColorMode mode) {
+   public static void drawMobBoxesAnimated(class_4587 matrices, List<class_1309> mobs, float partialTicks, ColorModeContext ctx, ColorMode mode) {
       beginLines();
       Matrix4f matrix = matrices.method_23760().method_23761();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
-      Vec3d look = safeLookVec();
+      class_289 tessellator = RenderSystem.renderThreadTesselator();
+      class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
+      class_243 look = safeLookVec();
       int idx = 0;
 
-      for (LivingEntity mob : mobs) {
+      for (class_1309 mob : mobs) {
          ctx.targetIndex = idx++;
          int color = mode.resolve(ctx);
          int r = color >> 16 & 0xFF;
          int g = color >> 8 & 0xFF;
          int b = color & 0xFF;
          int a = color >> 24 & 0xFF;
-         Vec3d pos = getLerpedPos(mob, partialTicks);
+         class_243 pos = getLerpedPos(mob, partialTicks);
          float half = mob.method_17681() / 2.0F + 0.1F;
          float height = mob.method_17682() + 0.1F;
          float minX = (float)pos.field_1352 - half;
@@ -996,25 +996,25 @@ public final class RenderUtils {
       endLines(buffer);
    }
 
-   public static void drawMobTracersAnimated(MatrixStack matrices, List<LivingEntity> mobs, float partialTicks, ColorModeContext ctx, ColorMode mode) {
-      Camera camera = BagelClient.MC.field_1773.method_19418();
-      Vec3d look = getLookVec(camera);
-      Vec3d start = look.method_1021(4.0);
+   public static void drawMobTracersAnimated(class_4587 matrices, List<class_1309> mobs, float partialTicks, ColorModeContext ctx, ColorMode mode) {
+      class_4184 camera = BagelClient.MC.field_1773.method_19418();
+      class_243 look = getLookVec(camera);
+      class_243 start = look.method_1021(4.0);
       beginLines();
       Matrix4f matrix = matrices.method_23760().method_23761();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
+      class_289 tessellator = RenderSystem.renderThreadTesselator();
+      class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
       int idx = 0;
 
-      for (LivingEntity mob : mobs) {
+      for (class_1309 mob : mobs) {
          ctx.targetIndex = idx++;
          int color = mode.resolve(ctx);
          int r = color >> 16 & 0xFF;
          int g = color >> 8 & 0xFF;
          int b = color & 0xFF;
          int a = color >> 24 & 0xFF;
-         Vec3d pos = getLerpedPos(mob, partialTicks);
-         Vec3d end = new Vec3d(pos.field_1352, pos.field_1351 + mob.method_17682() / 2.0F, pos.field_1350);
+         class_243 pos = getLerpedPos(mob, partialTicks);
+         class_243 end = new class_243(pos.field_1352, pos.field_1351 + mob.method_17682() / 2.0F, pos.field_1350);
          if (!isBehindCamera(look, end.field_1352, end.field_1351, end.field_1350)) {
             line(
                buffer,
@@ -1080,49 +1080,49 @@ public final class RenderUtils {
       return (ItemESP)BagelClient.MODULES.getByName("ItemESP");
    }
 
-   public static void drawWorldLabel(MatrixStack matrices, int chunkX, int chunkZ, double worldY, String text, int color) {
-      Vec3d camera = getCameraPos();
+   public static void drawWorldLabel(class_4587 matrices, int chunkX, int chunkZ, double worldY, String text, int color) {
+      class_243 camera = getCameraPos();
       matrices.method_22903();
       matrices.method_22904((chunkX << 4) + 8.0 - camera.field_1352, worldY - camera.field_1351, (chunkZ << 4) + 8.0 - camera.field_1350);
       matrices.method_22907(BagelClient.MC.field_1773.method_19418().method_23767());
       float s = 0.025F;
       matrices.method_22905(-s, -s, s);
       Matrix4f matrix = matrices.method_23760().method_23761();
-      Immediate vcp = BagelClient.MC.method_22940().method_23000();
+      class_4598 vcp = BagelClient.MC.method_22940().method_23000();
       float textWidth = BagelClient.MC.field_1772.method_1727(text);
       BagelClient.MC
          .field_1772
-         .method_27521(text, -textWidth / 2.0F, 0.0F, ColorUtil.withAlpha(color, 0.92), true, matrix, vcp, TextLayerType.field_33994, 0, 15728880);
+         .method_27521(text, -textWidth / 2.0F, 0.0F, ColorUtil.withAlpha(color, 0.92), true, matrix, vcp, class_6415.field_33994, 0, 15728880);
       matrices.method_22909();
    }
 
    public static void drawWorldCard(
-      MatrixStack matrices, double worldX, double worldY, double worldZ, String title, String subtitle, int titleColor, int subColor
+      class_4587 matrices, double worldX, double worldY, double worldZ, String title, String subtitle, int titleColor, int subColor
    ) {
-      Vec3d camera = getCameraPos();
+      class_243 camera = getCameraPos();
       matrices.method_22903();
       matrices.method_22904(worldX - camera.field_1352, worldY - camera.field_1351, worldZ - camera.field_1350);
       matrices.method_22907(BagelClient.MC.field_1773.method_19418().method_23767());
       float s = 0.025F;
       matrices.method_22905(-s, -s, s);
       Matrix4f matrix = matrices.method_23760().method_23761();
-      Immediate vcp = BagelClient.MC.method_22940().method_23000();
+      class_4598 vcp = BagelClient.MC.method_22940().method_23000();
       float titleWidth = BagelClient.MC.field_1772.method_1727(title);
       BagelClient.MC
          .field_1772
-         .method_27521(title, -titleWidth / 2.0F, -4.0F, ColorUtil.withAlpha(titleColor, 0.92), true, matrix, vcp, TextLayerType.field_33994, 0, 15728880);
+         .method_27521(title, -titleWidth / 2.0F, -4.0F, ColorUtil.withAlpha(titleColor, 0.92), true, matrix, vcp, class_6415.field_33994, 0, 15728880);
       if (subtitle != null && !subtitle.isEmpty()) {
          float subWidth = BagelClient.MC.field_1772.method_1727(subtitle);
          BagelClient.MC
             .field_1772
-            .method_27521(subtitle, -subWidth / 2.0F, 6.0F, ColorUtil.withAlpha(subColor, 0.75), true, matrix, vcp, TextLayerType.field_33994, 0, 15728880);
+            .method_27521(subtitle, -subWidth / 2.0F, 6.0F, ColorUtil.withAlpha(subColor, 0.75), true, matrix, vcp, class_6415.field_33994, 0, 15728880);
       }
 
       matrices.method_22909();
    }
 
-   public static void drawChunkBoundary(MatrixStack matrices, int baseX, int y, int baseZ, int color) {
-      Vec3d camera = getCameraPos();
+   public static void drawChunkBoundary(class_4587 matrices, int baseX, int y, int baseZ, int color) {
+      class_243 camera = getCameraPos();
       int r = color >> 16 & 0xFF;
       int g = color >> 8 & 0xFF;
       int b = color & 0xFF;
@@ -1138,8 +1138,8 @@ public final class RenderUtils {
       float fy = (float)(y - camera.field_1351);
       beginLines();
       Matrix4f matrix = matrices.method_23760().method_23761();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
+      class_289 tessellator = RenderSystem.renderThreadTesselator();
+      class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
       line(buffer, matrix, x1, fy, z1, x2, fy, z1, r, g, b, a);
       line(buffer, matrix, x2, fy, z1, x2, fy, z2, r, g, b, a);
       line(buffer, matrix, x2, fy, z2, x1, fy, z2, r, g, b, a);
@@ -1162,11 +1162,11 @@ public final class RenderUtils {
       }
    }
 
-   public static void renderChams(MatrixStack matrices, Camera camera, List<Entity> targets, int color, boolean throughWalls) {
+   public static void renderChams(class_4587 matrices, class_4184 camera, List<class_1297> targets, int color, boolean throughWalls) {
       if (!targets.isEmpty()) {
-         Vec3d camPos = camera.method_19326();
+         class_243 camPos = camera.method_19326();
          batchLines = 0;
-         RenderSystem.setShader(GameRenderer::method_34540);
+         RenderSystem.setShader(class_757::method_34540);
          RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
          RenderSystem.enableBlend();
          RenderSystem.defaultBlendFunc();
@@ -1178,14 +1178,14 @@ public final class RenderUtils {
 
          RenderSystem.disableCull();
          RenderSystem.lineWidth(2.5F);
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
+         class_289 tessellator = RenderSystem.renderThreadTesselator();
+         class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
          int r = color >> 16 & 0xFF;
          int g = color >> 8 & 0xFF;
          int b = color & 0xFF;
          int a = color >> 24 & 0xFF;
 
-         for (Entity entity : targets) {
+         for (class_1297 entity : targets) {
             if (entity != null) {
                try {
                   double ox = entity.method_23317() - camPos.field_1352;
@@ -1208,26 +1208,26 @@ public final class RenderUtils {
             buffer.method_22918(IDENTITY, 0.0F, 0.0F, 0.0F).method_1336(0, 0, 0, 0);
          }
 
-         BufferRenderer.method_43433(buffer.method_60800());
+         class_286.method_43433(buffer.method_60800());
          RenderSystem.enableDepthTest();
          RenderSystem.enableCull();
          RenderSystem.disableBlend();
       }
    }
 
-   public static void renderTrajectory(MatrixStack matrices, Camera camera, List<Vec3d> points, int color) {
+   public static void renderTrajectory(class_4587 matrices, class_4184 camera, List<class_243> points, int color) {
       if (points.size() >= 2) {
-         Vec3d camPos = camera.method_19326();
+         class_243 camPos = camera.method_19326();
          batchLines = 0;
-         RenderSystem.setShader(GameRenderer::method_34540);
+         RenderSystem.setShader(class_757::method_34540);
          RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
          RenderSystem.enableBlend();
          RenderSystem.defaultBlendFunc();
          RenderSystem.disableDepthTest();
          RenderSystem.disableCull();
          RenderSystem.lineWidth(2.5F);
-         Tessellator tessellator = RenderSystem.renderThreadTesselator();
-         BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
+         class_289 tessellator = RenderSystem.renderThreadTesselator();
+         class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
          Matrix4f matrix = matrices.method_23760().method_23761();
          int r = color >> 16 & 0xFF;
          int g = color >> 8 & 0xFF;
@@ -1235,8 +1235,8 @@ public final class RenderUtils {
          int a = color >> 24 & 0xFF;
 
          for (int i = 0; i < points.size() - 1; i++) {
-            Vec3d p1 = points.get(i);
-            Vec3d p2 = points.get(i + 1);
+            class_243 p1 = points.get(i);
+            class_243 p2 = points.get(i + 1);
             line(
                buffer,
                matrix,
@@ -1257,21 +1257,21 @@ public final class RenderUtils {
       }
    }
 
-   public static void renderHoleBox(MatrixStack matrices, Camera camera, BlockPos pos, int color) {
-      Vec3d camPos = camera.method_19326();
+   public static void renderHoleBox(class_4587 matrices, class_4184 camera, class_2338 pos, int color) {
+      class_243 camPos = camera.method_19326();
       double ox = pos.method_10263() - camPos.field_1352;
       double oy = pos.method_10264() - camPos.field_1351;
       double oz = pos.method_10260() - camPos.field_1350;
       batchLines = 0;
-      RenderSystem.setShader(GameRenderer::method_34540);
+      RenderSystem.setShader(class_757::method_34540);
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       RenderSystem.enableBlend();
       RenderSystem.defaultBlendFunc();
       RenderSystem.enableDepthTest();
       RenderSystem.disableCull();
       RenderSystem.lineWidth(2.5F);
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
+      class_289 tessellator = RenderSystem.renderThreadTesselator();
+      class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
       Matrix4f matrix = matrices.method_23760().method_23761();
       int r = color >> 16 & 0xFF;
       int g = color >> 8 & 0xFF;
@@ -1281,21 +1281,21 @@ public final class RenderUtils {
       endLines(buffer);
    }
 
-   public static void renderBlockOutline(MatrixStack matrices, Camera camera, BlockPos pos, int color) {
-      Vec3d camPos = camera.method_19326();
+   public static void renderBlockOutline(class_4587 matrices, class_4184 camera, class_2338 pos, int color) {
+      class_243 camPos = camera.method_19326();
       double ox = pos.method_10263() - camPos.field_1352;
       double oy = pos.method_10264() - camPos.field_1351;
       double oz = pos.method_10260() - camPos.field_1350;
       batchLines = 0;
-      RenderSystem.setShader(GameRenderer::method_34540);
+      RenderSystem.setShader(class_757::method_34540);
       RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
       RenderSystem.enableBlend();
       RenderSystem.defaultBlendFunc();
       RenderSystem.disableDepthTest();
       RenderSystem.disableCull();
       RenderSystem.lineWidth(2.5F);
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
+      class_289 tessellator = RenderSystem.renderThreadTesselator();
+      class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
       Matrix4f matrix = matrices.method_23760().method_23761();
       int r = color >> 16 & 0xFF;
       int g = color >> 8 & 0xFF;
@@ -1319,8 +1319,8 @@ public final class RenderUtils {
       endLines(buffer);
    }
 
-   public static void drawWorldRing(MatrixStack matrices, double worldX, double worldY, double worldZ, double radius, int color) {
-      Vec3d camera = getCameraPos();
+   public static void drawWorldRing(class_4587 matrices, double worldX, double worldY, double worldZ, double radius, int color) {
+      class_243 camera = getCameraPos();
       double cx = worldX - camera.field_1352;
       double cy = worldY - camera.field_1351;
       double cz = worldZ - camera.field_1350;
@@ -1334,8 +1334,8 @@ public final class RenderUtils {
 
       beginLines();
       Matrix4f matrix = matrices.method_23760().method_23761();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.method_60827(DrawMode.field_29344, VertexFormats.field_1576);
+      class_289 tessellator = RenderSystem.renderThreadTesselator();
+      class_287 buffer = tessellator.method_60827(class_5596.field_29344, class_290.field_1576);
       int segments = 32;
       float prevX = (float)(cx + radius);
       float prevZ = (float)cz;
@@ -1352,8 +1352,8 @@ public final class RenderUtils {
       endLines(buffer);
    }
 
-   public static void fillChunkQuad(MatrixStack matrices, int baseX, double y, int baseZ, int color) {
-      Vec3d camera = getCameraPos();
+   public static void fillChunkQuad(class_4587 matrices, int baseX, double y, int baseZ, int color) {
+      class_243 camera = getCameraPos();
       int r = color >> 16 & 0xFF;
       int g = color >> 8 & 0xFF;
       int b = color & 0xFF;
@@ -1367,19 +1367,19 @@ public final class RenderUtils {
       float fz0 = (float)(baseZ - camera.field_1350);
       float fx1 = (float)(baseX + 16 - camera.field_1352);
       float fz1 = (float)(baseZ + 16 - camera.field_1350);
-      RenderSystem.setShader(GameRenderer::method_34540);
+      RenderSystem.setShader(class_757::method_34540);
       RenderSystem.enableBlend();
       RenderSystem.defaultBlendFunc();
       RenderSystem.disableCull();
       RenderSystem.disableDepthTest();
       Matrix4f matrix = matrices.method_23760().method_23761();
-      Tessellator tessellator = RenderSystem.renderThreadTesselator();
-      BufferBuilder buffer = tessellator.method_60827(DrawMode.field_27382, VertexFormats.field_1576);
+      class_289 tessellator = RenderSystem.renderThreadTesselator();
+      class_287 buffer = tessellator.method_60827(class_5596.field_27382, class_290.field_1576);
       buffer.method_22918(matrix, fx0, fy, fz0).method_1336(r, g, b, a);
       buffer.method_22918(matrix, fx1, fy, fz0).method_1336(r, g, b, a);
       buffer.method_22918(matrix, fx1, fy, fz1).method_1336(r, g, b, a);
       buffer.method_22918(matrix, fx0, fy, fz1).method_1336(r, g, b, a);
-      BufferRenderer.method_43433(buffer.method_60800());
+      class_286.method_43433(buffer.method_60800());
       RenderSystem.enableDepthTest();
       RenderSystem.enableCull();
    }

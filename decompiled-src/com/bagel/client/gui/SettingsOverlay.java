@@ -10,11 +10,11 @@ import com.bagel.client.theme.Theme;
 import com.bagel.client.theme.ThemeManager;
 import com.bagel.client.util.ColorUtil;
 import com.bagel.client.util.SoundManager;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.text.Text;
+import net.minecraft.class_2561;
+import net.minecraft.class_332;
+import net.minecraft.class_437;
 
-public final class SettingsOverlay extends Screen {
+public final class SettingsOverlay extends class_437 {
    private static final int PANEL_W = 320;
    private static final int PANEL_H = 280;
    private static final int HEADER_H = 36;
@@ -33,7 +33,7 @@ public final class SettingsOverlay extends Screen {
    private static final String[] TAB_NAMES = new String[]{"Themes", "Font", "Sounds", "HUD"};
 
    public SettingsOverlay(ClickGui gui) {
-      super(Text.method_43470("Bagel Settings"));
+      super(class_2561.method_43470("Bagel Settings"));
       this.gui = gui;
       Theme current = ThemeManager.getActiveTheme();
       Theme[] presets = Theme.presets();
@@ -55,7 +55,7 @@ public final class SettingsOverlay extends Screen {
       this.panelY = (this.field_22790 - 280) / 2;
    }
 
-   public void method_25394(DrawContext ctx, int mouseX, int mouseY, float delta) {
+   public void method_25394(class_332 ctx, int mouseX, int mouseY, float delta) {
       ctx.method_25294(0, 0, this.field_22789, this.field_22790, Integer.MIN_VALUE);
       fillRounded(ctx, this.panelX, this.panelY, 320, 280, 10, ColorUtil.withAlpha(ClickGui.PANEL, 0.96));
       strokeRounded(ctx, this.panelX, this.panelY, 320, 280, 10, ColorUtil.withAlpha(ClickGui.CREAM, 0.3));
@@ -115,7 +115,7 @@ public final class SettingsOverlay extends Screen {
       }
    }
 
-   private int renderTab(DrawContext ctx, int mx, int my, int x, int y, int w) {
+   private int renderTab(class_332 ctx, int mx, int my, int x, int y, int w) {
       int startY = y - (int)this.scrollOffset;
       int rowY = startY;
       Theme[] presets = Theme.presets();
@@ -330,7 +330,7 @@ public final class SettingsOverlay extends Screen {
       }
    }
 
-   private static void fillRounded(DrawContext ctx, int x, int y, int w, int h, int r, int color) {
+   private static void fillRounded(class_332 ctx, int x, int y, int w, int h, int r, int color) {
       if (r <= 0) {
          ctx.method_25294(x, y, x + w, y + h, color);
       } else {
@@ -356,7 +356,7 @@ public final class SettingsOverlay extends Screen {
       }
    }
 
-   private static void strokeRounded(DrawContext ctx, int x, int y, int w, int h, int r, int color) {
+   private static void strokeRounded(class_332 ctx, int x, int y, int w, int h, int r, int color) {
       ctx.method_25294(x + r, y, x + w - r, y + 1, color);
       ctx.method_25294(x + r, y + h - 1, x + w - r, y + h, color);
       ctx.method_25294(x, y + r, x + 1, y + h - r, color);
@@ -371,7 +371,7 @@ public final class SettingsOverlay extends Screen {
       }
    }
 
-   private static void fillCircle(DrawContext ctx, int cx, int cy, int r, int color) {
+   private static void fillCircle(class_332 ctx, int cx, int cy, int r, int color) {
       for (int dy = -r; dy <= r; dy++) {
          for (int dx = -r; dx <= r; dx++) {
             if (dx * dx + dy * dy <= r * r) {

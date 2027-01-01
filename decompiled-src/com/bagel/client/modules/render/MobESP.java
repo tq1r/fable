@@ -13,12 +13,12 @@ import com.bagel.client.theme.ColorModeContext;
 import com.bagel.client.theme.ThemeManager;
 import com.bagel.client.util.RenderUtils;
 import java.util.ArrayList;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.LivingEntity;
-import net.minecraft.entity.mob.Monster;
-import net.minecraft.entity.passive.AnimalEntity;
-import net.minecraft.entity.passive.VillagerEntity;
-import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.class_1297;
+import net.minecraft.class_1309;
+import net.minecraft.class_1429;
+import net.minecraft.class_1569;
+import net.minecraft.class_1646;
+import net.minecraft.class_1657;
 
 public final class MobESP extends Module {
    private final CycleSetting style = new CycleSetting("Style", "Boxes, tracers, or both.", new String[]{"Boxes", "Tracers", "Both"}, 0);
@@ -53,24 +53,24 @@ public final class MobESP extends Module {
          boolean wantPassives = this.passives.isChecked();
          boolean wantVillagers = this.villagers.isChecked();
          if (wantHostiles || wantPassives || wantVillagers) {
-            ArrayList<LivingEntity> mobs = new ArrayList<>();
+            ArrayList<class_1309> mobs = new ArrayList<>();
             double maxDistSq = this.distance.getValue() * this.distance.getValue();
             double px = BagelClient.MC.field_1724.method_23317();
             double py = BagelClient.MC.field_1724.method_23318();
             double pz = BagelClient.MC.field_1724.method_23321();
 
-            for (Entity entity : BagelClient.MC.field_1687.method_18112()) {
+            for (class_1297 entity : BagelClient.MC.field_1687.method_18112()) {
                double dz;
                double dy;
                double dx;
-               LivingEntity living;
-               if (entity instanceof LivingEntity
-                  && (living = (LivingEntity)entity).method_5805()
-                  && !(living instanceof PlayerEntity)
+               class_1309 living;
+               if (entity instanceof class_1309
+                  && (living = (class_1309)entity).method_5805()
+                  && !(living instanceof class_1657)
                   && (
-                     wantHostiles && living instanceof Monster
-                        || wantVillagers && living instanceof VillagerEntity
-                        || wantPassives && living instanceof AnimalEntity
+                     wantHostiles && living instanceof class_1569
+                        || wantVillagers && living instanceof class_1646
+                        || wantPassives && living instanceof class_1429
                   )
                   && !((dx = living.method_23317() - px) * dx + (dy = living.method_23318() - py) * dy + (dz = living.method_23321() - pz) * dz > maxDistSq)) {
                   mobs.add(living);
@@ -103,15 +103,15 @@ public final class MobESP extends Module {
       }
    }
 
-   public int getColor(LivingEntity mob) {
+   public int getColor(class_1309 mob) {
       int b;
       int g;
       int r;
-      if (mob instanceof Monster) {
+      if (mob instanceof class_1569) {
          r = 224;
          g = 76;
          b = 60;
-      } else if (mob instanceof VillagerEntity) {
+      } else if (mob instanceof class_1646) {
          r = 76;
          g = 200;
          b = 214;

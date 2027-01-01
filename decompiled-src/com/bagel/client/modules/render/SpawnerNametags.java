@@ -12,15 +12,15 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.MobSpawnerBlockEntity;
-import net.minecraft.block.entity.TrialSpawnerBlockEntity;
-import net.minecraft.entity.Entity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.ChunkPos;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.world.chunk.ChunkStatus;
-import net.minecraft.world.chunk.WorldChunk;
+import net.minecraft.class_1297;
+import net.minecraft.class_1923;
+import net.minecraft.class_2338;
+import net.minecraft.class_2586;
+import net.minecraft.class_2636;
+import net.minecraft.class_2806;
+import net.minecraft.class_2818;
+import net.minecraft.class_3532;
+import net.minecraft.class_8961;
 
 public final class SpawnerNametags extends Module {
    private final SliderSetting distance = new SliderSetting("Distance", "How far to scan for spawners.", 64.0, 16.0, 256.0, 16.0, " blocks");
@@ -74,25 +74,25 @@ public final class SpawnerNametags extends Module {
       this.spawners.clear();
       this.scannedChunks.clear();
       int r = (int)Math.ceil(this.distance.getValue() / 16.0);
-      int playerChunkX = MathHelper.method_15357(BagelClient.MC.field_1724.method_23317()) >> 4;
-      int playerChunkZ = MathHelper.method_15357(BagelClient.MC.field_1724.method_23321()) >> 4;
+      int playerChunkX = class_3532.method_15357(BagelClient.MC.field_1724.method_23317()) >> 4;
+      int playerChunkZ = class_3532.method_15357(BagelClient.MC.field_1724.method_23321()) >> 4;
       double maxDistSq = this.distance.getValue() * this.distance.getValue();
 
       for (int cx = playerChunkX - r; cx <= playerChunkX + r; cx++) {
          for (int cz = playerChunkZ - r; cz <= playerChunkZ + r; cz++) {
-            long key = ChunkPos.method_8331(cx, cz);
+            long key = class_1923.method_8331(cx, cz);
             if (!this.scannedChunks.contains(key)) {
                this.scannedChunks.add(key);
-               if (BagelClient.MC.field_1687.method_8402(cx, cz, ChunkStatus.field_12803, false) instanceof WorldChunk chunk) {
-                  for (BlockEntity be : chunk.method_12214().values()) {
-                     if (be instanceof MobSpawnerBlockEntity || be instanceof TrialSpawnerBlockEntity) {
-                        BlockPos pos = be.method_11016();
+               if (BagelClient.MC.field_1687.method_8402(cx, cz, class_2806.field_12803, false) instanceof class_2818 chunk) {
+                  for (class_2586 be : chunk.method_12214().values()) {
+                     if (be instanceof class_2636 || be instanceof class_8961) {
+                        class_2338 pos = be.method_11016();
                         double dx = pos.method_10263() + 0.5 - BagelClient.MC.field_1724.method_23317();
                         double dy = pos.method_10264() + 0.5 - BagelClient.MC.field_1724.method_23318();
                         double dz = pos.method_10260() + 0.5 - BagelClient.MC.field_1724.method_23321();
                         if (!(dx * dx + dy * dy + dz * dz > maxDistSq)) {
                            String mobName = this.getMobName(be, pos);
-                           boolean isTrial = be instanceof TrialSpawnerBlockEntity;
+                           boolean isTrial = be instanceof class_8961;
                            this.spawners.add(new SpawnerNametags.SpawnerEntry(pos, mobName, isTrial));
                         }
                      }
@@ -103,10 +103,10 @@ public final class SpawnerNametags extends Module {
       }
    }
 
-   private String getMobName(BlockEntity be, BlockPos pos) {
-      if (be instanceof MobSpawnerBlockEntity spawner) {
+   private String getMobName(class_2586 be, class_2338 pos) {
+      if (be instanceof class_2636 spawner) {
          try {
-            Entity ent = spawner.method_11390().method_8283(BagelClient.MC.field_1687, pos);
+            class_1297 ent = spawner.method_11390().method_8283(BagelClient.MC.field_1687, pos);
             if (ent != null) {
                return ent.method_5477().getString();
             }
@@ -115,7 +115,7 @@ public final class SpawnerNametags extends Module {
 
          return "Spawner";
       } else {
-         return be instanceof TrialSpawnerBlockEntity ? "Trial Spawner" : "Spawner";
+         return be instanceof class_8961 ? "Trial Spawner" : "Spawner";
       }
    }
 
@@ -147,11 +147,11 @@ public final class SpawnerNametags extends Module {
    }
 
    private static final class SpawnerEntry {
-      final BlockPos pos;
+      final class_2338 pos;
       final String mobName;
       final boolean isTrial;
 
-      SpawnerEntry(BlockPos pos, String mobName, boolean isTrial) {
+      SpawnerEntry(class_2338 pos, String mobName, boolean isTrial) {
          this.pos = pos;
          this.mobName = mobName;
          this.isTrial = isTrial;

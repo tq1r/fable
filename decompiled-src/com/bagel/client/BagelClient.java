@@ -27,7 +27,7 @@ import java.util.Date;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.AfterEntities;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.class_310;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -35,7 +35,7 @@ public final class BagelClient implements ClientModInitializer {
    public static final String NAME = "Bagel";
    public static final String VERSION = "1.0.0";
    public static final Logger LOGGER = LoggerFactory.getLogger("bagel-client");
-   public static final MinecraftClient MC = MinecraftClient.method_1551();
+   public static final class_310 MC = class_310.method_1551();
    public static final long STARTUP_MS = System.currentTimeMillis();
    public static int hudEditKey = 296;
    public static final int HUD_EDIT_KEY = 296;

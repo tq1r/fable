@@ -3,13 +3,13 @@ package com.bagel.client.mixin;
 import com.bagel.client.BagelClient;
 import com.bagel.client.license.LicenseManager;
 import com.bagel.client.toast.Toast;
-import net.minecraft.client.gui.screen.multiplayer.ConnectScreen;
+import net.minecraft.class_412;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(ConnectScreen.class)
+@Mixin(class_412.class)
 public class ConnectScreenMixin {
    @Inject(at = @At("HEAD"), method = "method_36877", cancellable = true)
    private static void bagel$blockMultiplayer(CallbackInfo ci) {

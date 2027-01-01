@@ -12,8 +12,8 @@ import com.bagel.client.theme.ColorModeContext;
 import com.bagel.client.theme.ThemeManager;
 import com.bagel.client.util.RenderUtils;
 import java.util.ArrayList;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.ItemEntity;
+import net.minecraft.class_1297;
+import net.minecraft.class_1542;
 
 public final class ItemESP extends Module {
    private final CycleSetting style = new CycleSetting("Style", "Boxes, tracers, or both.", new String[]{"Boxes", "Tracers", "Both"}, 0);
@@ -38,19 +38,19 @@ public final class ItemESP extends Module {
 
    private void onWorldRender(WorldRenderListener.WorldRenderEvent event) {
       if (this.isEnabled() && BagelClient.MC.field_1724 != null && BagelClient.MC.field_1687 != null) {
-         ArrayList<ItemEntity> items = new ArrayList<>();
+         ArrayList<class_1542> items = new ArrayList<>();
          double maxDistSq = this.distance.getValue() * this.distance.getValue();
          double px = BagelClient.MC.field_1724.method_23317();
          double py = BagelClient.MC.field_1724.method_23318();
          double pz = BagelClient.MC.field_1724.method_23321();
 
-         for (Entity entity : BagelClient.MC.field_1687.method_18112()) {
+         for (class_1297 entity : BagelClient.MC.field_1687.method_18112()) {
             double dz;
             double dy;
             double dx;
-            ItemEntity item;
-            if (entity instanceof ItemEntity
-               && (item = (ItemEntity)entity).method_5805()
+            class_1542 item;
+            if (entity instanceof class_1542
+               && (item = (class_1542)entity).method_5805()
                && !((dx = item.method_23317() - px) * dx + (dy = item.method_23318() - py) * dy + (dz = item.method_23321() - pz) * dz > maxDistSq)) {
                items.add(item);
             }

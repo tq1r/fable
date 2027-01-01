@@ -13,7 +13,7 @@ import com.bagel.client.util.RenderUtils;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.class_310;
 
 public final class SuspiciousChunks extends Module implements UpdateListener, WorldRenderListener {
    private final SliderSetting scanRadius = new SliderSetting("Scan Radius", "Chunk scan radius", 6.0, 2.0, 12.0, 1.0, " chunks");
@@ -100,7 +100,7 @@ public final class SuspiciousChunks extends Module implements UpdateListener, Wo
    @Override
    public void onUpdate(UpdateListener.UpdateEvent event) {
       if (this.isEnabled()) {
-         MinecraftClient mc = MinecraftClient.method_1551();
+         class_310 mc = class_310.method_1551();
          if (mc.field_1724 != null) {
             int pcx = (int)mc.field_1724.method_23317() >> 4;
             int pcz = (int)mc.field_1724.method_23321() >> 4;
@@ -117,7 +117,7 @@ public final class SuspiciousChunks extends Module implements UpdateListener, Wo
    @Override
    public void onWorldRender(WorldRenderListener.WorldRenderEvent event) {
       if (this.isEnabled()) {
-         MinecraftClient mc = MinecraftClient.method_1551();
+         class_310 mc = class_310.method_1551();
          if (mc.field_1724 != null) {
             int pcx = (int)mc.field_1724.method_23317() >> 4;
             int pcz = (int)mc.field_1724.method_23321() >> 4;

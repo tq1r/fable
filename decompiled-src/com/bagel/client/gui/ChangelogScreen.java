@@ -8,14 +8,14 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
+import net.minecraft.class_2561;
+import net.minecraft.class_2960;
+import net.minecraft.class_332;
+import net.minecraft.class_4185;
+import net.minecraft.class_437;
 
-public final class ChangelogScreen extends Screen {
-   private static final Identifier CHANGELOG_ID = Identifier.method_60655("bagel-client", "changelog.txt");
+public final class ChangelogScreen extends class_437 {
+   private static final class_2960 CHANGELOG_ID = class_2960.method_60655("bagel-client", "changelog.txt");
    private static final int COLOR_BG = -183233512;
    private static final int COLOR_HEADER = -1447968;
    private static final int COLOR_VERSION = -858940;
@@ -34,7 +34,7 @@ public final class ChangelogScreen extends Screen {
    private static final int HEADER_HEIGHT = 40;
 
    public ChangelogScreen(String version) {
-      super(Text.method_43470("Bagel Client — What's New"));
+      super(class_2561.method_43470("Bagel Client — What's New"));
       this.version = version;
    }
 
@@ -45,7 +45,9 @@ public final class ChangelogScreen extends Screen {
       int buttonW = 100;
       int buttonY = this.field_22790 - 30;
       this.method_37063(
-         ButtonWidget.method_46430(Text.method_43470("Got it"), b -> this.method_25419()).method_46434(cx - buttonW / 2, buttonY, buttonW, 20).method_46431()
+         class_4185.method_46430(class_2561.method_43470("Got it"), b -> this.method_25419())
+            .method_46434(cx - buttonW / 2, buttonY, buttonW, 20)
+            .method_46431()
       );
    }
 
@@ -76,11 +78,11 @@ public final class ChangelogScreen extends Screen {
       }
    }
 
-   public void method_25394(DrawContext context, int mouseX, int mouseY, float delta) {
+   public void method_25394(class_332 context, int mouseX, int mouseY, float delta) {
       context.method_25294(0, 0, this.field_22789, this.field_22790, -183233512);
       int headerY = 16;
-      context.method_27534(this.field_22793, Text.method_43470("BAGEL CLIENT"), this.field_22789 / 2, headerY, -1447968);
-      context.method_27534(this.field_22793, Text.method_43470("What's New in v" + this.version), this.field_22789 / 2, headerY + 12, -858940);
+      context.method_27534(this.field_22793, class_2561.method_43470("BAGEL CLIENT"), this.field_22789 / 2, headerY, -1447968);
+      context.method_27534(this.field_22793, class_2561.method_43470("What's New in v" + this.version), this.field_22789 / 2, headerY + 12, -858940);
       int accentY = headerY + 28;
       context.method_25294(this.field_22789 / 2 - 80, accentY, this.field_22789 / 2 + 80, accentY + 1, ColorUtil.withAlpha(-858940, 0.7));
       int contentTop = 56;

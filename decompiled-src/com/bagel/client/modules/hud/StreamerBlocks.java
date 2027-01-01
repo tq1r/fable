@@ -12,7 +12,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.class_332;
 
 public final class StreamerBlocks extends HudModule {
    private static final int DEFAULT_COLOR = -15461354;
@@ -48,7 +48,7 @@ public final class StreamerBlocks extends HudModule {
 
    private void onGuiRender(GuiRenderListener.GuiRenderEvent event) {
       if (this.isEnabled() && BagelClient.MC.field_1724 != null) {
-         DrawContext ctx = event.context;
+         class_332 ctx = event.context;
          boolean editing = BagelClient.MC.field_1755 != null;
          double alpha = this.opacity.getValue();
          int fillColor = ColorUtil.withAlpha(this.blockColor.getColor(), alpha);

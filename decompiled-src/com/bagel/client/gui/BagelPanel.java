@@ -12,8 +12,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.util.Identifier;
+import net.minecraft.class_2960;
+import net.minecraft.class_332;
 
 public final class BagelPanel {
    public static final int WIDTH = 140;
@@ -227,7 +227,7 @@ public final class BagelPanel {
       }
    }
 
-   public void render(DrawContext ctx, double alpha, int mouseX, int mouseY, String searchQuery) {
+   public void render(class_332 ctx, double alpha, int mouseX, int mouseY, String searchQuery) {
       int ix = (int)this.x;
       int iy = (int)this.y;
       this.tickAnimations(this.frameDt(), mouseX, mouseY, searchQuery);
@@ -304,7 +304,7 @@ public final class BagelPanel {
       }
    }
 
-   private void renderHeaderText(DrawContext ctx, int ix, int iy, double alpha, int mouseX, int mouseY) {
+   private void renderHeaderText(class_332 ctx, int ix, int iy, double alpha, int mouseX, int mouseY) {
       double hoverT = this.headerHoverAnim.getValue();
       if (hoverT > 0.01) {
          ClickGui.fillRoundedRect(ctx, ix, iy, 140, 28, 8, ColorUtil.withAlpha(ClickGui.CREAM, alpha * 0.08 * hoverT));
@@ -313,7 +313,7 @@ public final class BagelPanel {
       int iconSize = 14;
       int iconX = ix + 5;
       int iconY = iy + (28 - iconSize) / 2;
-      Identifier iconId = getCategoryIcon(this.category, this.kind);
+      class_2960 iconId = getCategoryIcon(this.category, this.kind);
       if (iconId != null) {
          ctx.method_25290(iconId, iconX, iconY, 1.0F, 1.0F, iconSize, iconSize, 16, 16);
       } else {
@@ -355,7 +355,7 @@ public final class BagelPanel {
       );
    }
 
-   private void renderModuleEntry(DrawContext ctx, Module m, int rowX, int rowY, int rowW, double alpha, int mouseX, int mouseY) {
+   private void renderModuleEntry(class_332 ctx, Module m, int rowX, int rowY, int rowW, double alpha, int mouseX, int mouseY) {
       if (m instanceof ThemePresetModule) {
          this.renderThemePresetEntry(ctx, (ThemePresetModule)m, rowX, rowY, rowW, alpha, mouseX, mouseY);
       } else {
@@ -388,7 +388,7 @@ public final class BagelPanel {
       }
    }
 
-   private void renderThemePresetEntry(DrawContext ctx, ThemePresetModule tpm, int rowX, int rowY, int rowW, double alpha, int mouseX, int mouseY) {
+   private void renderThemePresetEntry(class_332 ctx, ThemePresetModule tpm, int rowX, int rowY, int rowW, double alpha, int mouseX, int mouseY) {
       Theme preset = tpm.getPreset();
       boolean active = tpm.isEnabled();
       double hoverT = this.hoverAnimFor(tpm).getValue();
@@ -408,7 +408,7 @@ public final class BagelPanel {
       }
    }
 
-   private void renderCreditsBody(DrawContext ctx, int ix, int bodyY, int bodyH, double alpha) {
+   private void renderCreditsBody(class_332 ctx, int ix, int bodyY, int bodyH, double alpha) {
       String[] lines = new String[]{
          "BAGEL CLIENT v1.0.0",
          "",
@@ -573,9 +573,9 @@ public final class BagelPanel {
       this.scrollTargetOffset = 0.0;
    }
 
-   private static Identifier getCategoryIcon(Category category, BagelPanel.Kind kind) {
+   private static class_2960 getCategoryIcon(Category category, BagelPanel.Kind kind) {
       if (kind == BagelPanel.Kind.CREDITS) {
-         return Identifier.method_60655("minecraft", "textures/item/enchanted_book.png");
+         return class_2960.method_60655("minecraft", "textures/item/enchanted_book.png");
       }
 
       if (category == null) {
@@ -584,17 +584,17 @@ public final class BagelPanel {
 
       switch (category) {
          case ESP:
-            return Identifier.method_60655("minecraft", "textures/item/ender_eye.png");
+            return class_2960.method_60655("minecraft", "textures/item/ender_eye.png");
          case VISUAL:
-            return Identifier.method_60655("minecraft", "textures/item/spyglass.png");
+            return class_2960.method_60655("minecraft", "textures/item/spyglass.png");
          case WORLD:
-            return Identifier.method_60655("minecraft", "textures/item/map.png");
+            return class_2960.method_60655("minecraft", "textures/item/map.png");
          case RENDER:
-            return Identifier.method_60655("minecraft", "textures/item/amethyst_shard.png");
+            return class_2960.method_60655("minecraft", "textures/item/amethyst_shard.png");
          case HUD:
-            return Identifier.method_60655("minecraft", "textures/item/clock_00.png");
+            return class_2960.method_60655("minecraft", "textures/item/clock_00.png");
          case THEME:
-            return Identifier.method_60655("minecraft", "textures/item/nether_star.png");
+            return class_2960.method_60655("minecraft", "textures/item/nether_star.png");
          default:
             return null;
       }

@@ -11,16 +11,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.Map.Entry;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.world.chunk.ChunkStatus;
-import net.minecraft.world.chunk.WorldChunk;
+import net.minecraft.class_2246;
+import net.minecraft.class_2248;
+import net.minecraft.class_2338;
+import net.minecraft.class_2586;
+import net.minecraft.class_2680;
+import net.minecraft.class_2806;
+import net.minecraft.class_2818;
+import net.minecraft.class_310;
+import net.minecraft.class_3532;
+import net.minecraft.class_638;
 
 public final class EvidenceEngine {
    private static EvidenceEngine instance;
@@ -29,7 +29,7 @@ public final class EvidenceEngine {
    private final Set<Long> queuedKeys = new HashSet<>();
    private List<CandidateZone> candidates = new ArrayList<>();
    private final Set<Long> dirtyChunks = new HashSet<>();
-   private ClientWorld currentWorld;
+   private class_638 currentWorld;
    private String currentDimension = "";
    private int scanBudget = 4;
    private int scanRange = 8;
@@ -77,7 +77,7 @@ public final class EvidenceEngine {
       this.dirtyChunks.add(chunkKey);
    }
 
-   public void tick(ClientWorld world) {
+   public void tick(class_638 world) {
       if (this.enabled && world != null) {
          if (world != this.currentWorld) {
             this.currentWorld = world;
@@ -123,11 +123,11 @@ public final class EvidenceEngine {
       }
    }
 
-   private void enqueueNearbyChunks(ClientWorld world) {
-      MinecraftClient mc = MinecraftClient.method_1551();
+   private void enqueueNearbyChunks(class_638 world) {
+      class_310 mc = class_310.method_1551();
       if (mc.field_1724 != null) {
-         int pcx = MathHelper.method_15357(mc.field_1724.method_23317()) >> 4;
-         int pcz = MathHelper.method_15357(mc.field_1724.method_23321()) >> 4;
+         int pcx = class_3532.method_15357(mc.field_1724.method_23317()) >> 4;
+         int pcz = class_3532.method_15357(mc.field_1724.method_23321()) >> 4;
 
          for (int r = 0; r <= this.scanRange; r++) {
             for (int dx = -r; dx <= r; dx++) {
@@ -140,7 +140,7 @@ public final class EvidenceEngine {
                         String cacheKey = ChunkEvidenceResult.cacheKey(this.currentDimension, cx, cz);
                         ChunkEvidenceResult cached = this.cache.get(cacheKey);
                         if ((cached == null || !cached.valid || cached.getAgeMs() >= 5000L)
-                           && world.method_8402(cx, cz, ChunkStatus.field_12803, false) instanceof WorldChunk) {
+                           && world.method_8402(cx, cz, class_2806.field_12803, false) instanceof class_2818) {
                            this.scanQueue.add(new long[]{cx, cz});
                            this.queuedKeys.add(key);
                         }
@@ -152,7 +152,7 @@ public final class EvidenceEngine {
       }
    }
 
-   private void processQueue(ClientWorld world) {
+   private void processQueue(class_638 world) {
       int processed = 0;
 
       while (!this.scanQueue.isEmpty() && processed < this.scanBudget) {
@@ -160,8 +160,8 @@ public final class EvidenceEngine {
          int cx = (int)entry[0];
          int cz = (int)entry[1];
          this.queuedKeys.remove((long)cx << 32 | cz & 4294967295L);
-         if (world.method_8402(cx, cz, ChunkStatus.field_12803, false) instanceof WorldChunk) {
-            WorldChunk chunk = (WorldChunk)world.method_8402(cx, cz, ChunkStatus.field_12803, false);
+         if (world.method_8402(cx, cz, class_2806.field_12803, false) instanceof class_2818) {
+            class_2818 chunk = (class_2818)world.method_8402(cx, cz, class_2806.field_12803, false);
             ChunkEvidenceResult result = this.analyzeChunk(chunk, cx, cz, this.currentDimension);
             this.cache.put(result.cacheKey(), result);
             processed++;
@@ -169,16 +169,16 @@ public final class EvidenceEngine {
       }
    }
 
-   private ChunkEvidenceResult analyzeChunk(WorldChunk chunk, int cx, int cz, String dimension) {
+   private ChunkEvidenceResult analyzeChunk(class_2818 chunk, int cx, int cz, String dimension) {
       ChunkEvidenceResult result = new ChunkEvidenceResult(dimension, cx, cz);
       int baseX = cx << 4;
       int baseZ = cz << 4;
 
-      for (Entry<BlockPos, BlockEntity> entry : chunk.method_12214().entrySet()) {
-         BlockPos pos = entry.getKey();
-         BlockEntity be = entry.getValue();
+      for (Entry<class_2338, class_2586> entry : chunk.method_12214().entrySet()) {
+         class_2338 pos = entry.getKey();
+         class_2586 be = entry.getValue();
 
-         Block block;
+         class_2248 block;
          try {
             block = be.method_11010().method_26204();
          } catch (Exception e) {
@@ -197,12 +197,12 @@ public final class EvidenceEngine {
       for (int x = 0; x < 16; x += 2) {
          for (int z = 0; z < 16; z += 2) {
             for (int y = bottomY; y < topY; y += 2) {
-               BlockPos pos = new BlockPos(baseX + x, y, baseZ + z);
+               class_2338 pos = new class_2338(baseX + x, y, baseZ + z);
 
-               Block block;
+               class_2248 block;
                int luminance;
                try {
-                  BlockState state = chunk.method_8320(pos);
+                  class_2680 state = chunk.method_8320(pos);
                   block = state.method_26204();
                   luminance = state.method_26213();
                } catch (Exception e) {
@@ -478,37 +478,37 @@ public final class EvidenceEngine {
       this.maxRetained = Math.max(16, m);
    }
 
-   public static boolean isStorageBlock(Block block) {
-      return block == Blocks.field_10034
-         || block == Blocks.field_10380
-         || block == Blocks.field_16328
-         || block == Blocks.field_10443
-         || block == Blocks.field_10312
-         || block == Blocks.field_10200
-         || block == Blocks.field_10228
+   public static boolean isStorageBlock(class_2248 block) {
+      return block == class_2246.field_10034
+         || block == class_2246.field_10380
+         || block == class_2246.field_16328
+         || block == class_2246.field_10443
+         || block == class_2246.field_10312
+         || block == class_2246.field_10200
+         || block == class_2246.field_10228
          || block.toString().contains("shulker");
    }
 
-   public static boolean isWorkstation(Block block) {
-      return block == Blocks.field_9980
-         || block == Blocks.field_10181
-         || block == Blocks.field_16333
-         || block == Blocks.field_16334
-         || block == Blocks.field_10333
-         || block == Blocks.field_10485
-         || block == Blocks.field_10535
-         || block == Blocks.field_10105
-         || block == Blocks.field_10414
-         || block == Blocks.field_16329
-         || block == Blocks.field_16330
-         || block == Blocks.field_16331
-         || block == Blocks.field_16336
-         || block == Blocks.field_10083
-         || block == Blocks.field_16335
-         || block == Blocks.field_16337;
+   public static boolean isWorkstation(class_2248 block) {
+      return block == class_2246.field_9980
+         || block == class_2246.field_10181
+         || block == class_2246.field_16333
+         || block == class_2246.field_16334
+         || block == class_2246.field_10333
+         || block == class_2246.field_10485
+         || block == class_2246.field_10535
+         || block == class_2246.field_10105
+         || block == class_2246.field_10414
+         || block == class_2246.field_16329
+         || block == class_2246.field_16330
+         || block == class_2246.field_16331
+         || block == class_2246.field_16336
+         || block == class_2246.field_10083
+         || block == class_2246.field_16335
+         || block == class_2246.field_16337;
    }
 
-   public static boolean isSuspiciousBlock(Block block) {
+   public static boolean isSuspiciousBlock(class_2248 block) {
       if (isStorageBlock(block)) {
          return false;
       } else if (isWorkstation(block)) {
@@ -516,116 +516,116 @@ public final class EvidenceEngine {
       } else if (block.toString().contains("bed")) {
          return false;
       } else {
-         return block == Blocks.field_10260
+         return block == class_2246.field_10260
             ? false
-            : block == Blocks.field_10375
-               || block == Blocks.field_16332
-               || block == Blocks.field_10223
-               || block == Blocks.field_10179
-               || block == Blocks.field_10593
-               || block == Blocks.field_23261
-               || block == Blocks.field_23152
-               || block == Blocks.field_10398
-               || block == Blocks.field_10525
-               || block == Blocks.field_10465
-               || block == Blocks.field_10008
-               || block == Blocks.field_10560
-               || block == Blocks.field_10615
-               || block == Blocks.field_10282
-               || block == Blocks.field_10081;
+            : block == class_2246.field_10375
+               || block == class_2246.field_16332
+               || block == class_2246.field_10223
+               || block == class_2246.field_10179
+               || block == class_2246.field_10593
+               || block == class_2246.field_23261
+               || block == class_2246.field_23152
+               || block == class_2246.field_10398
+               || block == class_2246.field_10525
+               || block == class_2246.field_10465
+               || block == class_2246.field_10008
+               || block == class_2246.field_10560
+               || block == class_2246.field_10615
+               || block == class_2246.field_10282
+               || block == class_2246.field_10081;
       }
    }
 
-   public static boolean isNaturalLight(Block block) {
-      return block == Blocks.field_10164
-         || block == Blocks.field_28411
-         || block == Blocks.field_22122
-         || block == Blocks.field_10174
-         || block == Blocks.field_10092
-         || block == Blocks.field_10036
-         || block == Blocks.field_22089
-         || block == Blocks.field_10027
-         || block == Blocks.field_10613
-         || block == Blocks.field_10455
-         || block == Blocks.field_10251
-         || block == Blocks.field_10559
-         || block == Blocks.field_10171
-         || block == Blocks.field_22423;
+   public static boolean isNaturalLight(class_2248 block) {
+      return block == class_2246.field_10164
+         || block == class_2246.field_28411
+         || block == class_2246.field_22122
+         || block == class_2246.field_10174
+         || block == class_2246.field_10092
+         || block == class_2246.field_10036
+         || block == class_2246.field_22089
+         || block == class_2246.field_10027
+         || block == class_2246.field_10613
+         || block == class_2246.field_10455
+         || block == class_2246.field_10251
+         || block == class_2246.field_10559
+         || block == class_2246.field_10171
+         || block == class_2246.field_22423;
    }
 
-   public static int getBlockWeight(Block block) {
-      if (block == Blocks.field_10443) {
+   public static int getBlockWeight(class_2248 block) {
+      if (block == class_2246.field_10443) {
          return 5;
       } else if (block.toString().contains("shulker")) {
          return 5;
-      } else if (block == Blocks.field_10034 || block == Blocks.field_10380) {
+      } else if (block == class_2246.field_10034 || block == class_2246.field_10380) {
          return 4;
-      } else if (block == Blocks.field_16328) {
+      } else if (block == class_2246.field_16328) {
          return 3;
-      } else if (block == Blocks.field_10333 || block == Blocks.field_10485) {
+      } else if (block == class_2246.field_10333 || block == class_2246.field_10485) {
          return 3;
-      } else if (block == Blocks.field_10181 || block == Blocks.field_16333 || block == Blocks.field_16334) {
+      } else if (block == class_2246.field_10181 || block == class_2246.field_16333 || block == class_2246.field_16334) {
          return 2;
-      } else if (block == Blocks.field_9980 || block == Blocks.field_16329) {
+      } else if (block == class_2246.field_9980 || block == class_2246.field_16329) {
          return 2;
-      } else if (block == Blocks.field_10535 || block == Blocks.field_10105 || block == Blocks.field_10414) {
+      } else if (block == class_2246.field_10535 || block == class_2246.field_10105 || block == class_2246.field_10414) {
          return 2;
-      } else if (block == Blocks.field_10312 || block == Blocks.field_10200 || block == Blocks.field_10228) {
+      } else if (block == class_2246.field_10312 || block == class_2246.field_10200 || block == class_2246.field_10228) {
          return 2;
-      } else if (block == Blocks.field_10260) {
+      } else if (block == class_2246.field_10260) {
          return 8;
       } else if (block.toString().contains("bed")) {
          return 3;
-      } else if (block == Blocks.field_16330) {
+      } else if (block == class_2246.field_16330) {
          return 1;
-      } else if (block == Blocks.field_16332) {
+      } else if (block == class_2246.field_16332) {
          return 1;
-      } else if (block == Blocks.field_10223) {
+      } else if (block == class_2246.field_10223) {
          return 1;
-      } else if (block == Blocks.field_10179) {
+      } else if (block == class_2246.field_10179) {
          return 1;
-      } else if (block == Blocks.field_10593) {
+      } else if (block == class_2246.field_10593) {
          return 1;
-      } else if (block == Blocks.field_10375) {
+      } else if (block == class_2246.field_10375) {
          return 2;
-      } else if (block == Blocks.field_23261) {
+      } else if (block == class_2246.field_23261) {
          return 2;
       } else {
-         return block == Blocks.field_10398 ? 3 : 0;
+         return block == class_2246.field_10398 ? 3 : 0;
       }
    }
 
-   public static String getBlockName(Block block) {
-      if (block == Blocks.field_10034) {
+   public static String getBlockName(class_2248 block) {
+      if (block == class_2246.field_10034) {
          return "Chest";
-      } else if (block == Blocks.field_10380) {
+      } else if (block == class_2246.field_10380) {
          return "Trapped Chest";
-      } else if (block == Blocks.field_16328) {
+      } else if (block == class_2246.field_16328) {
          return "Barrel";
-      } else if (block == Blocks.field_10443) {
+      } else if (block == class_2246.field_10443) {
          return "Ender Chest";
-      } else if (block == Blocks.field_10312) {
+      } else if (block == class_2246.field_10312) {
          return "Hopper";
-      } else if (block == Blocks.field_10260) {
+      } else if (block == class_2246.field_10260) {
          return "Spawner";
-      } else if (block == Blocks.field_10181) {
+      } else if (block == class_2246.field_10181) {
          return "Furnace";
-      } else if (block == Blocks.field_16333) {
+      } else if (block == class_2246.field_16333) {
          return "Blast Furnace";
-      } else if (block == Blocks.field_16334) {
+      } else if (block == class_2246.field_16334) {
          return "Smoker";
-      } else if (block == Blocks.field_10333) {
+      } else if (block == class_2246.field_10333) {
          return "Brewing Stand";
-      } else if (block == Blocks.field_10485) {
+      } else if (block == class_2246.field_10485) {
          return "Enchanting Table";
-      } else if (block == Blocks.field_10535) {
+      } else if (block == class_2246.field_10535) {
          return "Anvil";
       } else {
-         return block == Blocks.field_9980 ? "Crafting Table" : block.method_9518().getString();
+         return block == class_2246.field_9980 ? "Crafting Table" : block.method_9518().getString();
       }
    }
 
-   private Evidence classifyBlockEntity(Block block, BlockPos pos, int cx, int cz, String dim) {
+   private Evidence classifyBlockEntity(class_2248 block, class_2338 pos, int cx, int cz, String dim) {
       int weight = getBlockWeight(block);
       if (weight == 0) {
          return null;
@@ -633,7 +633,7 @@ public final class EvidenceEngine {
 
       EvidenceType type;
       String desc;
-      if (block == Blocks.field_10260) {
+      if (block == class_2246.field_10260) {
          type = EvidenceType.UTILITY;
          desc = "Spawner";
          weight = 8;
@@ -675,7 +675,7 @@ public final class EvidenceEngine {
       }
    }
 
-   private String getDimensionKey(ClientWorld world) {
+   private String getDimensionKey(class_638 world) {
       try {
          return world.method_27983().method_29177().toString();
       } catch (Exception e) {

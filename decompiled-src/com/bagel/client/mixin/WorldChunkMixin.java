@@ -1,18 +1,18 @@
 package com.bagel.client.mixin;
 
 import com.bagel.client.world.evidence.EvidenceEngine;
-import net.minecraft.block.BlockState;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.chunk.WorldChunk;
+import net.minecraft.class_2338;
+import net.minecraft.class_2680;
+import net.minecraft.class_2818;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(WorldChunk.class)
+@Mixin(class_2818.class)
 public class WorldChunkMixin {
    @Inject(at = @At("RETURN"), method = "method_12010", cancellable = false, require = 0)
-   private void bagel$onBlockChanged(BlockPos pos, BlockState state, boolean notify, CallbackInfoReturnable<BlockState> cir) {
+   private void bagel$onBlockChanged(class_2338 pos, class_2680 state, boolean notify, CallbackInfoReturnable<class_2680> cir) {
       try {
          EvidenceEngine engine = EvidenceEngine.getInstance();
          if (!engine.isActive()) {

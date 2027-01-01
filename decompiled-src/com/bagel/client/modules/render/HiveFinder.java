@@ -16,16 +16,16 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
-import net.minecraft.block.BeehiveBlock;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.ChunkPos;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.world.chunk.ChunkStatus;
-import net.minecraft.world.chunk.WorldChunk;
+import net.minecraft.class_1923;
+import net.minecraft.class_2246;
+import net.minecraft.class_2248;
+import net.minecraft.class_2338;
+import net.minecraft.class_2586;
+import net.minecraft.class_2680;
+import net.minecraft.class_2806;
+import net.minecraft.class_2818;
+import net.minecraft.class_3532;
+import net.minecraft.class_4481;
 
 public final class HiveFinder extends Module {
    private final SliderSetting mergeRadius = new SliderSetting(
@@ -69,8 +69,8 @@ public final class HiveFinder extends Module {
 
    private void onUpdate(UpdateListener.UpdateEvent event) {
       if (this.isEnabled() && BagelClient.MC.field_1724 != null && BagelClient.MC.field_1687 != null) {
-         int playerChunkX = MathHelper.method_15357(BagelClient.MC.field_1724.method_23317()) >> 4;
-         int playerChunkZ = MathHelper.method_15357(BagelClient.MC.field_1724.method_23321()) >> 4;
+         int playerChunkX = class_3532.method_15357(BagelClient.MC.field_1724.method_23317()) >> 4;
+         int playerChunkZ = class_3532.method_15357(BagelClient.MC.field_1724.method_23321()) >> 4;
          if (this.scanQueue.isEmpty()) {
             this.scannedChunks.clear();
 
@@ -78,7 +78,7 @@ public final class HiveFinder extends Module {
                for (int dx = -r; dx <= r; dx++) {
                   for (int dz = -r; dz <= r; dz++) {
                      if (Math.max(Math.abs(dx), Math.abs(dz)) == r) {
-                        long key = ChunkPos.method_8331(playerChunkX + dx, playerChunkZ + dz);
+                        long key = class_1923.method_8331(playerChunkX + dx, playerChunkZ + dz);
                         if (!this.queuedKeys.contains(key)) {
                            this.scanQueue.add(key);
                            this.queuedKeys.add(key);
@@ -97,19 +97,19 @@ public final class HiveFinder extends Module {
             int cx = (int)(key >> 32);
             int cz = (int)(key & 4294967295L);
             this.scannedChunks.add(key);
-            if (BagelClient.MC.field_1687.method_8402(cx, cz, ChunkStatus.field_12803, false) instanceof WorldChunk chunk) {
+            if (BagelClient.MC.field_1687.method_8402(cx, cz, class_2806.field_12803, false) instanceof class_2818 chunk) {
                this.scanChunk(chunk, cx, cz);
             }
          }
       }
    }
 
-   private void scanChunk(WorldChunk chunk, int cx, int cz) {
-      for (BlockEntity be : chunk.method_12214().values()) {
-         BlockPos pos = be.method_11016();
+   private void scanChunk(class_2818 chunk, int cx, int cz) {
+      for (class_2586 be : chunk.method_12214().values()) {
+         class_2338 pos = be.method_11016();
 
-         BlockState state;
-         Block block;
+         class_2680 state;
+         class_2248 block;
          try {
             state = BagelClient.MC.field_1687.method_8320(pos);
             block = state.method_26204();
@@ -117,9 +117,9 @@ public final class HiveFinder extends Module {
             continue;
          }
 
-         if ((block == Blocks.field_20422 || block == Blocks.field_20421)
-            && state.method_28498(BeehiveBlock.field_20420)
-            && (Integer)state.method_11654(BeehiveBlock.field_20420) >= 5) {
+         if ((block == class_2246.field_20422 || block == class_2246.field_20421)
+            && state.method_28498(class_4481.field_20420)
+            && (Integer)state.method_11654(class_4481.field_20420) >= 5) {
             this.addDetection(pos.method_10263() + 0.5, pos.method_10264(), pos.method_10260() + 0.5);
          }
       }

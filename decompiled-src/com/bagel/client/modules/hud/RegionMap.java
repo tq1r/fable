@@ -7,7 +7,7 @@ import com.bagel.client.gui.HudEditor;
 import com.bagel.client.module.settings.CheckboxSetting;
 import com.bagel.client.module.settings.SliderSetting;
 import com.bagel.client.util.ColorUtil;
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.class_332;
 
 public final class RegionMap extends HudModule {
    private final SliderSetting opacity = new SliderSetting("Opacity", "Background opacity of the region map.", 0.85, 0.0, 1.0, 0.05, "x");
@@ -31,7 +31,7 @@ public final class RegionMap extends HudModule {
          if (!BagelClient.isDebugHudOpen()) {
             RegionLayouts.RegionLayout layout = RegionLayouts.current();
             if (layout != null) {
-               DrawContext ctx = event.context;
+               class_332 ctx = event.context;
                int[] customPos = HudEditor.getCustomPosition(this.getName());
                int x;
                int y;

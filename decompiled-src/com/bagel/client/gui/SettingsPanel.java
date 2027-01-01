@@ -5,7 +5,7 @@ import com.bagel.client.module.Module;
 import com.bagel.client.module.settings.ColorSetting;
 import com.bagel.client.util.Animation;
 import com.bagel.client.util.ColorUtil;
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.class_332;
 
 public final class SettingsPanel implements SettingHost {
    public static final int WIDTH = 220;
@@ -126,7 +126,7 @@ public final class SettingsPanel implements SettingHost {
       return dt;
    }
 
-   public void render(DrawContext ctx, double alpha, int mouseX, int mouseY) {
+   public void render(class_332 ctx, double alpha, int mouseX, int mouseY) {
       if (this.module != null) {
          double dt = this.frameDt();
          double scrollFactor = 1.0 - Math.exp(-15.0 * dt);
@@ -182,7 +182,7 @@ public final class SettingsPanel implements SettingHost {
       }
    }
 
-   private void renderHeader(DrawContext ctx, int ix, int iy, double alpha, int mouseX, int mouseY) {
+   private void renderHeader(class_332 ctx, int ix, int iy, double alpha, int mouseX, int mouseY) {
       int glyphY = iy + (28 - 9) / 2 + 1;
       ctx.method_51433(BagelClient.MC.field_1772, "⚙", ix + 12, glyphY, ColorUtil.withAlpha(ClickGui.CREAM, alpha), false);
       int gearW = BagelClient.MC.field_1772.method_1727("⚙");
@@ -201,7 +201,7 @@ public final class SettingsPanel implements SettingHost {
       ctx.method_51433(BagelClient.MC.field_1772, "×", glyphX, glyphY2, ColorUtil.withAlpha(closeHover ? ClickGui.CREAM : ClickGui.MUTED, alpha), false);
    }
 
-   private void renderSubHeader(DrawContext ctx, int ix, int iy, double alpha, int mouseX, int mouseY) {
+   private void renderSubHeader(class_332 ctx, int ix, int iy, double alpha, int mouseX, int mouseY) {
       int subY = iy + 28;
       int pillX = this.pillX();
       int pillY = this.pillY();

@@ -13,8 +13,8 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.network.PlayerListEntry;
+import net.minecraft.class_332;
+import net.minecraft.class_640;
 
 public final class ClickGui implements NvgDrawable {
    private static final long OPEN_MS = 170L;
@@ -314,7 +314,7 @@ public final class ClickGui implements NvgDrawable {
       return eased;
    }
 
-   public void render(DrawContext ctx, int mouseX, int mouseY, float partialTicks) {
+   public void render(class_332 ctx, int mouseX, int mouseY, float partialTicks) {
       int sw = BagelClient.MC.method_22683().method_4486();
       int sh = BagelClient.MC.method_22683().method_4502();
       double eased = this.currentEased();
@@ -354,7 +354,7 @@ public final class ClickGui implements NvgDrawable {
       }
    }
 
-   private void renderTopBar(DrawContext ctx, int sw, double alpha, int mouseX, int mouseY) {
+   private void renderTopBar(class_332 ctx, int sw, double alpha, int mouseX, int mouseY) {
       String logo = "BAGEL CLIENT";
       String ver = " v1.0.0";
       int logoX = 12;
@@ -374,7 +374,7 @@ public final class ClickGui implements NvgDrawable {
       return 6;
    }
 
-   private void renderStatusBar(DrawContext ctx, int sw, double alpha, int mouseX, int mouseY) {
+   private void renderStatusBar(class_332 ctx, int sw, double alpha, int mouseX, int mouseY) {
       int gearX = this.gearX(sw);
       int gearY = this.gearY();
       String fpsVal = BagelClient.FPS != null ? String.valueOf(BagelClient.FPS.get()) : "--";
@@ -400,7 +400,7 @@ public final class ClickGui implements NvgDrawable {
    private String currentPingText() {
       try {
          if (BagelClient.MC.field_1724 != null && BagelClient.MC.method_1562() != null) {
-            PlayerListEntry entry = BagelClient.MC.method_1562().method_2871(BagelClient.MC.field_1724.method_5667());
+            class_640 entry = BagelClient.MC.method_1562().method_2871(BagelClient.MC.field_1724.method_5667());
             return entry == null ? "--ms" : Math.max(0, entry.method_2959()) + "ms";
          } else {
             return "--ms";
@@ -410,7 +410,7 @@ public final class ClickGui implements NvgDrawable {
       }
    }
 
-   private void renderSearchBar(DrawContext ctx, int sw, double alpha, int mouseX, int mouseY) {
+   private void renderSearchBar(class_332 ctx, int sw, double alpha, int mouseX, int mouseY) {
       int searchX = (sw - 280) / 2;
       int searchY = 14;
       fillRoundedRect(ctx, searchX, searchY, 280, 26, 7, ColorUtil.withAlpha(PANEL, alpha));
@@ -424,7 +424,7 @@ public final class ClickGui implements NvgDrawable {
       }
    }
 
-   private void renderInfoCard(DrawContext ctx, int sw, int sh, double alpha) {
+   private void renderInfoCard(class_332 ctx, int sw, int sh, double alpha) {
       int x = 12;
       int y = sh - 50 - 12;
       fillRoundedRect(ctx, x, y, 200, 50, 8, ColorUtil.withAlpha(PANEL, alpha));
@@ -445,7 +445,7 @@ public final class ClickGui implements NvgDrawable {
       ctx.method_51433(BagelClient.MC.field_1772, hint, textX, y + 34, ColorUtil.withAlpha(DIM, alpha), false);
    }
 
-   private void renderFooter(DrawContext ctx, int sw, int sh, double alpha) {
+   private void renderFooter(class_332 ctx, int sw, int sh, double alpha) {
       String right = "[LMB] TOGGLE  [RMB] SETTINGS  [RSHIFT] CLOSE";
       int rw = BagelClient.MC.field_1772.method_1727(right);
       ctx.method_51433(BagelClient.MC.field_1772, right, sw - rw - 10, sh - 14, ColorUtil.withAlpha(DIM, alpha), false);
@@ -560,7 +560,7 @@ public final class ClickGui implements NvgDrawable {
       return 1.0 - Math.pow(1.0 - t, 3.0);
    }
 
-   static void fillRoundedRect(DrawContext ctx, int x, int y, int w, int h, int r, int color) {
+   static void fillRoundedRect(class_332 ctx, int x, int y, int w, int h, int r, int color) {
       r = Math.min(r, Math.min(w, h) / 2);
 
       for (int row = 0; row < h; row++) {
@@ -575,7 +575,7 @@ public final class ClickGui implements NvgDrawable {
       }
    }
 
-   static void strokeRoundedRect(DrawContext ctx, int x, int y, int w, int h, int r, int color) {
+   static void strokeRoundedRect(class_332 ctx, int x, int y, int w, int h, int r, int color) {
       ctx.method_25294(x + r, y, x + w - r, y + 1, color);
       ctx.method_25294(x + r, y + h - 1, x + w - r, y + h, color);
       ctx.method_25294(x, y + r, x + 1, y + h - r, color);

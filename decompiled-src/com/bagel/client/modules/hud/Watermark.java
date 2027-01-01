@@ -9,8 +9,8 @@ import com.bagel.client.module.settings.CheckboxSetting;
 import com.bagel.client.util.ColorUtil;
 import java.util.ArrayList;
 import java.util.Comparator;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.util.Identifier;
+import net.minecraft.class_2960;
+import net.minecraft.class_332;
 
 public final class Watermark extends HudModule {
    private final long startTime = System.currentTimeMillis();
@@ -18,7 +18,7 @@ public final class Watermark extends HudModule {
    private final CheckboxSetting showFps = new CheckboxSetting("FPS", "Show the current FPS.", true);
    private final CheckboxSetting showActive = new CheckboxSetting("Active Modules", "List enabled modules below the brand.", true);
    private final CheckboxSetting hudModules = new CheckboxSetting("HUD Modules", "Include HUD-category modules in the list.", false);
-   private static final Identifier BAGEL_WATERMARK = Identifier.method_60655("bagel-client", "textures/gui/bagel_watermark.png");
+   private static final class_2960 BAGEL_WATERMARK = class_2960.method_60655("bagel-client", "textures/gui/bagel_watermark.png");
    private static final int WATERMARK_TEX_W = 128;
    private static final int WATERMARK_TEX_H = 20;
    private static final int WATERMARK_RENDER_H = 8;
@@ -36,7 +36,7 @@ public final class Watermark extends HudModule {
    private void onGuiRender(GuiRenderListener.GuiRenderEvent event) {
       if (this.isEnabled() && BagelClient.MC.field_1724 != null) {
          if (!BagelClient.isDebugHudOpen()) {
-            DrawContext context = event.context;
+            class_332 context = event.context;
             int padX = 4;
             int headerH = 12;
             int rowH = 11;

@@ -6,11 +6,11 @@ import com.bagel.client.gui.HudEditor;
 import com.bagel.client.module.settings.CheckboxSetting;
 import com.bagel.client.module.settings.SliderSetting;
 import java.util.Optional;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.network.ClientPlayerEntity;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraft.registry.RegistryKey;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.class_2338;
+import net.minecraft.class_332;
+import net.minecraft.class_5321;
+import net.minecraft.class_638;
+import net.minecraft.class_746;
 
 public final class Coordinates extends HudModule {
    private final CheckboxSetting showBiome = new CheckboxSetting("Biome", "Show the biome you're in.", true);
@@ -26,9 +26,9 @@ public final class Coordinates extends HudModule {
    private void onGuiRender(GuiRenderListener.GuiRenderEvent event) {
       if (this.isEnabled() && BagelClient.MC.field_1724 != null) {
          if (!BagelClient.isDebugHudOpen()) {
-            DrawContext context = event.context;
-            ClientPlayerEntity player = BagelClient.MC.field_1724;
-            BlockPos pos = player.method_24515();
+            class_332 context = event.context;
+            class_746 player = BagelClient.MC.field_1724;
+            class_2338 pos = player.method_24515();
             String xyz = String.format("XYZ %d %s %d", pos.method_10263(), this.formatY(pos.method_10264()), pos.method_10260());
             String facing = this.getFacing(player.method_36454());
             String converted = this.getConverted(pos);
@@ -95,8 +95,8 @@ public final class Coordinates extends HudModule {
       }
    }
 
-   private String getConverted(BlockPos pos) {
-      ClientWorld world = BagelClient.MC.field_1687;
+   private String getConverted(class_2338 pos) {
+      class_638 world = BagelClient.MC.field_1687;
       if (world == null) {
          return null;
       } else {
@@ -109,7 +109,7 @@ public final class Coordinates extends HudModule {
       }
    }
 
-   private void drawLine(DrawContext context, int x, int y, String text, int color) {
+   private void drawLine(class_332 context, int x, int y, String text, int color) {
       int width = BagelClient.MC.field_1772.method_1727(text);
       context.method_25294(x - 2, y - 2, x + width + 2, y + 11, -2146430956);
       context.method_51448().method_22903();
@@ -118,14 +118,14 @@ public final class Coordinates extends HudModule {
       context.method_51448().method_22909();
    }
 
-   private String getBiomeName(BlockPos pos) {
-      ClientWorld world = BagelClient.MC.field_1687;
+   private String getBiomeName(class_2338 pos) {
+      class_638 world = BagelClient.MC.field_1687;
       if (world == null) {
          return null;
       }
 
       Optional key = world.method_23753(pos).method_40230();
-      return key.isEmpty() ? null : this.prettify(((RegistryKey)key.get()).method_29177().method_12832());
+      return key.isEmpty() ? null : this.prettify(((class_5321)key.get()).method_29177().method_12832());
    }
 
    private String prettify(String path) {

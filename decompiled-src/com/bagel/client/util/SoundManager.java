@@ -3,14 +3,14 @@ package com.bagel.client.util;
 import com.bagel.client.BagelClient;
 import java.util.HashMap;
 import java.util.Map;
-import net.minecraft.sound.SoundEvent;
-import net.minecraft.util.Identifier;
+import net.minecraft.class_2960;
+import net.minecraft.class_3414;
 
 public final class SoundManager {
-   public static final SoundEvent NOTIFY = SoundEvent.method_47908(Identifier.method_60655("bagel-client", "ui.notify"));
-   public static final SoundEvent TOGGLE_ON = SoundEvent.method_47908(Identifier.method_60655("bagel-client", "ui.toggle_on"));
-   public static final SoundEvent TOGGLE_OFF = SoundEvent.method_47908(Identifier.method_60655("bagel-client", "ui.toggle_off"));
-   public static final SoundEvent CLICK = SoundEvent.method_47908(Identifier.method_60655("bagel-client", "ui.click"));
+   public static final class_3414 NOTIFY = class_3414.method_47908(class_2960.method_60655("bagel-client", "ui.notify"));
+   public static final class_3414 TOGGLE_ON = class_3414.method_47908(class_2960.method_60655("bagel-client", "ui.toggle_on"));
+   public static final class_3414 TOGGLE_OFF = class_3414.method_47908(class_2960.method_60655("bagel-client", "ui.toggle_off"));
+   public static final class_3414 CLICK = class_3414.method_47908(class_2960.method_60655("bagel-client", "ui.click"));
    private boolean enabled = true;
    private float volume = 0.6F;
    private boolean toggleSoundsEnabled = true;
@@ -85,7 +85,7 @@ public final class SoundManager {
       }
    }
 
-   private void play(SoundEvent event, float vol, float pitch, String key) {
+   private void play(class_3414 event, float vol, float pitch, String key) {
       if (this.enabled && !(vol <= 0.0F)) {
          long now = System.currentTimeMillis();
          Long last = this.lastPlayedMs.get(key);

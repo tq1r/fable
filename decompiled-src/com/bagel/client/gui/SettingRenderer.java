@@ -10,7 +10,7 @@ import com.bagel.client.module.settings.Setting;
 import com.bagel.client.module.settings.SliderSetting;
 import com.bagel.client.module.settings.TextSetting;
 import com.bagel.client.util.ColorUtil;
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.class_332;
 
 final class SettingRenderer {
    static final int ROW_HEIGHT = 20;
@@ -64,7 +64,7 @@ final class SettingRenderer {
       return rowY > 0 ? rowY - 4 : 0;
    }
 
-   static int render(DrawContext ctx, Module module, int x, int y, int w, double alpha, int mouseX, int mouseY, SettingHost host) {
+   static int render(class_332 ctx, Module module, int x, int y, int w, double alpha, int mouseX, int mouseY, SettingHost host) {
       int rowY = y;
       int settingIdx = 0;
 
@@ -111,7 +111,7 @@ final class SettingRenderer {
       return rowY - y;
    }
 
-   private static void renderToggleSwitch(DrawContext ctx, CheckboxSetting cb, int x, int rowY, int w, double alpha) {
+   private static void renderToggleSwitch(class_332 ctx, CheckboxSetting cb, int x, int rowY, int w, double alpha) {
       boolean on = cb.isChecked();
       int switchW = 28;
       int switchH = 16;
@@ -129,7 +129,7 @@ final class SettingRenderer {
       }
    }
 
-   private static void renderSlider(DrawContext ctx, SliderSetting sl, int x, int rowY, int w, double alpha) {
+   private static void renderSlider(class_332 ctx, SliderSetting sl, int x, int rowY, int w, double alpha) {
       String valText = sl.getDisplayValue();
       int valW = BagelClient.MC.field_1772.method_1727(valText);
       int valX = x + w - valW;
@@ -152,7 +152,7 @@ final class SettingRenderer {
       }
    }
 
-   private static void renderCyclePill(DrawContext ctx, CycleSetting cy, int x, int rowY, int w, double alpha, int mouseX, int mouseY) {
+   private static void renderCyclePill(class_332 ctx, CycleSetting cy, int x, int rowY, int w, double alpha, int mouseX, int mouseY) {
       String val = cy.getSelected();
       String label = val + " ▾";
       int labelW = BagelClient.MC.field_1772.method_1727(label);
@@ -172,7 +172,7 @@ final class SettingRenderer {
       ctx.method_51433(BagelClient.MC.field_1772, "▾", pillX + pillW - chevronW - 7, pillY + (pillH - 9) / 2 + 1, ColorUtil.withAlpha(TEXT_MUTED, alpha), false);
    }
 
-   private static void renderColorSetting(DrawContext ctx, ColorSetting co, int x, int rowY, int w, double alpha, int mouseX, int mouseY, SettingHost host) {
+   private static void renderColorSetting(class_332 ctx, ColorSetting co, int x, int rowY, int w, double alpha, int mouseX, int mouseY, SettingHost host) {
       boolean pickerOpen = host.isColorPickerOpenFor(co);
       int chevronW = BagelClient.MC.field_1772.method_1727(">");
       int swatchSize = 10;
@@ -190,7 +190,7 @@ final class SettingRenderer {
       ctx.method_51433(BagelClient.MC.field_1772, ">", chevronX, rowY + (20 - 9) / 2, ColorUtil.withAlpha(chevronColor, alpha), false);
    }
 
-   private static int renderColorPicker(DrawContext ctx, ColorSetting setting, int x, int y, int w, double alpha, int mouseX, int mouseY, SettingHost host) {
+   private static int renderColorPicker(class_332 ctx, ColorSetting setting, int x, int y, int w, double alpha, int mouseX, int mouseY, SettingHost host) {
       int rows = (int)Math.ceil(COLOR_PRESETS.length / 4.0);
       int pickerH = rows * 14 + 10;
       fillRoundedRect(ctx, x - 2, y, w + 4, pickerH, 4, ColorUtil.withAlpha(-266724834, alpha));
@@ -213,7 +213,7 @@ final class SettingRenderer {
       return pickerH + 4;
    }
 
-   private static void renderKeybind(DrawContext ctx, Module module, int x, int rowY, int w, double alpha) {
+   private static void renderKeybind(class_332 ctx, Module module, int x, int rowY, int w, double alpha) {
       boolean binding = BagelClient.CLICK_GUI != null && BagelClient.CLICK_GUI.isBinding();
       int color;
       Object text;
@@ -232,7 +232,7 @@ final class SettingRenderer {
       ctx.method_51433(BagelClient.MC.field_1772, (String)text, x + w - tw, rowY + (20 - 9) / 2, ColorUtil.withAlpha(color, alpha), false);
    }
 
-   private static void renderTextPill(DrawContext ctx, TextSetting ts, int x, int rowY, int w, double alpha) {
+   private static void renderTextPill(class_332 ctx, TextSetting ts, int x, int rowY, int w, double alpha) {
       String value = ts.getValue();
       int maxChars = 18;
       String display;
@@ -404,7 +404,7 @@ final class SettingRenderer {
       return false;
    }
 
-   private static void fillRoundedRect(DrawContext ctx, int x, int y, int w, int h, int r, int color) {
+   private static void fillRoundedRect(class_332 ctx, int x, int y, int w, int h, int r, int color) {
       for (int row = 0; row < h; row++) {
          int xStart = x;
          int xEnd = x + w;
@@ -424,7 +424,7 @@ final class SettingRenderer {
       }
    }
 
-   private static void strokeRoundedRect(DrawContext ctx, int x, int y, int w, int h, int r, int color) {
+   private static void strokeRoundedRect(class_332 ctx, int x, int y, int w, int h, int r, int color) {
       ctx.method_25294(x + r, y, x + w - r, y + 1, color);
       ctx.method_25294(x + r, y + h - 1, x + w - r, y + h, color);
       ctx.method_25294(x, y + r, x + 1, y + h - r, color);

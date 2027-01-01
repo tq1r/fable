@@ -3,7 +3,7 @@ package com.bagel.client.modules.hud;
 import com.bagel.client.BagelClient;
 import com.bagel.client.event.GuiRenderListener;
 import com.bagel.client.gui.HudEditor;
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.class_332;
 
 public final class RenderDistanceIndicator extends HudModule {
    public RenderDistanceIndicator() {
@@ -15,7 +15,7 @@ public final class RenderDistanceIndicator extends HudModule {
       if (this.isEnabled() && BagelClient.MC.field_1724 != null) {
          int rd = (Integer)BagelClient.MC.field_1690.method_42503().method_41753();
          int diameter = rd * 2 * 16;
-         DrawContext ctx = event.context;
+         class_332 ctx = event.context;
          int[] _pos = this.resolvePosition(4, HudLayout.claim(HudLayout.Anchor.BOTTOM_LEFT, 12));
          int x = _pos[0];
          int y = _pos[1];

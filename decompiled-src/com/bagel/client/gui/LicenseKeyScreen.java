@@ -6,15 +6,15 @@ import com.bagel.client.util.ColorUtil;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.client.gui.widget.TextFieldWidget;
-import net.minecraft.text.Text;
-import net.minecraft.util.Formatting;
+import net.minecraft.class_124;
+import net.minecraft.class_2561;
+import net.minecraft.class_332;
+import net.minecraft.class_342;
+import net.minecraft.class_4185;
+import net.minecraft.class_437;
 
-public class LicenseKeyScreen extends Screen {
-   private TextFieldWidget keyField;
+public class LicenseKeyScreen extends class_437 {
+   private class_342 keyField;
    private String statusMessage = "";
    private int statusColor = -2565924;
    private long pollUntil = 0L;
@@ -33,14 +33,14 @@ public class LicenseKeyScreen extends Screen {
    private static final int PANEL_RADIUS = 10;
 
    public LicenseKeyScreen() {
-      super(Text.method_43470("Bagel Client — License"));
+      super(class_2561.method_43470("Bagel Client — License"));
    }
 
    protected void method_25426() {
       int cx = this.field_22789 / 2;
       int cy = this.field_22790 / 2;
       int fw = 280;
-      this.keyField = new TextFieldWidget(this.field_22793, cx - fw / 2, cy - 30, fw, 20, Text.method_43470("BAGEL-XXXX-XXXX-XXXX-XXXX"));
+      this.keyField = new class_342(this.field_22793, cx - fw / 2, cy - 30, fw, 20, class_2561.method_43470("BAGEL-XXXX-XXXX-XXXX-XXXX"));
       this.keyField.method_1880(40);
 
       try {
@@ -51,10 +51,12 @@ public class LicenseKeyScreen extends Screen {
       } catch (Exception var5) {
       }
 
-      this.keyField.method_47404(Text.method_43470("BAGEL-XXXX-XXXX-XXXX-XXXX"));
+      this.keyField.method_47404(class_2561.method_43470("BAGEL-XXXX-XXXX-XXXX-XXXX"));
       this.method_25429(this.keyField);
-      this.method_37063(ButtonWidget.method_46430(Text.method_43470("Submit"), b -> this.onSubmit()).method_46434(cx - 80, cy + 4, 75, 20).method_46431());
-      this.method_37063(ButtonWidget.method_46430(Text.method_43470("Cancel"), b -> this.method_25419()).method_46434(cx + 5, cy + 4, 75, 20).method_46431());
+      this.method_37063(class_4185.method_46430(class_2561.method_43470("Submit"), b -> this.onSubmit()).method_46434(cx - 80, cy + 4, 75, 20).method_46431());
+      this.method_37063(
+         class_4185.method_46430(class_2561.method_43470("Cancel"), b -> this.method_25419()).method_46434(cx + 5, cy + 4, 75, 20).method_46431()
+      );
       this.updateStatusFromLicense();
    }
 
@@ -125,7 +127,7 @@ public class LicenseKeyScreen extends Screen {
       }
    }
 
-   public void method_25394(DrawContext context, int mouseX, int mouseY, float delta) {
+   public void method_25394(class_332 context, int mouseX, int mouseY, float delta) {
       super.method_25394(context, mouseX, mouseY, delta);
       int cx = this.field_22789 / 2;
       int cy = this.field_22790 / 2;
@@ -137,7 +139,7 @@ public class LicenseKeyScreen extends Screen {
       context.method_25294(panelX, panelY + 10, panelX + 3, panelY + panelH - 10, ColorUtil.withAlpha(-858940, 0.7));
       context.method_25294(panelX + 10, panelY, panelX + panelW - 10, panelY + 1, ColorUtil.withAlpha(352321535, 0.96));
       context.method_25300(this.field_22793, "BAGEL CLIENT", cx, panelY + 10, -1447968);
-      context.method_27534(this.field_22793, Text.method_43470("License Activation"), cx, panelY + 22, ColorUtil.withAlpha(-858940, 0.8));
+      context.method_27534(this.field_22793, class_2561.method_43470("License Activation"), cx, panelY + 22, ColorUtil.withAlpha(-858940, 0.8));
       this.keyField.method_25394(context, mouseX, mouseY, delta);
       if (!this.statusMessage.isEmpty()) {
          context.method_25300(this.field_22793, this.statusMessage, cx, cy + 32, this.statusColor);
@@ -145,8 +147,8 @@ public class LicenseKeyScreen extends Screen {
 
       String help1 = "Keys are HWID-locked to the first machine that uses them.";
       String help2 = "Or put bagel-key.txt in game folder / Desktop / ~/.bagel/";
-      context.method_27534(this.field_22793, Text.method_43470(help1).method_27692(Formatting.field_1063), cx, panelY + panelH - 22, -11577509);
-      context.method_27534(this.field_22793, Text.method_43470(help2).method_27692(Formatting.field_1063), cx, panelY + panelH - 12, -11577509);
+      context.method_27534(this.field_22793, class_2561.method_43470(help1).method_27692(class_124.field_1063), cx, panelY + panelH - 22, -11577509);
+      context.method_27534(this.field_22793, class_2561.method_43470(help2).method_27692(class_124.field_1063), cx, panelY + panelH - 12, -11577509);
    }
 
    public boolean method_25421() {
@@ -157,7 +159,7 @@ public class LicenseKeyScreen extends Screen {
       this.field_22787.method_1507(null);
    }
 
-   private static void fillRoundedRect(DrawContext ctx, int x, int y, int w, int h, int r, int color) {
+   private static void fillRoundedRect(class_332 ctx, int x, int y, int w, int h, int r, int color) {
       for (int row = 0; row < h; row++) {
          int xStart = x;
          int xEnd = x + w;

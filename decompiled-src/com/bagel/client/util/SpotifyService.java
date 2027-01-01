@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
-import net.minecraft.client.texture.NativeImage;
+import net.minecraft.class_1011;
 
 public final class SpotifyService {
    private static final SpotifyService INSTANCE = new SpotifyService();
@@ -370,7 +370,7 @@ public final class SpotifyService {
                }
 
                try (InputStream in = Files.newInputStream(p)) {
-                  NativeImage image = NativeImage.method_4309(in);
+                  class_1011 image = class_1011.method_4309(in);
                   if (image != null) {
                      SpotifyArtCache.submitPending(image, version);
                   }

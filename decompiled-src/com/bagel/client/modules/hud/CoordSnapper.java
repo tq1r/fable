@@ -4,9 +4,9 @@ import com.bagel.client.BagelClient;
 import com.bagel.client.module.settings.CheckboxSetting;
 import com.bagel.client.module.settings.CycleSetting;
 import com.bagel.client.toast.Toast;
-import net.minecraft.util.hit.BlockHitResult;
-import net.minecraft.util.hit.HitResult.Type;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.class_2338;
+import net.minecraft.class_3965;
+import net.minecraft.class_239.class_240;
 
 public final class CoordSnapper extends HudModule {
    private final CycleSetting format = new CycleSetting("Format", "Clipboard format for the copied coordinates.", new String[]{"X Y Z", "JSON", "Command"}, 0);
@@ -33,7 +33,7 @@ public final class CoordSnapper extends HudModule {
 
    private void copyCoords() {
       if (BagelClient.MC.field_1724 != null) {
-         BlockPos pos = this.resolveTargetPos();
+         class_2338 pos = this.resolveTargetPos();
          if (pos == null) {
             if (this.notify.isChecked() && BagelClient.TOASTS != null) {
                BagelClient.TOASTS.add(Toast.detected("Coord Snapper", "No target block in crosshair"));
@@ -54,11 +54,11 @@ public final class CoordSnapper extends HudModule {
       }
    }
 
-   private BlockPos resolveTargetPos() {
+   private class_2338 resolveTargetPos() {
       if (this.target.isSelected("Player")) {
          return BagelClient.MC.field_1724.method_24515();
       } else {
-         return BagelClient.MC.field_1765 instanceof BlockHitResult blockHit && blockHit.method_17783() == Type.field_1332
+         return BagelClient.MC.field_1765 instanceof class_3965 blockHit && blockHit.method_17783() == class_240.field_1332
             ? blockHit.method_17777()
             : BagelClient.MC.field_1724.method_24515();
       }

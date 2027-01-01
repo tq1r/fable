@@ -1,6 +1,6 @@
 package com.bagel.client.util;
 
-import net.minecraft.text.Text;
+import net.minecraft.class_2561;
 
 public final class NameSanitizer {
    private static volatile String ownName = "";
@@ -46,14 +46,14 @@ public final class NameSanitizer {
       }
    }
 
-   public static Text sanitizeText(Text text) {
+   public static class_2561 sanitizeText(class_2561 text) {
       if (text == null) {
          return null;
       }
 
       String original = text.getString();
       String sanitized = sanitize(original);
-      return (Text)(sanitized.equals(original) ? text : Text.method_43470(sanitized).method_10862(text.method_10866()));
+      return (class_2561)(sanitized.equals(original) ? text : class_2561.method_43470(sanitized).method_10862(text.method_10866()));
    }
 
    public static boolean shouldHideOther(String name) {

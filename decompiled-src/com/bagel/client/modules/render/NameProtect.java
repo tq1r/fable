@@ -5,7 +5,7 @@ import com.bagel.client.event.UpdateListener;
 import com.bagel.client.module.Category;
 import com.bagel.client.module.Module;
 import com.bagel.client.util.NameSanitizer;
-import net.minecraft.text.Text;
+import net.minecraft.class_2561;
 
 public final class NameProtect extends Module implements UpdateListener {
    public NameProtect() {
@@ -40,7 +40,7 @@ public final class NameProtect extends Module implements UpdateListener {
       }
    }
 
-   public static Text replaceName(Text original) {
+   public static class_2561 replaceName(class_2561 original) {
       NameProtect mod = (NameProtect)BagelClient.MODULES.getByName("NameProtect");
       if (mod != null && mod.isEnabled()) {
          refreshOwnName();

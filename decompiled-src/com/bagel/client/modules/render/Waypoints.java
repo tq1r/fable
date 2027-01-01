@@ -17,8 +17,8 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.render.Camera;
-import net.minecraft.util.math.Vec3d;
+import net.minecraft.class_243;
+import net.minecraft.class_4184;
 
 public final class Waypoints extends Module {
    private final SliderSetting range = new SliderSetting("Range", "How far to render waypoints.", 256.0, 32.0, 1024.0, 16.0, " blocks");
@@ -66,8 +66,10 @@ public final class Waypoints extends Module {
 
    private void onWorldRender(WorldRenderListener.WorldRenderEvent event) {
       if (this.isEnabled() && BagelClient.MC.field_1724 != null) {
-         Camera camera = BagelClient.MC.field_1773.method_19418();
-         Vec3d camPos = new Vec3d(BagelClient.MC.field_1724.method_23317(), BagelClient.MC.field_1724.method_23320(), BagelClient.MC.field_1724.method_23321());
+         class_4184 camera = BagelClient.MC.field_1773.method_19418();
+         class_243 camPos = new class_243(
+            BagelClient.MC.field_1724.method_23317(), BagelClient.MC.field_1724.method_23320(), BagelClient.MC.field_1724.method_23321()
+         );
          double maxDistSq = this.range.getValue() * this.range.getValue();
 
          for (Waypoints.Waypoint wp : waypoints) {

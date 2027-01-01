@@ -13,8 +13,8 @@ import com.bagel.client.util.RenderUtils;
 import com.bagel.client.world.evidence.CandidateZone;
 import com.bagel.client.world.evidence.EvidenceEngine;
 import java.util.List;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.class_310;
+import net.minecraft.class_332;
 
 public final class BaseFinder extends Module implements UpdateListener, WorldRenderListener, GuiRenderListener {
    private final SliderSetting scanRange = new SliderSetting("Range", "Chunk scan radius", 8.0, 2.0, 16.0, 1.0, " chunks");
@@ -55,7 +55,7 @@ public final class BaseFinder extends Module implements UpdateListener, WorldRen
    @Override
    public void onUpdate(UpdateListener.UpdateEvent event) {
       if (this.isEnabled()) {
-         MinecraftClient mc = MinecraftClient.method_1551();
+         class_310 mc = class_310.method_1551();
          if (mc.field_1687 != null) {
             EvidenceEngine engine = EvidenceEngine.getInstance();
             engine.setScanRange((int)this.scanRange.getValue());
@@ -111,8 +111,8 @@ public final class BaseFinder extends Module implements UpdateListener, WorldRen
    @Override
    public void onGuiRender(GuiRenderListener.GuiRenderEvent event) {
       if (this.isEnabled()) {
-         DrawContext ctx = event.context;
-         MinecraftClient mc = MinecraftClient.method_1551();
+         class_332 ctx = event.context;
+         class_310 mc = class_310.method_1551();
          EvidenceEngine engine = EvidenceEngine.getInstance();
          List<CandidateZone> candidates = engine.getCandidates();
          if (!candidates.isEmpty()) {

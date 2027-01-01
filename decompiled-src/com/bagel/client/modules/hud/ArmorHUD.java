@@ -3,9 +3,9 @@ package com.bagel.client.modules.hud;
 import com.bagel.client.BagelClient;
 import com.bagel.client.event.GuiRenderListener;
 import com.bagel.client.gui.HudEditor;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.entity.EquipmentSlot;
-import net.minecraft.item.ItemStack;
+import net.minecraft.class_1304;
+import net.minecraft.class_1799;
+import net.minecraft.class_332;
 
 public final class ArmorHUD extends HudModule implements GuiRenderListener {
    private static final int ICON_SIZE = 16;
@@ -20,17 +20,17 @@ public final class ArmorHUD extends HudModule implements GuiRenderListener {
    @Override
    public void onGuiRender(GuiRenderListener.GuiRenderEvent event) {
       if (this.isEnabled() && BagelClient.MC.field_1724 != null) {
-         DrawContext ctx = event.context;
-         ItemStack[] armor = new ItemStack[]{
-            BagelClient.MC.field_1724.method_6118(EquipmentSlot.field_6169),
-            BagelClient.MC.field_1724.method_6118(EquipmentSlot.field_6174),
-            BagelClient.MC.field_1724.method_6118(EquipmentSlot.field_6172),
-            BagelClient.MC.field_1724.method_6118(EquipmentSlot.field_6166),
+         class_332 ctx = event.context;
+         class_1799[] armor = new class_1799[]{
+            BagelClient.MC.field_1724.method_6118(class_1304.field_6169),
+            BagelClient.MC.field_1724.method_6118(class_1304.field_6174),
+            BagelClient.MC.field_1724.method_6118(class_1304.field_6172),
+            BagelClient.MC.field_1724.method_6118(class_1304.field_6166),
             BagelClient.MC.field_1724.method_6079()
          };
          int count = 0;
 
-         for (ItemStack stack : armor) {
+         for (class_1799 stack : armor) {
             if (!stack.method_7960()) {
                count++;
             }
@@ -45,7 +45,7 @@ public final class ArmorHUD extends HudModule implements GuiRenderListener {
             ctx.method_25294(x - 2, y - 2, x + totalWidth + 2, y + barH, -2145642475);
             int drawX = x;
 
-            for (ItemStack stack : armor) {
+            for (class_1799 stack : armor) {
                if (!stack.method_7960()) {
                   ctx.method_51428(stack, drawX, y, 0);
                   int maxDmg = stack.method_7936();

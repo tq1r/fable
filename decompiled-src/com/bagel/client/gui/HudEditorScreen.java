@@ -2,24 +2,24 @@ package com.bagel.client.gui;
 
 import com.bagel.client.BagelClient;
 import com.bagel.client.modules.hud.StreamerBlocks;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.text.Text;
+import net.minecraft.class_2561;
+import net.minecraft.class_332;
+import net.minecraft.class_437;
 
-public final class HudEditorScreen extends Screen {
+public final class HudEditorScreen extends class_437 {
    public HudEditorScreen() {
-      super(Text.method_43470("Bagel HUD Editor"));
+      super(class_2561.method_43470("Bagel HUD Editor"));
    }
 
    public boolean method_25421() {
       return false;
    }
 
-   public void method_25394(DrawContext context, int mouseX, int mouseY, float delta) {
+   public void method_25394(class_332 context, int mouseX, int mouseY, float delta) {
       super.method_25394(context, mouseX, mouseY, delta);
    }
 
-   public void method_25420(DrawContext context, int mouseX, int mouseY, float delta) {
+   public void method_25420(class_332 context, int mouseX, int mouseY, float delta) {
    }
 
    public boolean method_25402(double mouseX, double mouseY, int button) {

@@ -3,18 +3,18 @@ package com.bagel.client.gui;
 import com.bagel.client.BagelClient;
 import com.bagel.client.render.nanovg.NVGRenderer;
 import com.bagel.client.util.SoundManager;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.text.Text;
+import net.minecraft.class_2561;
+import net.minecraft.class_332;
+import net.minecraft.class_437;
 
-public final class ClickGuiScreen extends Screen {
+public final class ClickGuiScreen extends class_437 {
    private final ClickGui gui;
    private final long createdTime = System.currentTimeMillis();
    private static final int GEAR_SIZE = 16;
    private static final int GEAR_MARGIN = 8;
 
    public ClickGuiScreen(ClickGui gui) {
-      super(Text.method_43470("Bagel Client GUI"));
+      super(class_2561.method_43470("Bagel Client GUI"));
       this.gui = gui;
    }
 
@@ -22,7 +22,7 @@ public final class ClickGuiScreen extends Screen {
       return false;
    }
 
-   public void method_25394(DrawContext context, int mouseX, int mouseY, float delta) {
+   public void method_25394(class_332 context, int mouseX, int mouseY, float delta) {
       if (this.gui.checkNvgAvailable()) {
          try {
             NVGRenderer vg = NVGRenderer.get();
@@ -41,7 +41,7 @@ public final class ClickGuiScreen extends Screen {
       this.gui.render(context, mouseX, mouseY, delta);
    }
 
-   public void method_25420(DrawContext context, int mouseX, int mouseY, float delta) {
+   public void method_25420(class_332 context, int mouseX, int mouseY, float delta) {
    }
 
    public boolean method_25402(double mouseX, double mouseY, int button) {

@@ -1,8 +1,8 @@
 package com.bagel.client.mixin;
 
-import net.minecraft.client.render.WorldRenderer;
+import net.minecraft.class_761;
 import org.spongepowered.asm.mixin.Mixin;
 
-@Mixin(WorldRenderer.class)
+@Mixin(class_761.class)
 public class WorldRendererMixin {
 }

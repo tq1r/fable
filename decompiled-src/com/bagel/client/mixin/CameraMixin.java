@@ -2,14 +2,14 @@ package com.bagel.client.mixin;
 
 import com.bagel.client.BagelClient;
 import com.bagel.client.modules.render.Freecam;
-import net.minecraft.client.render.Camera;
+import net.minecraft.class_4184;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Camera.class)
+@Mixin(class_4184.class)
 public abstract class CameraMixin {
    @Shadow
    private boolean field_18719;

@@ -14,16 +14,16 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import net.minecraft.block.Block;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.world.chunk.ChunkStatus;
-import net.minecraft.world.chunk.WorldChunk;
+import net.minecraft.class_1657;
+import net.minecraft.class_2246;
+import net.minecraft.class_2248;
+import net.minecraft.class_2338;
+import net.minecraft.class_2586;
+import net.minecraft.class_2806;
+import net.minecraft.class_2818;
+import net.minecraft.class_310;
+import net.minecraft.class_3532;
+import net.minecraft.class_638;
 
 public final class Bypass extends Module implements UpdateListener, WorldRenderListener {
    private static Bypass instance;
@@ -125,7 +125,7 @@ public final class Bypass extends Module implements UpdateListener, WorldRenderL
    @Override
    public void onUpdate(UpdateListener.UpdateEvent event) {
       if (this.isEnabled()) {
-         MinecraftClient mc = MinecraftClient.method_1551();
+         class_310 mc = class_310.method_1551();
          if (mc.field_1724 != null && mc.field_1687 != null) {
             String dimNow;
             try {
@@ -147,10 +147,10 @@ public final class Bypass extends Module implements UpdateListener, WorldRenderL
       }
    }
 
-   private void scanDeepBlockEntities(ClientWorld world, PlayerEntity player) {
+   private void scanDeepBlockEntities(class_638 world, class_1657 player) {
       this.entries.clear();
-      int playerChunkX = MathHelper.method_15357(player.method_23317()) >> 4;
-      int playerChunkZ = MathHelper.method_15357(player.method_23321()) >> 4;
+      int playerChunkX = class_3532.method_15357(player.method_23317()) >> 4;
+      int playerChunkZ = class_3532.method_15357(player.method_23321()) >> 4;
       int r = (int)this.range.getValue();
       int minY = (int)this.minDepth.getValue();
       int maxY = (int)this.maxDepth.getValue();
@@ -161,16 +161,16 @@ public final class Bypass extends Module implements UpdateListener, WorldRenderL
          for (int dz = -r; dz <= r; dz++) {
             int cx = playerChunkX + dx;
             int cz = playerChunkZ + dz;
-            if (world.method_8402(cx, cz, ChunkStatus.field_12803, false) instanceof WorldChunk) {
-               WorldChunk chunk = (WorldChunk)world.method_8402(cx, cz, ChunkStatus.field_12803, false);
+            if (world.method_8402(cx, cz, class_2806.field_12803, false) instanceof class_2818) {
+               class_2818 chunk = (class_2818)world.method_8402(cx, cz, class_2806.field_12803, false);
                if (chunk != null) {
-                  for (Entry<BlockPos, BlockEntity> entry : chunk.method_12214().entrySet()) {
-                     BlockPos pos = entry.getKey();
+                  for (Entry<class_2338, class_2586> entry : chunk.method_12214().entrySet()) {
+                     class_2338 pos = entry.getKey();
                      if (pos.method_10264() >= minY && pos.method_10264() <= maxY) {
-                        BlockEntity be = entry.getValue();
-                        Block block = be.method_11010().method_26204();
+                        class_2586 be = entry.getValue();
+                        class_2248 block = be.method_11010().method_26204();
                         boolean isStorage = this.isStorageBlock(block);
-                        boolean isSpawner = block == Blocks.field_10260;
+                        boolean isSpawner = block == class_2246.field_10260;
                         if ((!storage || isStorage) && (storage || isStorage || isSpawner || this.isInterestingBlock(block)) && (spawners || !isSpawner)) {
                            String label = this.getBlockName(block);
                            int color = this.getColor(block);
@@ -189,7 +189,7 @@ public final class Bypass extends Module implements UpdateListener, WorldRenderL
    public void onWorldRender(WorldRenderListener.WorldRenderEvent event) {
       if (this.isEnabled()) {
          for (Bypass.BypassEntry entry : this.entries) {
-            BlockPos pos = new BlockPos(entry.x, entry.y, entry.z);
+            class_2338 pos = new class_2338(entry.x, entry.y, entry.z);
             RenderUtils.drawFilledAndOutlinedBox(event.matrices, null, pos, entry.color);
             if (this.showLabels.isChecked()) {
                String text = entry.label;
@@ -209,54 +209,54 @@ public final class Bypass extends Module implements UpdateListener, WorldRenderL
       return this.retainedChunks.size();
    }
 
-   private boolean isStorageBlock(Block block) {
-      return block == Blocks.field_10034
-         || block == Blocks.field_10380
-         || block == Blocks.field_16328
-         || block == Blocks.field_10443
-         || block == Blocks.field_10312
-         || block == Blocks.field_10200
-         || block == Blocks.field_10228
+   private boolean isStorageBlock(class_2248 block) {
+      return block == class_2246.field_10034
+         || block == class_2246.field_10380
+         || block == class_2246.field_16328
+         || block == class_2246.field_10443
+         || block == class_2246.field_10312
+         || block == class_2246.field_10200
+         || block == class_2246.field_10228
          || block.toString().contains("shulker");
    }
 
-   private boolean isInterestingBlock(Block block) {
-      return block == Blocks.field_10181
-         || block == Blocks.field_16333
-         || block == Blocks.field_16334
-         || block == Blocks.field_10333
-         || block == Blocks.field_10485
-         || block == Blocks.field_10535
+   private boolean isInterestingBlock(class_2248 block) {
+      return block == class_2246.field_10181
+         || block == class_2246.field_16333
+         || block == class_2246.field_16334
+         || block == class_2246.field_10333
+         || block == class_2246.field_10485
+         || block == class_2246.field_10535
          || block.toString().contains("crafting_table")
          || block.toString().contains("bed")
          || block.toString().contains("sign")
-         || block == Blocks.field_10375
+         || block == class_2246.field_10375
          || block.toString().contains("bell")
-         || block == Blocks.field_10223;
+         || block == class_2246.field_10223;
    }
 
-   private String getBlockName(Block block) {
-      if (block == Blocks.field_10034) {
+   private String getBlockName(class_2248 block) {
+      if (block == class_2246.field_10034) {
          return "Chest";
-      } else if (block == Blocks.field_10380) {
+      } else if (block == class_2246.field_10380) {
          return "Trapped Chest";
-      } else if (block == Blocks.field_16328) {
+      } else if (block == class_2246.field_16328) {
          return "Barrel";
-      } else if (block == Blocks.field_10443) {
+      } else if (block == class_2246.field_10443) {
          return "Ender Chest";
-      } else if (block == Blocks.field_10312) {
+      } else if (block == class_2246.field_10312) {
          return "Hopper";
-      } else if (block == Blocks.field_10260) {
+      } else if (block == class_2246.field_10260) {
          return "Spawner";
       } else {
-         return block == Blocks.field_10181 ? "Furnace" : block.method_9518().getString();
+         return block == class_2246.field_10181 ? "Furnace" : block.method_9518().getString();
       }
    }
 
-   private int getColor(Block block) {
-      if (block == Blocks.field_10443 || block.toString().contains("shulker")) {
+   private int getColor(class_2248 block) {
+      if (block == class_2246.field_10443 || block.toString().contains("shulker")) {
          return -1529803;
-      } else if (block == Blocks.field_10260) {
+      } else if (block == class_2246.field_10260) {
          return -1096636;
       } else {
          return this.isStorageBlock(block) ? -14494738 : -5723984;

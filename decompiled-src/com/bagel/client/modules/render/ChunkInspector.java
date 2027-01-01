@@ -7,16 +7,16 @@ import com.bagel.client.module.Module;
 import com.bagel.client.module.settings.CheckboxSetting;
 import com.bagel.client.module.settings.SliderSetting;
 import java.util.Map.Entry;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.BlockPos.Mutable;
-import net.minecraft.world.chunk.ChunkStatus;
-import net.minecraft.world.chunk.WorldChunk;
+import net.minecraft.class_2246;
+import net.minecraft.class_2248;
+import net.minecraft.class_2338;
+import net.minecraft.class_2586;
+import net.minecraft.class_2680;
+import net.minecraft.class_2806;
+import net.minecraft.class_2818;
+import net.minecraft.class_310;
+import net.minecraft.class_638;
+import net.minecraft.class_2338.class_2339;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -55,7 +55,7 @@ public final class ChunkInspector extends Module implements UpdateListener {
    @Override
    public void onUpdate(UpdateListener.UpdateEvent event) {
       if (this.isEnabled()) {
-         MinecraftClient mc = MinecraftClient.method_1551();
+         class_310 mc = class_310.method_1551();
          if (mc.field_1724 != null && mc.field_1687 != null) {
             long now = System.currentTimeMillis();
             if (now - this.lastLogMs >= (int)this.logInterval.getValue() * 1000L) {
@@ -78,8 +78,8 @@ public final class ChunkInspector extends Module implements UpdateListener {
       }
    }
 
-   private void inspectChunk(ClientWorld world, int cx, int cz, String dim) {
-      if (!(world.method_8402(cx, cz, ChunkStatus.field_12803, false) instanceof WorldChunk chunk)) {
+   private void inspectChunk(class_638 world, int cx, int cz, String dim) {
+      if (!(world.method_8402(cx, cz, class_2806.field_12803, false) instanceof class_2818 chunk)) {
          if (this.logSummary.isChecked()) {
             LOGGER.info("  Chunk [{},{}] = NOT LOADED", cx, cz);
          }
@@ -94,24 +94,24 @@ public final class ChunkInspector extends Module implements UpdateListener {
          int minY = world.method_31607();
          int maxY = minY + world.method_31605();
          if (this.logBlocks.isChecked()) {
-            Mutable mpos = new Mutable();
+            class_2339 mpos = new class_2339();
 
             for (int x = 0; x < 16; x += 2) {
                for (int z = 0; z < 16; z += 2) {
                   for (int y = minY; y < maxY; y += 2) {
                      mpos.method_10103(baseX + x, y, baseZ + z);
 
-                     BlockState state;
+                     class_2680 state;
                      try {
                         state = chunk.method_8320(mpos);
                      } catch (Exception e) {
                         continue;
                      }
 
-                     Block block = state.method_26204();
-                     if (block == Blocks.field_10124) {
+                     class_2248 block = state.method_26204();
+                     if (block == class_2246.field_10124) {
                         var23++;
-                     } else if (block == Blocks.field_28888) {
+                     } else if (block == class_2246.field_28888) {
                         deepslateCount++;
                      } else if (y < 0) {
                         if (++unnaturalBlocks <= 3) {
@@ -127,11 +127,11 @@ public final class ChunkInspector extends Module implements UpdateListener {
          }
 
          if (this.logBlockEntities.isChecked()) {
-            for (Entry<BlockPos, BlockEntity> entry : chunk.method_12214().entrySet()) {
-               BlockPos pos = entry.getKey();
-               BlockEntity be = entry.getValue();
+            for (Entry<class_2338, class_2586> entry : chunk.method_12214().entrySet()) {
+               class_2338 pos = entry.getKey();
+               class_2586 be = entry.getValue();
 
-               Block block;
+               class_2248 block;
                try {
                   block = be.method_11010().method_26204();
                } catch (Exception e) {

@@ -11,7 +11,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.class_332;
 
 public final class HudEditor {
    private static final List<HudEditor.Bound> bounds = new ArrayList<>();
@@ -53,7 +53,7 @@ public final class HudEditor {
       bounds.add(new HudEditor.Bound(nextIndex++, module, x, y, w, h));
    }
 
-   public static void renderEditOverlay(DrawContext ctx) {
+   public static void renderEditOverlay(class_332 ctx) {
       if (editMode) {
          long now = System.currentTimeMillis();
          double pulse = 0.6 + 0.4 * Math.sin(now % 1500L / 1500.0 * Math.PI * 2.0);

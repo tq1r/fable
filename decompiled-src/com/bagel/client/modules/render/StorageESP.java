@@ -20,31 +20,37 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
-import net.minecraft.block.BedBlock;
-import net.minecraft.block.Block;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.ShulkerBoxBlock;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.chunk.ChunkStatus;
-import net.minecraft.world.chunk.WorldChunk;
+import net.minecraft.class_2244;
+import net.minecraft.class_2246;
+import net.minecraft.class_2248;
+import net.minecraft.class_2338;
+import net.minecraft.class_2480;
+import net.minecraft.class_2586;
+import net.minecraft.class_2806;
+import net.minecraft.class_2818;
 
 public final class StorageESP extends Module implements UpdateListener {
-   private static final Set<Block> STORAGE_BLOCKS = Set.of(
-      Blocks.field_10034,
-      Blocks.field_10380,
-      Blocks.field_16328,
-      Blocks.field_10443,
-      Blocks.field_10312,
-      Blocks.field_10200,
-      Blocks.field_10228,
-      Blocks.field_10181,
-      Blocks.field_16333,
-      Blocks.field_16334,
-      Blocks.field_10333
+   private static final Set<class_2248> STORAGE_BLOCKS = Set.of(
+      class_2246.field_10034,
+      class_2246.field_10380,
+      class_2246.field_16328,
+      class_2246.field_10443,
+      class_2246.field_10312,
+      class_2246.field_10200,
+      class_2246.field_10228,
+      class_2246.field_10181,
+      class_2246.field_16333,
+      class_2246.field_16334,
+      class_2246.field_10333
    );
-   private static final Set<Block> MACHINE_BLOCKS = Set.of(
-      Blocks.field_10181, Blocks.field_16333, Blocks.field_16334, Blocks.field_10312, Blocks.field_10200, Blocks.field_10228, Blocks.field_10333
+   private static final Set<class_2248> MACHINE_BLOCKS = Set.of(
+      class_2246.field_10181,
+      class_2246.field_16333,
+      class_2246.field_16334,
+      class_2246.field_10312,
+      class_2246.field_10200,
+      class_2246.field_10228,
+      class_2246.field_10333
    );
    private final CycleSetting style = new CycleSetting("Style", "Boxes, tracers, or both.", new String[]{"Boxes", "Tracers", "Both"}, 2);
    private final SliderSetting distance = new SliderSetting("Distance", "How far away storage is highlighted.", 96.0, 16.0, 256.0, 8.0, " blocks");
@@ -184,7 +190,7 @@ public final class StorageESP extends Module implements UpdateListener {
          label134:
          while (true) {
             Evidence ev;
-            Block block;
+            class_2248 block;
             while (true) {
                if (!var12.hasNext()) {
                   break label134;
@@ -196,18 +202,18 @@ public final class StorageESP extends Module implements UpdateListener {
                double dz = ev.z + 0.5 - pz;
                if (!(dx * dx + dy * dy + dz * dz > maxDistSq)) {
                   try {
-                     block = BagelClient.MC.field_1687.method_8320(new BlockPos(ev.x, ev.y, ev.z)).method_26204();
+                     block = BagelClient.MC.field_1687.method_8320(new class_2338(ev.x, ev.y, ev.z)).method_26204();
                      break;
                   } catch (Exception e) {
                   }
                }
             }
 
-            boolean spawner = block == Blocks.field_10260 && this.spawners.isChecked();
-            boolean bed = block instanceof BedBlock && this.beds.isChecked();
+            boolean spawner = block == class_2246.field_10260 && this.spawners.isChecked();
+            boolean bed = block instanceof class_2244 && this.beds.isChecked();
             boolean isMachine = MACHINE_BLOCKS.contains(block);
             if ((!isMachine || this.machines.isChecked()) && (isStorage(block) || spawner || bed)) {
-               fresh.add(new StorageESP.StorageEntry(new BlockPos(ev.x, ev.y, ev.z), isHighValue(block), spawner, bed));
+               fresh.add(new StorageESP.StorageEntry(new class_2338(ev.x, ev.y, ev.z), isHighValue(block), spawner, bed));
             }
          }
       }
@@ -223,14 +229,14 @@ public final class StorageESP extends Module implements UpdateListener {
 
       for (int cx = px - radius; cx <= px + radius; cx++) {
          for (int cz = pz - radius; cz <= pz + radius; cz++) {
-            if (BagelClient.MC.field_1687.method_8402(cx, cz, ChunkStatus.field_12803, false) instanceof WorldChunk chunk2) {
-               for (BlockEntity be : chunk2.method_12214().values()) {
-                  Block block = be.method_11010().method_26204();
+            if (BagelClient.MC.field_1687.method_8402(cx, cz, class_2806.field_12803, false) instanceof class_2818 chunk2) {
+               for (class_2586 be : chunk2.method_12214().values()) {
+                  class_2248 block = be.method_11010().method_26204();
                   if (!MACHINE_BLOCKS.contains(block) || this.machines.isChecked()) {
-                     boolean spawner = block == Blocks.field_10260 && this.spawners.isChecked();
-                     boolean bed = block instanceof BedBlock && this.beds.isChecked();
+                     boolean spawner = block == class_2246.field_10260 && this.spawners.isChecked();
+                     boolean bed = block instanceof class_2244 && this.beds.isChecked();
                      if (isStorage(block) || spawner || bed) {
-                        BlockPos pos = be.method_11016();
+                        class_2338 pos = be.method_11016();
                         if (seenPositions.add(pos.method_10063())) {
                            fresh.add(new StorageESP.StorageEntry(pos, isHighValue(block), spawner, bed));
                         }
@@ -244,12 +250,12 @@ public final class StorageESP extends Module implements UpdateListener {
       this.entries = fresh;
    }
 
-   private static boolean isStorage(Block block) {
-      return STORAGE_BLOCKS.contains(block) || block instanceof ShulkerBoxBlock;
+   private static boolean isStorage(class_2248 block) {
+      return STORAGE_BLOCKS.contains(block) || block instanceof class_2480;
    }
 
-   private static boolean isHighValue(Block block) {
-      return block instanceof ShulkerBoxBlock || block == Blocks.field_10443;
+   private static boolean isHighValue(class_2248 block) {
+      return block instanceof class_2480 || block == class_2246.field_10443;
    }
 
    public CycleSetting getTracerColor() {
@@ -257,12 +263,12 @@ public final class StorageESP extends Module implements UpdateListener {
    }
 
    public static final class StorageEntry {
-      public final BlockPos pos;
+      public final class_2338 pos;
       public final boolean highValue;
       public final boolean spawner;
       public final boolean bed;
 
-      public StorageEntry(BlockPos pos, boolean highValue, boolean spawner, boolean bed) {
+      public StorageEntry(class_2338 pos, boolean highValue, boolean spawner, boolean bed) {
          this.pos = pos;
          this.highValue = highValue;
          this.spawner = spawner;

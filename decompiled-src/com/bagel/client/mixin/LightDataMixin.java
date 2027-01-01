@@ -4,20 +4,20 @@ import com.bagel.client.BagelClient;
 import com.bagel.client.modules.render.GeodeChecker;
 import com.bagel.client.modules.render.SuspiciousChunks;
 import java.util.List;
-import net.minecraft.client.network.ClientPlayNetworkHandler;
-import net.minecraft.network.packet.s2c.play.ChunkDataS2CPacket;
-import net.minecraft.network.packet.s2c.play.LightData;
+import net.minecraft.class_2672;
+import net.minecraft.class_634;
+import net.minecraft.class_6606;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(ClientPlayNetworkHandler.class)
+@Mixin(class_634.class)
 public class LightDataMixin {
    @Inject(at = @At("HEAD"), method = "method_11128", cancellable = false, require = 0)
-   private void bagel$captureLightData(ChunkDataS2CPacket packet, CallbackInfo ci) {
+   private void bagel$captureLightData(class_2672 packet, CallbackInfo ci) {
       try {
-         LightData lightData = packet.method_38599();
+         class_6606 lightData = packet.method_38599();
          if (lightData == null) {
             return;
          }

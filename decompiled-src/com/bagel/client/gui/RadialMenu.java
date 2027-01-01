@@ -6,7 +6,7 @@ import com.bagel.client.module.Module;
 import com.bagel.client.util.ColorUtil;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.class_332;
 
 public final class RadialMenu {
    private static final int RADIUS = 110;
@@ -64,7 +64,7 @@ public final class RadialMenu {
       return this.state == RadialMenu.State.MODULE_VIEW;
    }
 
-   public void render(DrawContext ctx, int centerX, int centerY, double alpha) {
+   public void render(class_332 ctx, int centerX, int centerY, double alpha) {
       int bw = 0;
       int numSegments = this.state == RadialMenu.State.CATEGORY_VIEW ? Category.values().length : Math.min(8, this.getModulePageCount());
       if (numSegments == 0) {
@@ -355,7 +355,7 @@ public final class RadialMenu {
       return actual >= 0 && actual < this.currentModules.size() ? this.currentModules.get(actual) : null;
    }
 
-   private void drawPieSegment(DrawContext ctx, int cx, int cy, int outerR, int innerR, double angleStart, double angleEnd, int color) {
+   private void drawPieSegment(class_332 ctx, int cx, int cy, int outerR, int innerR, double angleStart, double angleEnd, int color) {
       double segSpan = angleEnd - angleStart;
       double cosStart = Math.cos(angleStart);
       double sinStart = Math.sin(angleStart);
@@ -390,7 +390,7 @@ public final class RadialMenu {
       }
    }
 
-   private void drawRing(DrawContext ctx, int cx, int cy, int innerR, int outerR, int color) {
+   private void drawRing(class_332 ctx, int cx, int cy, int innerR, int outerR, int color) {
       for (int y = -outerR; y <= outerR; y++) {
          int xOuter = (int)Math.sqrt((double)outerR * outerR - (double)y * y);
          int xInner = (int)Math.sqrt(Math.max(0.0, (double)innerR * innerR - (double)y * y));
@@ -405,14 +405,14 @@ public final class RadialMenu {
       }
    }
 
-   private void fillCircle(DrawContext ctx, int cx, int cy, int radius, int color) {
+   private void fillCircle(class_332 ctx, int cx, int cy, int radius, int color) {
       for (int y = -radius; y <= radius; y++) {
          int xExtent = (int)Math.sqrt((double)radius * radius - (double)y * y);
          ctx.method_25294(cx - xExtent, cy + y, cx + xExtent + 1, cy + y + 1, color);
       }
    }
 
-   private void drawLine(DrawContext ctx, int x1, int y1, int x2, int y2, int color) {
+   private void drawLine(class_332 ctx, int x1, int y1, int x2, int y2, int color) {
       int dx = Math.abs(x2 - x1);
       int dy = Math.abs(y2 - y1);
       int sx = x1 < x2 ? 1 : -1;
@@ -438,7 +438,7 @@ public final class RadialMenu {
       }
    }
 
-   private void fillRoundedRect(DrawContext ctx, int x, int y, int w, int h, int r, int color) {
+   private void fillRoundedRect(class_332 ctx, int x, int y, int w, int h, int r, int color) {
       r = Math.min(r, Math.min(w, h) / 2);
 
       for (int row = 0; row < h; row++) {

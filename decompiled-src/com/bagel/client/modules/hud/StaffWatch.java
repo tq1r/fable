@@ -21,11 +21,11 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.Map.Entry;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.network.PlayerListEntry;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.scoreboard.Team;
-import net.minecraft.text.Text;
+import net.minecraft.class_1657;
+import net.minecraft.class_2561;
+import net.minecraft.class_268;
+import net.minecraft.class_332;
+import net.minecraft.class_640;
 
 public final class StaffWatch extends HudModule implements GuiRenderListener, UpdateListener {
    private final CycleSetting detectMode = new CycleSetting(
@@ -189,9 +189,9 @@ public final class StaffWatch extends HudModule implements GuiRenderListener, Up
             }
 
             HashSet<String> currentTabList = new HashSet<>();
-            Map<String, PlayerListEntry> entryByName = new HashMap<>();
+            Map<String, class_640> entryByName = new HashMap<>();
 
-            for (PlayerListEntry entry : BagelClient.MC.method_1562().method_2880()) {
+            for (class_640 entry : BagelClient.MC.method_1562().method_2880()) {
                String display = null;
                if (entry.method_2971() != null) {
                   display = entry.method_2971().getString();
@@ -208,14 +208,14 @@ public final class StaffWatch extends HudModule implements GuiRenderListener, Up
 
             boolean autoEnabled = !this.detectMode.isSelected("Names");
             if (autoEnabled) {
-               for (Entry<String, PlayerListEntry> e : entryByName.entrySet()) {
+               for (Entry<String, class_640> e : entryByName.entrySet()) {
                   String lowerName = e.getKey();
-                  PlayerListEntry entry = e.getValue();
+                  class_640 entry = e.getValue();
                   String displayName = entry.method_2971() != null
                      ? entry.method_2971().getString()
                      : (entry.method_2966() != null && entry.method_2966().getName() != null ? entry.method_2966().getName() : lowerName);
                   StringBuilder fullText = new StringBuilder();
-                  Team team = null;
+                  class_268 team = null;
 
                   try {
                      team = entry.method_2955();
@@ -223,8 +223,8 @@ public final class StaffWatch extends HudModule implements GuiRenderListener, Up
                   }
 
                   if (team != null) {
-                     Text prefix = team.method_1144();
-                     Text suffix = team.method_1136();
+                     class_2561 prefix = team.method_1144();
+                     class_2561 suffix = team.method_1136();
                      if (prefix != null) {
                         fullText.append(prefix.getString()).append(' ');
                      }
@@ -262,7 +262,7 @@ public final class StaffWatch extends HudModule implements GuiRenderListener, Up
 
             HashSet<String> visibleEntities = new HashSet<>();
             if (BagelClient.MC.field_1687 != null) {
-               for (PlayerEntity entity : BagelClient.MC.field_1687.method_18456()) {
+               for (class_1657 entity : BagelClient.MC.field_1687.method_18456()) {
                   if (entity != BagelClient.MC.field_1724) {
                      visibleEntities.add(entity.method_5477().getString().toLowerCase());
                   }
@@ -315,7 +315,7 @@ public final class StaffWatch extends HudModule implements GuiRenderListener, Up
    public void onGuiRender(GuiRenderListener.GuiRenderEvent event) {
       if (this.isEnabled() && BagelClient.MC.field_1724 != null) {
          if (!BagelClient.isDebugHudOpen()) {
-            DrawContext ctx = event.context;
+            class_332 ctx = event.context;
             int[] _pos = this.resolvePosition(
                BagelClient.MC.method_22683().method_4486() - 4, HudLayout.claim(HudLayout.Anchor.TOP_RIGHT, Math.max(20, this.watchedPlayers.size() * 12 + 16))
             );
@@ -331,7 +331,7 @@ public final class StaffWatch extends HudModule implements GuiRenderListener, Up
                boolean vanished = this.currentlyVanished.contains(name);
                boolean inRenderDistance = false;
                if (online && !vanished && BagelClient.MC.field_1687 != null) {
-                  for (PlayerEntity entity : BagelClient.MC.field_1687.method_18456()) {
+                  for (class_1657 entity : BagelClient.MC.field_1687.method_18456()) {
                      if (entity.method_5477().getString().equalsIgnoreCase(name)) {
                         inRenderDistance = true;
                         break;

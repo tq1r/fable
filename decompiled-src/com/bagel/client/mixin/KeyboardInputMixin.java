@@ -1,15 +1,15 @@
 package com.bagel.client.mixin;
 
 import com.bagel.client.modules.render.Freecam;
-import net.minecraft.client.input.Input;
-import net.minecraft.client.input.KeyboardInput;
+import net.minecraft.class_743;
+import net.minecraft.class_744;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(KeyboardInput.class)
-public abstract class KeyboardInputMixin extends Input {
+@Mixin(class_743.class)
+public abstract class KeyboardInputMixin extends class_744 {
    @Inject(method = "method_3129", at = @At("TAIL"))
    private void bagel$freezeFreecamInput(CallbackInfo ci) {
       Freecam freecam = Freecam.get();

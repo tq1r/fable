@@ -17,14 +17,14 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.world.ClientWorld;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.world.chunk.ChunkStatus;
-import net.minecraft.world.chunk.WorldChunk;
+import net.minecraft.class_2248;
+import net.minecraft.class_2338;
+import net.minecraft.class_2680;
+import net.minecraft.class_2806;
+import net.minecraft.class_2818;
+import net.minecraft.class_310;
+import net.minecraft.class_3532;
+import net.minecraft.class_638;
 
 public final class LightFinder extends Module implements UpdateListener, WorldRenderListener {
    private final SliderSetting minLuminance = new SliderSetting("Min Light", "Minimum luminance", 7.0, 1.0, 15.0, 1.0, "");
@@ -66,7 +66,7 @@ public final class LightFinder extends Module implements UpdateListener, WorldRe
    @Override
    public void onUpdate(UpdateListener.UpdateEvent event) {
       if (this.isEnabled()) {
-         MinecraftClient mc = MinecraftClient.method_1551();
+         class_310 mc = class_310.method_1551();
          if (mc.field_1724 != null && mc.field_1687 != null) {
             this.scanCooldown++;
             if (this.scanCooldown >= 60) {
@@ -88,19 +88,19 @@ public final class LightFinder extends Module implements UpdateListener, WorldRe
                   }
 
                   if (mc.field_1724 != null) {
-                     int pcx = MathHelper.method_15357(mc.field_1724.method_23317()) >> 4;
-                     int pcz = MathHelper.method_15357(mc.field_1724.method_23321()) >> 4;
+                     int pcx = class_3532.method_15357(mc.field_1724.method_23317()) >> 4;
+                     int pcz = class_3532.method_15357(mc.field_1724.method_23321()) >> 4;
                      int radius = 3;
 
                      for (int dx = -radius; dx <= radius; dx++) {
                         for (int dz = -radius; dz <= radius; dz++) {
                            int cx = pcx + dx;
                            int cz = pcz + dz;
-                           if (mc.field_1687.method_8402(cx, cz, ChunkStatus.field_12803, false) instanceof WorldChunk) {
+                           if (mc.field_1687.method_8402(cx, cz, class_2806.field_12803, false) instanceof class_2818) {
                               ChunkEvidenceResult r = engine.getResult(cx, cz);
                               if (r != null && r.getWeightForType(EvidenceType.ARTIFICIAL_LIGHT) != 0) {
                                  this.stage2Scan(
-                                    (WorldChunk)mc.field_1687.method_8402(cx, cz, ChunkStatus.field_12803, false), cx, cz, seenPositions, mc.field_1687
+                                    (class_2818)mc.field_1687.method_8402(cx, cz, class_2806.field_12803, false), cx, cz, seenPositions, mc.field_1687
                                  );
                               }
                            }
@@ -113,7 +113,7 @@ public final class LightFinder extends Module implements UpdateListener, WorldRe
       }
    }
 
-   private void stage2Scan(WorldChunk chunk, int cx, int cz, Set<Long> seenPositions, ClientWorld world) {
+   private void stage2Scan(class_2818 chunk, int cx, int cz, Set<Long> seenPositions, class_638 world) {
       int baseX = cx << 4;
       int baseZ = cz << 4;
       int minLum = (int)this.minLuminance.getValue();
@@ -126,11 +126,11 @@ public final class LightFinder extends Module implements UpdateListener, WorldRe
       for (int x = 0; x < 16; x++) {
          for (int z = 0; z < 16; z++) {
             for (int y = Math.max(minYP, bottomY); y <= Math.min(maxYP, topY - 1); y++) {
-               BlockPos pos = new BlockPos(baseX + x, y, baseZ + z);
-               BlockState state = chunk.method_8320(pos);
+               class_2338 pos = new class_2338(baseX + x, y, baseZ + z);
+               class_2680 state = chunk.method_8320(pos);
                int luminance = state.method_26213();
                if (luminance >= minLum) {
-                  Block block = state.method_26204();
+                  class_2248 block = state.method_26204();
                   if (!EvidenceEngine.isNaturalLight(block) && (!this.undergroundOnly.isChecked() || y < 0)) {
                      long key = posKey(pos.method_10263(), pos.method_10264(), pos.method_10260());
                      if (seenPositions.add(key)) {
@@ -210,7 +210,7 @@ public final class LightFinder extends Module implements UpdateListener, WorldRe
    public void onWorldRender(WorldRenderListener.WorldRenderEvent event) {
       if (this.isEnabled() && this.showMarkers.isChecked()) {
          for (LightFinder.LightHit hit : this.lightPositions) {
-            BlockPos pos = new BlockPos(hit.x, hit.y, hit.z);
+            class_2338 pos = new class_2338(hit.x, hit.y, hit.z);
             int r = Math.min(255, 240 + hit.contextScore * 4);
             int g = Math.max(128, 187 - hit.contextScore * 8);
             int b = Math.max(32, 36 - hit.contextScore * 4);

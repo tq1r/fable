@@ -8,8 +8,8 @@ import com.bagel.client.util.ColorUtil;
 import com.bagel.client.util.SpotifyArtCache;
 import com.bagel.client.util.SpotifyService;
 import com.bagel.client.util.SpotifyState;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.util.Identifier;
+import net.minecraft.class_2960;
+import net.minecraft.class_332;
 
 public final class SpotifyHud extends HudModule {
    private static final int W = 200;
@@ -27,8 +27,8 @@ public final class SpotifyHud extends HudModule {
          SpotifyService svc = SpotifyService.get();
          if (svc.getState() != SpotifyState.NOT_RUNNING && svc.getState() != SpotifyState.INACTIVE) {
             SpotifyArtCache.checkForUpdate(svc.artUrl, svc.artVersion);
-            Identifier artId = SpotifyArtCache.getTextureId();
-            DrawContext ctx = event.context;
+            class_2960 artId = SpotifyArtCache.getTextureId();
+            class_332 ctx = event.context;
             int[] customPos = HudEditor.getCustomPosition(this.getName());
             if (customPos != null) {
                this.x = customPos[0];
@@ -102,7 +102,7 @@ public final class SpotifyHud extends HudModule {
       return "…";
    }
 
-   private static void fillRounded(DrawContext ctx, int x, int y, int w, int h, int r, int color) {
+   private static void fillRounded(class_332 ctx, int x, int y, int w, int h, int r, int color) {
       if (r <= 0) {
          ctx.method_25294(x, y, x + w, y + h, color);
       } else {

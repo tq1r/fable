@@ -3,14 +3,14 @@ package com.bagel.client.mixin;
 import com.bagel.client.BagelClient;
 import com.bagel.client.event.UpdateListener;
 import com.bagel.client.modules.render.Freecam;
-import net.minecraft.client.MinecraftClient;
+import net.minecraft.class_310;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(MinecraftClient.class)
+@Mixin(class_310.class)
 public class MinecraftClientMixin {
    @Inject(at = @At("HEAD"), method = "method_1574()V")
    private void onTick(CallbackInfo ci) {

@@ -3,18 +3,18 @@ package com.bagel.client.mixin;
 import com.bagel.client.BagelClient;
 import com.bagel.client.gui.HudEditor;
 import com.bagel.client.modules.render.Freecam;
-import net.minecraft.client.Mouse;
-import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.class_312;
+import net.minecraft.class_746;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(Mouse.class)
+@Mixin(class_312.class)
 public class MouseMixin {
    @Redirect(method = "method_1606", at = @At(value = "INVOKE", target = "Lnet/minecraft/class_746;method_5872(DD)V"))
-   private void bagel$freecamLook(ClientPlayerEntity player, double dx, double dy) {
+   private void bagel$freecamLook(class_746 player, double dx, double dy) {
       Freecam freecam = Freecam.get();
       if (freecam != null && freecam.isActive() && BagelClient.MC.field_1755 == null) {
          freecam.rotate(dx, dy);

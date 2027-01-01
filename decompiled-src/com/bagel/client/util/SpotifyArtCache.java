@@ -1,29 +1,29 @@
 package com.bagel.client.util;
 
 import com.bagel.client.BagelClient;
-import net.minecraft.client.texture.NativeImage;
-import net.minecraft.client.texture.NativeImageBackedTexture;
-import net.minecraft.util.Identifier;
+import net.minecraft.class_1011;
+import net.minecraft.class_1043;
+import net.minecraft.class_2960;
 
 public final class SpotifyArtCache {
-   private static final Identifier TEXTURE_ID = Identifier.method_60655("bagel-client", "dynamic/spotify-art");
+   private static final class_2960 TEXTURE_ID = class_2960.method_60655("bagel-client", "dynamic/spotify-art");
    public static final long MIN_PLAUSIBLE_BYTES = 1024L;
-   private static volatile NativeImageBackedTexture texture = null;
+   private static volatile class_1043 texture = null;
    private static volatile int lastArtVersion = 0;
    private static volatile boolean textureLogged = false;
-   private static volatile NativeImage pendingImage = null;
+   private static volatile class_1011 pendingImage = null;
    private static volatile int pendingVersion = 0;
 
    private SpotifyArtCache() {
    }
 
-   public static Identifier getTextureId() {
+   public static class_2960 getTextureId() {
       return texture != null ? TEXTURE_ID : null;
    }
 
-   public static void submitPending(NativeImage image, int artVersion) {
+   public static void submitPending(class_1011 image, int artVersion) {
       if (image != null) {
-         NativeImage previous = pendingImage;
+         class_1011 previous = pendingImage;
          if (previous != null && previous != image) {
             try {
                previous.close();
@@ -38,7 +38,7 @@ public final class SpotifyArtCache {
 
    public static void checkForUpdate(String artPath, int artVersion) {
       if (artVersion != 0) {
-         NativeImage image = pendingImage;
+         class_1011 image = pendingImage;
          if (image != null) {
             if (artVersion == pendingVersion) {
                pendingImage = null;
@@ -60,7 +60,7 @@ public final class SpotifyArtCache {
                      }
                   }
 
-                  texture = new NativeImageBackedTexture(image);
+                  texture = new class_1043(image);
                   texture.method_4524();
                   BagelClient.MC.method_1531().method_4616(TEXTURE_ID, texture);
                   lastArtVersion = artVersion;
@@ -98,7 +98,7 @@ public final class SpotifyArtCache {
          lastArtVersion = 0;
       }
 
-      NativeImage pending = pendingImage;
+      class_1011 pending = pendingImage;
       if (pending != null) {
          try {
             pending.close();

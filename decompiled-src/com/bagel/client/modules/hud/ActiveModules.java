@@ -9,7 +9,7 @@ import com.bagel.client.module.settings.CycleSetting;
 import com.bagel.client.util.ColorUtil;
 import java.util.ArrayList;
 import java.util.Comparator;
-import net.minecraft.client.gui.DrawContext;
+import net.minecraft.class_332;
 
 public final class ActiveModules extends HudModule {
    private final CheckboxSetting background = new CheckboxSetting("Background", "Draw the dark band behind module names.", true);
@@ -26,7 +26,7 @@ public final class ActiveModules extends HudModule {
 
    private void onGuiRender(GuiRenderListener.GuiRenderEvent event) {
       if (this.isEnabled() && !BagelClient.isDebugHudOpen()) {
-         DrawContext context = event.context;
+         class_332 context = event.context;
          int screenWidth = BagelClient.MC.method_22683().method_4486();
          int totalRows = 0;
 
@@ -89,7 +89,7 @@ public final class ActiveModules extends HudModule {
       }
    }
 
-   private void drawRow(DrawContext context, Module module, int rightX, int y, int slide) {
+   private void drawRow(class_332 context, Module module, int rightX, int y, int slide) {
       int textWidth = BagelClient.MC.field_1772.method_1727(module.getName());
       int drawX = rightX - textWidth + slide;
       if (this.background.isChecked()) {
