@@ -1,6 +1,6 @@
 # Fable — Design Spec
 
-**Status: NanoVG GUI implemented (v0.3.0).** Right Shift opens the panel,
+**Status: NanoVG GUI implemented (v0.3.1).** Right Shift opens the panel,
 rendered with NanoVG (LWJGL 3.3.3 GL3, drawn at the front-buffer swap,
 GL state saved/restored, Inter font bundled under SIL OFL) in the §3
 OneClient-style layout: sidebar, header filter/sort, category tabs and a

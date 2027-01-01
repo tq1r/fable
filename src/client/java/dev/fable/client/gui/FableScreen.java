@@ -2,6 +2,7 @@ package dev.fable.client.gui;
 
 import dev.fable.Fable;
 import dev.fable.client.FableClient;
+import dev.fable.client.gui.nano.NanoHook;
 import dev.fable.client.gui.nano.NanoUi;
 
 import com.mojang.blaze3d.platform.Window;
@@ -201,10 +202,18 @@ public class FableScreen extends Screen {
 
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-		// NanoVG draws later, at the front-buffer swap (see NanoHook).
-		// Only remember where the mouse is in GUI-scaled coordinates.
+		// NanoVG normally draws later, at the front-buffer swap (see NanoHook);
+		// this method only needs to remember where the mouse is. But when
+		// NanoVG cannot draw (no OpenGL context, e.g. Vulkan backend, or the
+		// swap hooks never fire), draw here via GuiGraphics instead — the
+		// user would otherwise just see the blurred game background.
 		this.lastMouseGuiX = mouseX;
 		this.lastMouseGuiY = mouseY;
+		boolean nanoUnavailable = !NanoUi.glContextAvailable() || NanoUi.get().isUnavailable();
+		boolean hookSilent = System.currentTimeMillis() - NanoHook.lastDrawMillis() > 1000L;
+		if (nanoUnavailable || hookSilent) {
+			drawFallback(graphics);
+		}
 	}
 
 	@Override
@@ -727,7 +736,7 @@ public class FableScreen extends Screen {
 			case GENERAL -> {
 				heading = "General";
 				lines = new String[]{
-					"Fable 0.3.0 \u2014 Minecraft 1.21.11 \u00B7 Fabric Loader \u00B7 bundled Fabric API",
+					"Fable 0.3.1 \u2014 Minecraft 1.21.11 \u00B7 Fabric Loader \u00B7 bundled Fabric API",
 					"NanoVG renderer with bundled Inter font (SIL OFL, assets/fable/fonts/).",
 					"Accent colour and GUI scale settings land with modules."
 				};
@@ -1145,6 +1154,124 @@ public class FableScreen extends Screen {
 		}
 		this.recent.remove(e.name());
 		this.recent.add(0, e.name());
+	}
+
+	// ------------------------------------------------------------ GuiGraphics fallback
+	// Simplified square-corner rendering in GUI-scaled coordinates, used only
+	// when NanoVG cannot draw (see render()). Same design-space layout and
+	// the same hit rects as the NanoVG path, so input behaviour is identical.
+
+	private float fbX(float designX, Transform t) {
+		return (designX * t.scale() + t.offX()) * ((float) t.guiW() / Math.max(1.0f, t.logicalW()));
+	}
+
+	private float fbY(float designY, Transform t) {
+		return (designY * t.scale() + t.offY()) * ((float) t.guiH() / Math.max(1.0f, t.logicalH()));
+	}
+
+	private float fbW(float designW, Transform t) {
+		return designW * t.scale() * ((float) t.guiW() / Math.max(1.0f, t.logicalW()));
+	}
+
+	private float fbH(float designH, Transform t) {
+		return designH * t.scale() * ((float) t.guiH() / Math.max(1.0f, t.logicalH()));
+	}
+
+	private void fbRect(GuiGraphics g, Transform t, float dx, float dy, float dw, float dh, int color) {
+		int x0 = (int) fbX(dx, t);
+		int y0 = (int) fbY(dy, t);
+		g.fill(x0, y0, x0 + Math.max(1, (int) fbW(dw, t)), y0 + Math.max(1, (int) fbH(dh, t)), color);
+	}
+
+	private void fbText(GuiGraphics g, Transform t, float dx, float dy, String s, int color) {
+		g.drawString(this.font, s, (int) fbX(dx, t), (int) fbY(dy, t), color, false);
+	}
+
+	private void fbTextCentered(GuiGraphics g, Transform t, float dcx, float dy, String s, int color) {
+		int w = this.font.width(s);
+		int x = (int) (fbX(dcx, t) - w / 2.0f);
+		g.drawString(this.font, s, x, (int) fbY(dy, t), color, false);
+	}
+
+	private void drawFallback(GuiGraphics g) {
+		Transform t = computeTransform();
+		g.fill(0, 0, this.width, this.height, COLOR_DIM);
+		fbRect(g, t, 0.0f, 0.0f, DW, DH, COLOR_PANEL);
+		fbRect(g, t, 0.0f, 0.0f, SIDEBAR_W, DH, COLOR_SIDEBAR);
+
+		fbText(g, t, 22.0f, 34.0f, "FABLE", COLOR_SALMON);
+		float[] sr = sidebarSearchRect();
+		fbRect(g, t, sr[0], sr[1], sr[2], sr[3], COLOR_INPUT);
+		fbText(g, t, sr[0] + 16.0f, sr[1] + 14.0f, this.query.isEmpty() ? "Search" : this.query,
+			this.query.isEmpty() ? COLOR_FAINT : COLOR_TEXT);
+		fbText(g, t, 22.0f, 140.0f, "MODS & OPTIONS", COLOR_FAINT);
+		for (Section s : Section.values()) {
+			float[] r = navRect(s);
+			boolean active = this.section == s;
+			if (active) {
+				fbRect(g, t, r[0], r[1], r[2], r[3], COLOR_SALMON);
+			}
+			fbText(g, t, r[0] + 50.0f, r[1] + 16.0f, s.title, active ? COLOR_SALMON_TEXT : COLOR_MUTED);
+		}
+		fbText(g, t, 22.0f, 420.0f, "CLIENT", COLOR_FAINT);
+		fbRect(g, t, 14.0f, DH - 82.0f, SIDEBAR_W - 28.0f, 60.0f, 0xFF23242F);
+		fbText(g, t, 70.0f, DH - 66.0f, "Player", COLOR_TEXT);
+		fbText(g, t, 70.0f, DH - 50.0f, "Fabric · 1.21.11", COLOR_FAINT);
+
+		fbText(g, t, CONTENT_X + 84.0f, 32.0f, this.section.title, COLOR_TEXT);
+		float[] close = closeRect();
+		fbTextCentered(g, t, close[0] + close[2] / 2.0f, close[1] + 12.0f, "X", COLOR_MUTED);
+
+		if (this.section != Section.MODULES) {
+			String heading = this.section.title;
+			float cx = CONTENT_X + CONTENT_W / 2.0f;
+			fbTextCentered(g, t, cx, GRID_Y0 + 80.0f, heading, COLOR_TEXT);
+			fbTextCentered(g, t, cx, GRID_Y0 + 100.0f,
+				"Fallback renderer (NanoVG unavailable) — screen coming soon.", COLOR_MUTED);
+			return;
+		}
+
+		float[] filter = filterRect();
+		fbRect(g, t, filter[0], filter[1], filter[2], filter[3], COLOR_INPUT);
+		fbText(g, t, filter[0] + 16.0f, filter[1] + 14.0f,
+			this.query.isEmpty() ? "Filter mods" : this.query, this.query.isEmpty() ? COLOR_FAINT : COLOR_TEXT);
+		float[] sort = sortRect();
+		fbRect(g, t, sort[0], sort[1], sort[2], sort[3], 0xFF343645);
+		fbText(g, t, sort[0] + 16.0f, sort[1] + 14.0f, this.sortMode.label, COLOR_TEXT);
+
+		for (TabRect tab : tabRects()) {
+			boolean active = this.category == tab.category();
+			fbText(g, t, tab.x(), TAB_Y + 8.0f, tab.category().title + " " + tab.count(),
+				active ? COLOR_TEXT : COLOR_MUTED);
+			if (active) {
+				fbRect(g, t, tab.x(), TAB_Y + 24.0f, tab.w(), 3.0f, COLOR_SALMON);
+			}
+		}
+
+		List<Entry> entries = filteredEntries();
+		if (entries.isEmpty()) {
+			float cx = CONTENT_X + CONTENT_W / 2.0f;
+			float cy = GRID_Y0 + (GRID_BOTTOM - GRID_Y0) / 2.0f;
+			fbTextCentered(g, t, cx, cy - 10.0f, "No modules match", COLOR_TEXT);
+			fbTextCentered(g, t, cx, cy + 6.0f, "Try a different filter or category.", COLOR_MUTED);
+			return;
+		}
+		for (CardRect card : cardRects(entries)) {
+			if (card.y() + CARD_H < GRID_Y0 || card.y() > GRID_BOTTOM) {
+				continue;
+			}
+			Entry e = card.entry();
+			boolean enabled = this.enabled.contains(e.name());
+			fbRect(g, t, card.x(), card.y(), CARD_W, CARD_H, COLOR_CARD);
+			fbRect(g, t, card.x(), card.y() + CARD_H - STRIP_H, CARD_W, STRIP_H,
+				enabled ? COLOR_SALMON : COLOR_STRIP_OFF);
+			fbTextCentered(g, t, card.x() + CARD_W / 2.0f, card.y() + CARD_H - STRIP_H + 18.0f,
+				e.name(), enabled ? COLOR_SALMON_TEXT : 0xFFC6C9D4);
+			fbTextCentered(g, t, card.x() + CARD_W / 2.0f, card.y() + (CARD_H - STRIP_H) / 2.0f - 5.0f,
+				e.name().substring(0, 1), COLOR_FAINT);
+			fbText(g, t, card.x() + 12.0f, card.y() + 10.0f, "*",
+				this.favorites.contains(e.name()) ? COLOR_FAV : COLOR_FAINT);
+		}
 	}
 
 	// ------------------------------------------------------------ transforms
