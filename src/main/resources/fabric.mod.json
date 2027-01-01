@@ -1,36 +1,31 @@
 {
-	"schemaVersion": 1,
-	"id": "fable",
-	"version": "${version}",
-	"name": "Fable",
-	"description": "Fable client for Fabric 1.21.11, built primarily for 2b2t. Bundled build: Fabric API included via Jar-in-Jar, no separate API jar needed. Press Right Shift for the GUI (shell; modules land next).",
-	"authors": [
-		"tq1r"
-	],
-	"contact": {
-		"sources": "https://github.com/tq1r/fable"
-	},
-	"license": "MIT",
-	"icon": "assets/fable/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			"dev.fable.Fable"
-		],
-		"client": [
-			"dev.fable.client.FableClient"
-		]
-	},
-	"mixins": [
-		{
-			"config": "fable.client.mixins.json",
-			"environment": "client"
-		}
-	],
-	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~1.21.11",
-		"java": ">=21",
-		"fabric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "fable-client",
+  "version": "${version}",
+  "name": "Fable Client",
+  "description": "Visual-only client for 2b2t. Zero custom Minecraft/SMP packets.",
+  "authors": [
+    "tq1r",
+    "b1eed"
+  ],
+  "license": "All Rights Reserved",
+  "icon": "assets/fable-client/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.fable.client.FableClient"
+    ]
+  },
+  "mixins": [
+    "fable.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "minecraft": "~1.21",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "custom": {
+    "fable:noCustomSMPPackets": true
+  }
 }
