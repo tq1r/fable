@@ -31,7 +31,9 @@ public final class EventManager {
       }
 
       synchronized (list) {
-         return new ArrayList<>(list);
+         @SuppressWarnings("unchecked")
+         List<T> copy = (List<T>)(List<?>)new ArrayList<>(list);
+         return copy;
       }
    }
 

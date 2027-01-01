@@ -86,7 +86,7 @@ public class EntityRendererMixin {
             matrices.push();
             matrices.translate(0.0, 0.3, 0.0);
             matrices.scale(-0.025F, -0.025F, -0.025F);
-            TextRenderer textRenderer = ((EntityRenderer)this).getTextRenderer();
+            TextRenderer textRenderer = ((EntityRenderer)(Object)this).getTextRenderer();
             float textWidth = textRenderer.getWidth(ht);
             textRenderer.draw(
                ht, -textWidth / 2.0F, -16.0F, -2565924, false, matrices.peek().getPositionMatrix(), vertexConsumers, TextLayerType.SEE_THROUGH, 0, light

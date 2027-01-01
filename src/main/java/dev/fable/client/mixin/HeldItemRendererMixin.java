@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class HeldItemRendererMixin {
    @Inject(method = "getHandSwingDuration", at = @At("RETURN"), cancellable = true, require = 0)
    private void fable$modifySwingDuration(CallbackInfoReturnable<Integer> cir) {
-      if (this instanceof PlayerEntity) {
+      if ((Object)this instanceof PlayerEntity) {
          int custom = SwingSpeed.getSwingDuration();
          if (custom != 6) {
             cir.setReturnValue(custom);

@@ -126,7 +126,6 @@ public final class ChangelogScreen extends Screen {
                   break;
                case 1:
                   color = -858940;
-                  int var31 = false;
                   context.fill(textX, drawY + 7, textX + 4, drawY + 8, ColorUtil.withAlpha(-858940, 0.5));
                   var30 = 10;
                   break;
