@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class InGameHudMixin {
    @Inject(at = @At("TAIL"), method = "render(Lnet/minecraft/client/gui/DrawContext;Lnet/minecraft/client/render/RenderTickCounter;)V")
    private void fable$renderHud(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
-      float tickDelta = tickCounter.getTickDelta(true);
+      float tickDelta = tickCounter.getTickProgress(true);
       new GuiRenderListener.GuiRenderEvent(context, tickDelta).fire(FableClient.EVENTS);
    }
 

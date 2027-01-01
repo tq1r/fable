@@ -24,7 +24,7 @@ public abstract class CameraMixin {
    private void fable$freecamCamera(CallbackInfo ci) {
       Freecam freecam = Freecam.get();
       if (freecam != null && freecam.isActive()) {
-         float partialTicks = FableClient.MC.getRenderTickCounter().getTickDelta(true);
+         float partialTicks = FableClient.MC.getRenderTickCounter().getTickProgress(true);
          this.setPos(freecam.getRenderX(partialTicks), freecam.getRenderY(partialTicks), freecam.getRenderZ(partialTicks));
          this.setRotation(freecam.getRenderYaw(partialTicks), freecam.getRenderPitch(partialTicks));
          this.thirdPerson = freecam.shouldShowBody();

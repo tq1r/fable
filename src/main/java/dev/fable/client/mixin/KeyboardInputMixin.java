@@ -1,8 +1,10 @@
 package dev.fable.client.mixin;
 
 import dev.fable.client.modules.render.Freecam;
-import net.minecraft.client.input.KeyboardInput;
 import net.minecraft.client.input.Input;
+import net.minecraft.client.input.KeyboardInput;
+import net.minecraft.util.PlayerInput;
+import net.minecraft.util.math.Vec2f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -15,14 +17,8 @@ public abstract class KeyboardInputMixin extends Input {
       Freecam freecam = Freecam.get();
       if (freecam != null && freecam.isActive()) {
          KeyboardInputMixin input = this;
-         input.pressingForward = false;
-         input.pressingBack = false;
-         input.pressingLeft = false;
-         input.pressingRight = false;
-         input.jumping = false;
-         input.sneaking = false;
-         input.movementSideways = 0.0F;
-         input.movementForward = 0.0F;
+         input.playerInput = new PlayerInput(false, false, false, false, false, false, false);
+         input.movementVector = new Vec2f(0.0F, 0.0F);
       }
    }
 }
