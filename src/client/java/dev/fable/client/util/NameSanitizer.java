@@ -1,7 +1,7 @@
 package dev.fable.client.util;
 
-import net.minecraft.network.chat.MutableText;
-import net.minecraft.network.chat.Text;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
 /**
  * Display-only name sanitization: replaces the local player's username with
@@ -50,7 +50,7 @@ public final class NameSanitizer {
 		return text;
 	}
 
-	public static Text sanitizeText(Text text) {
+	public static Component sanitizeText(Component text) {
 		if (text == null) {
 			return null;
 		}
@@ -59,7 +59,7 @@ public final class NameSanitizer {
 		if (sanitized.equals(original)) {
 			return text;
 		}
-		MutableText copy = Text.literal(sanitized).setStyle(text.getStyle());
+		MutableComponent copy = Component.literal(sanitized).setStyle(text.getStyle());
 		return copy;
 	}
 

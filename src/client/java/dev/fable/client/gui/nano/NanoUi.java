@@ -325,9 +325,9 @@ public final class NanoUi {
 			NVGPaint paint = NVGPaint.malloc(stack);
 			NVGColor inner = color(argb);
 			// Copy inner (color() reuses a shared temp) then build the transparent twin.
-			byte ir = inner.r(), ig = inner.g(), ib = inner.b(), ia = inner.a();
+			float ir = inner.r(), ig = inner.g(), ib = inner.b(), ia = inner.a();
 			NVGColor outer = NVGColor.calloc(stack);
-			outer.r(ir).g(ig).b(ib).a((byte) 0);
+			outer.r(ir).g(ig).b(ib).a(0.0f);
 			NVGColor innerCopy = NVGColor.calloc(stack);
 			innerCopy.r(ir).g(ig).b(ib).a(ia);
 			NanoVG.nvgBoxGradient(this.vg, x, y, w, h, radius, spread * 2.0f, innerCopy, outer, paint);

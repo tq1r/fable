@@ -13,7 +13,7 @@ import dev.fable.client.util.FpsCounter;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
-import org.apache.logging.log4j.Logger;
+import org.slf4j.Logger;
 import org.lwjgl.glfw.GLFW;
 
 /**

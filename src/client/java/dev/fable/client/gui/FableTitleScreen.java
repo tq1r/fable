@@ -1,5 +1,6 @@
 package dev.fable.client.gui;
 
+import dev.fable.client.FableClient;
 import dev.fable.client.gui.nano.NanoHook;
 import dev.fable.client.gui.nano.NanoUi;
 
