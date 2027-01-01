@@ -1,0 +1,71 @@
+name: Decompile Bagel jar
+
+# One-shot helper: remaps the compiled Bagel 1.21 jar from intermediary to
+# Yarn names (tiny-remapper), decompiles it (Vineflower), and commits the
+# resulting Java sources back to this branch so they can be rebranded to
+# Fable and rebuilt from source. The bot commit uses [skip ci] to avoid loops.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/decompile-bagel.yml"
+      - "bagel/bagel-client-1.21-v1.9.1.jar"
+
+permissions:
+  contents: write
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Download Vineflower
+        run: |
+          curl -fsSL -o vineflower.jar \
+            https://github.com/Vineflower/vineflower/releases/download/1.12.0/vineflower-1.12.0.jar
+
+      - name: Download tiny-remapper
+        run: |
+          URL=$(curl -fsSL https://api.github.com/repos/FabricMC/tiny-remapper/releases/latest \
+            | jq -r '[.assets[] | select(.name | test("-all\\.jar$"))][0].browser_download_url')
+          echo "tiny-remapper: $URL"
+          curl -fsSL -o tiny-remapper.jar "$URL"
+
+      - name: Download Yarn mappings (MC 1.21)
+        run: |
+          YARN=$(curl -fsSL https://meta.fabricmc.net/v2/versions/yarn/1.21 | jq -r '.[0].version')
+          echo "yarn: $YARN"
+          curl -fsSL -o yarn.jar "https://maven.fabricmc.net/net/fabricmc/yarn/${YARN}/yarn-${YARN}-v2.jar"
+          unzip -p yarn.jar mappings.tiny > yarn.tiny
+          head -1 yarn.tiny
+
+      - name: Delete previously committed decompilation (re-runs stay clean)
+        run: rm -rf decompiled-src
+
+      - name: Remap intermediary -> Yarn named
+        run: |
+          java -jar tiny-remapper.jar \
+            bagel/bagel-client-1.21-v1.9.1.jar \
+            bagel-yarn.jar \
+            intermediary named \
+            yarn.tiny
+
+      - name: Decompile with Vineflower
+        run: |
+          java -jar vineflower.jar bagel-yarn.jar decompiled-src
+          find decompiled-src -name '*.java' | wc -l
+
+      - name: Commit decompiled sources back to branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add decompiled-src
+          git commit -m "Decompiled Bagel 1.21 jar (remapped to Yarn names) [skip ci]"
+          git push
