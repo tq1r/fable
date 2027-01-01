@@ -1237,7 +1237,7 @@ public class FableScreen extends Screen {
 			case WAYPOINTS -> drawPlaceholderPage(ui, P, "Waypoints",
 				"Saved locations with labels and colors,", "synced to the server you are on.", "", "Coming soon.");
 			case EDIT_HUD -> drawPlaceholderPage(ui, P, "Edit HUD",
-				"Drag HUD elements to rearrange your overlay.", "", "Coming soon.");
+				"Drag HUD elements to rearrange your overlay.", "", "", "Coming soon.");
 		}
 	}
 
@@ -1314,7 +1314,7 @@ public class FableScreen extends Screen {
 			}
 			case PROFILES -> {
 				ui.circleOutline(cx, cy - 5.0f, 6.0f, 2.0f, color);
-				ui.arc(cx, cy + 11.0f, 11.0f, Math.PI * 1.08, Math.PI * 1.92, 2.0f, color);
+				ui.arc(cx, cy + 11.0f, 11.0f, (float) (Math.PI * 1.08), (float) (Math.PI * 1.92), 2.0f, color);
 			}
 			case FRIENDS -> {
 				ui.circleOutline(cx - 6.0f, cy - 3.0f, 7.0f, 2.0f, color);
