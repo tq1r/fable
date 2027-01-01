@@ -25,7 +25,7 @@ import java.util.List;
 
 /**
  * Minimal NanoVG wrapper for Fable's GUI: one GL3 context attached to
- * Minecraft's OpenGL context, bundled Inter fonts, shape/text primitives,
+ * Minecraft's OpenGL context, bundled Inter + Monocraft fonts, shape/text primitives,
  * and full GL state save/restore around every frame (NanoVG touches
  * blending, stencil, VAOs, buffers and programs, and Minecraft's own
  * cached state must survive it). Created lazily on the render thread and
@@ -42,6 +42,33 @@ public final class NanoUi {
 	public static final String FONT_REGULAR = "inter-regular";
 	public static final String FONT_MEDIUM = "inter-medium";
 	public static final String FONT_SEMIBOLD = "inter-semibold";
+	public static final String FONT_MONO = "monocraft";
+	public static final String FONT_MONO_BOLD = "monocraft-bold";
+	public static final String FONT_MC = "mc-regular";
+	public static final String FONT_MC_BOLD = "mc-semibold";
+
+	/** GUI font choice: true = Monocraft (Aspirin style), false = clean sans ("Minecraft" in the UI). */
+	private static boolean monocraft = true;
+
+	public static String monoFont() {
+		return monocraft ? FONT_MONO : FONT_MC;
+	}
+
+	public static String monoBoldFont() {
+		return monocraft ? FONT_MONO_BOLD : FONT_MC_BOLD;
+	}
+
+	public static boolean usingMonocraft() {
+		return monocraft;
+	}
+
+	public static void setUsingMonocraft(boolean value) {
+		monocraft = value;
+	}
+
+	public static void toggleMonocraft() {
+		monocraft = !monocraft;
+	}
 
 	private static final NanoUi INSTANCE = new NanoUi();
 
@@ -111,6 +138,14 @@ public final class NanoUi {
 			loadFont(FONT_REGULAR, "Inter-Regular.ttf");
 			loadFont(FONT_MEDIUM, "Inter-Medium.ttf");
 			loadFont(FONT_SEMIBOLD, "Inter-SemiBold.ttf");
+			if (!loadFont(FONT_MONO, "Monocraft.ttf")) {
+				loadFont(FONT_MONO, "Inter-Regular.ttf");
+			}
+			if (!loadFont(FONT_MONO_BOLD, "Monocraft-Bold.ttf")) {
+				loadFont(FONT_MONO_BOLD, "Inter-SemiBold.ttf");
+			}
+			loadFont(FONT_MC, "Inter-Regular.ttf");
+			loadFont(FONT_MC_BOLD, "Inter-SemiBold.ttf");
 			return true;
 		} catch (Throwable t) {
 			this.failed = true;
@@ -119,12 +154,12 @@ public final class NanoUi {
 		}
 	}
 
-	private void loadFont(String name, String file) {
+	private boolean loadFont(String name, String file) {
 		String path = "/assets/fable/fonts/" + file;
 		try (InputStream is = NanoUi.class.getResourceAsStream(path)) {
 			if (is == null) {
 				Fable.LOGGER.error("[Fable] bundled font missing: {}", path);
-				return;
+				return false;
 			}
 			byte[] bytes = is.readAllBytes();
 			ByteBuffer buffer = MemoryUtil.memAlloc(bytes.length);
@@ -132,9 +167,12 @@ public final class NanoUi {
 			this.fontBuffers.add(buffer);
 			if (NanoVG.nvgCreateFontMem(this.vg, name, buffer, false) < 0) {
 				Fable.LOGGER.error("[Fable] NanoVG could not register font {}", name);
+				return false;
 			}
+			return true;
 		} catch (IOException e) {
 			Fable.LOGGER.error("[Fable] failed reading font {}", path, e);
+			return false;
 		}
 	}
 

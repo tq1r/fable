@@ -1,14 +1,16 @@
 # Fable — Design Spec
 
-**Status: NanoVG GUI implemented (v0.3.1).** Right Shift opens the panel,
-rendered with NanoVG (LWJGL 3.3.3 GL3, drawn at the front-buffer swap,
-GL state saved/restored, Inter font bundled under SIL OFL) in the §3
-OneClient-style layout: sidebar, header filter/sort, category tabs and a
-4-column card grid driven by a preview catalog (DESIGN §5 names;
-toggle/favorite/filter/sort/scroll work, no gameplay effect yet).
-Real modules, card detail panel, profiles, friends and waypoints are
-next. The old client's source gets ported into this structure
-module-by-module once it's dropped in and inventoried (§9).
+**Status: NanoVG GUI rebuilt in the old Aspirin style (v0.4.0).** Right
+Shift opens the panel: Fable's sidebar/header/tabs/card-grid layout
+skinned with the Aspirin client's exact visual system ported from its
+source — warm monochrome `ThemePalette` (all 31 presets, live switching),
+Monocraft font, Aspirin pill toggles and the floating settings panel
+(checkbox/slider/cycle/color/keybind/text rows from `SettingRenderer`).
+The module catalog (§5 as ported) now carries the old client's 59
+modules with exact settings and default keybinds (`ModuleCatalog`);
+toggling/editing/search/keybinds work as GUI state — gameplay effects
+are ported module-by-module next. Profiles/friends/waypoints/HUD-edit
+pages are placeholders.
 
 **Target:** Fabric 1.21.11, built primarily for 2b2t (works fine elsewhere).
 **Name:** Fable.
