@@ -1,0 +1,42 @@
+downloading yarn 1.21+build.9
+curl yarn exit: 0
+-rw-r--r-- 1 runner runner 1463217 Jan  1 02:29 yarn.jar
+caution: filename not matched:  mappings.tiny
+=== java ===
+openjdk version "21.0.13.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)
+=== ls ===
+total 3116
+drwxr-xr-x 9 runner runner    4096 Jan  1 02:29 .
+drwxr-xr-x 3 runner runner    4096 Jan  1 02:29 ..
+drwxr-xr-x 7 runner runner    4096 Jan  1 02:29 .git
+-rw-r--r-- 1 runner runner     213 Jan  1 02:29 .gitattributes
+drwxr-xr-x 3 runner runner    4096 Jan  1 02:29 .github
+-rw-r--r-- 1 runner runner     287 Jan  1 02:29 .gitignore
+-rw-r--r-- 1 runner runner    1061 Jan  1 02:29 LICENSE
+-rw-r--r-- 1 runner runner    2465 Jan  1 02:29 README.md
+drwxr-xr-x 2 runner runner    4096 Jan  1 02:29 bagel
+-rw-r--r-- 1 runner runner    3131 Jan  1 02:29 build.gradle
+-rw-r--r-- 1 runner runner     380 Jan  1 02:29 debug.log
+drwxr-xr-x 2 runner runner    4096 Jan  1 02:29 docs
+drwxr-xr-x 3 runner runner    4096 Jan  1 02:29 gradle
+-rw-r--r-- 1 runner runner     546 Jan  1 02:29 gradle.properties
+-rwxr-xr-x 1 runner runner    8656 Jan  1 02:29 gradlew
+-rw-r--r-- 1 runner runner    4888 Jan  1 02:29 gradlew.bat
+-rw-r--r-- 1 runner runner     190 Jan  1 02:29 settings.gradle
+drwxr-xr-x 4 runner runner    4096 Jan  1 02:29 src
+drwxr-xr-x 2 runner runner    4096 Jan  1 02:29 tr-libs
+-rw-r--r-- 1 runner runner 1633863 Jan  1 02:29 vineflower.jar
+-rw-r--r-- 1 runner runner 1463217 Jan  1 02:29 yarn.jar
+-rw-r--r-- 1 runner runner       0 Jan  1 02:29 yarn.tiny
+total 828
+drwxr-xr-x 2 runner runner   4096 Jan  1 02:29 .
+drwxr-xr-x 9 runner runner   4096 Jan  1 02:29 ..
+-rw-r--r-- 1 runner runner  75010 Jan  1 02:29 asm-commons.jar
+-rw-r--r-- 1 runner runner  51963 Jan  1 02:29 asm-tree.jar
+-rw-r--r-- 1 runner runner  94643 Jan  1 02:29 asm-util.jar
+-rw-r--r-- 1 runner runner 126252 Jan  1 02:29 asm.jar
+-rw-r--r-- 1 runner runner 232125 Jan  1 02:29 mapping-io.jar
+-rw-r--r-- 1 runner runner 248564 Jan  1 02:29 tiny-remapper.jar
+=== yarn head ===
