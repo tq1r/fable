@@ -25,8 +25,8 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.Date;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents.AfterEntities;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents.AfterEntities;
 import net.minecraft.client.MinecraftClient;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -114,8 +114,8 @@ public final class FableClient implements ClientModInitializer {
       EVENTS.add(UpdateListener.class, this::onTick);
       WorldRenderEvents.AFTER_ENTITIES.register((AfterEntities)context -> {
          if (MC.player != null && MC.world != null) {
-            float tickDelta = MC.getRenderTickCounter().getTickDelta(true);
-            new WorldRenderListener.WorldRenderEvent(context.matrixStack(), tickDelta).fire(EVENTS);
+            float tickDelta = MC.getRenderTickCounter().getTickProgress(true);
+            new WorldRenderListener.WorldRenderEvent(context.matrices(), tickDelta).fire(EVENTS);
          }
       });
    }
