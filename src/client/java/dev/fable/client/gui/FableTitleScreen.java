@@ -134,7 +134,9 @@ public class FableTitleScreen extends TitleScreen {
 		} catch (Throwable ignored) {
 			// fall through to the Fable GUI
 		}
-		mc.setScreen(new FableScreen());
+		if (FableClient.CLICK_GUI != null) {
+			mc.setScreen(FableClient.CLICK_GUI.createScreen());
+		}
 	}
 
 	// ------------------------------------------------------------ NanoVG drawing

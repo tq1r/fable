@@ -1,7 +1,6 @@
 package dev.fable.client.gui.nano;
 
 import dev.fable.Fable;
-import dev.fable.client.gui.FableScreen;
 import dev.fable.client.gui.FableTitleScreen;
 
 import net.minecraft.client.Minecraft;
@@ -30,6 +29,12 @@ public final class NanoHook {
 	public static void onFlipFrame() {
 		flipCounter++;
 		flipHookSeen = true;
+		try {
+			if (dev.fable.client.FableClient.FPS != null) {
+				dev.fable.client.FableClient.FPS.onFrame();
+			}
+		} catch (Throwable ignored) {
+		}
 		draw();
 		drawnForFlip = flipCounter;
 	}
@@ -52,7 +57,7 @@ public final class NanoHook {
 		if (mc == null) {
 			return;
 		}
-		if (!hookLogged && (mc.screen instanceof FableScreen || mc.screen instanceof FableTitleScreen)) {
+		if (!hookLogged && mc.screen instanceof FableTitleScreen) {
 			hookLogged = true;
 			Fable.LOGGER.info("[Fable] NanoVG draw hook fired (screen={}). "
 				+ "If the GUI stays blank, look for the NanoVG unavailable/failed line above.",
@@ -60,9 +65,7 @@ public final class NanoHook {
 		}
 		lastDrawMillis = System.currentTimeMillis();
 		try {
-			if (mc.screen instanceof FableScreen screen) {
-				screen.drawNano();
-			} else if (mc.screen instanceof FableTitleScreen title) {
+			if (mc.screen instanceof FableTitleScreen title) {
 				title.drawNano();
 			}
 		} catch (Throwable t) {

@@ -410,7 +410,7 @@ public final class ModuleCatalog {
 			SettingDef.check("Alert", "Toast when a staff member comes online (DETECTED tone).", true),
 			SettingDef.check("Toasts", "Show toast notifications on status change.", true),
 			SettingDef.check("Vanish Alerts", "Alert when a watched player appears to be vanished.", true),
-			SettingDef.check("Reload File", "Re-read aspirin-staff-watch.txt. Uncheck after.", false),
+			SettingDef.check("Reload File", "Re-read fable-staff-watch.txt. Uncheck after.", false),
 			SettingDef.cycle("Remove Player", "Select a player to remove from the watch list.", new String[]{"(none)"}, 0),
 			SettingDef.keybind()
 		)),
@@ -452,7 +452,7 @@ public final class ModuleCatalog {
 			SettingDef.color("Custom Background", "Override the active theme's deep background color. Solid black = use preset.", -16777216),
 			SettingDef.keybind()
 		)),
-		new ModuleDef("Sounds", "Control AspirinClient's custom UI sound effects.", Category.THEME, -1, List.of(
+		new ModuleDef("Sounds", "Control Fable custom UI sound effects.", Category.THEME, -1, List.of(
 			SettingDef.check("Enabled", "Master toggle for all UI sounds.", true),
 			SettingDef.slider("Volume", "Master volume for UI sounds.", 0.6, 0.0, 1.0, 0.05, ""),
 			SettingDef.check("Toggle Sounds", "Chime when a module is enabled or disabled.", true),
@@ -460,8 +460,8 @@ public final class ModuleCatalog {
 			SettingDef.check("Toast Chimes", "Bell chime when a toast notification appears.", true),
 			SettingDef.keybind()
 		)),
-		new ModuleDef("Font", "Switch the Aspirin Client UI font.", Category.THEME, -1, List.of(
-			SettingDef.cycle("Font", "Which font to use for Aspirin Client UI text.", new String[]{"Minecraft", "Monocraft"}, 0),
+		new ModuleDef("Font", "Switch the Fable Client UI font.", Category.THEME, -1, List.of(
+			SettingDef.cycle("Font", "Which font to use for Fable Client UI text.", new String[]{"Minecraft", "Monocraft"}, 0),
 			SettingDef.keybind()
 		))
 	);
