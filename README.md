@@ -1,7 +1,8 @@
 # Fable Client
 
-Visual-only Minecraft 1.21 client (Fabric), rebuilt from the Bagel Client
-1.21 source and renamed to Fable. Zero custom Minecraft/SMP packets.
+Visual-only Minecraft 1.21.11 client (Fabric), rebuilt from the Bagel Client
+1.21 source, ported to 1.21.11 and renamed to Fable. Zero custom
+Minecraft/SMP packets.
 
 ## Build
 
