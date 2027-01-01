@@ -46,10 +46,13 @@ jobs:
 
       - name: Download Yarn mappings (MC 1.21)
         run: |
-          YARN=$(curl -fsSL https://meta.fabricmc.net/v2/versions/yarn/1.21 | jq -r '.[0].version')
-          echo "yarn: $YARN"
-          curl -fsSL -o yarn.jar "https://maven.fabricmc.net/net/fabricmc/yarn/${YARN}/yarn-${YARN}-v2.jar"
+          exec > >(tee -a debug.log) 2>&1
+          echo "downloading yarn 1.21+build.9"
+          curl -fsSL -o yarn.jar "https://maven.fabricmc.net/net/fabricmc/yarn/1.21+build.9/yarn-1.21+build.9-v2.jar"
+          echo "curl yarn exit: $?"
+          ls -la yarn.jar
           unzip -p yarn.jar mappings.tiny > yarn.tiny
+          echo "unzip exit: $?"
           head -1 yarn.tiny
 
       - name: Delete previously committed decompilation (re-runs stay clean)
@@ -57,6 +60,7 @@ jobs:
 
       - name: Remap intermediary -> Yarn named
         run: |
+          exec > >(tee -a debug.log) 2>&1
           java -cp 'tr-libs/*' net.fabricmc.tinyremapper.Main \
             bagel/bagel-client-1.21-v1.9.1.jar \
             bagel-yarn.jar \
@@ -65,6 +69,7 @@ jobs:
 
       - name: Decompile with Vineflower
         run: |
+          exec > >(tee -a debug.log) 2>&1
           java -jar vineflower.jar bagel-yarn.jar decompiled-src
           find decompiled-src -name '*.java' | wc -l
 
@@ -79,14 +84,15 @@ jobs:
       - name: Dump debug info on failure
         if: failure()
         run: |
+          set +e
+          {
+            echo "=== java ==="; java -version 2>&1
+            echo "=== ls ==="; ls -la; ls -la tr-libs 2>&1
+            echo "=== yarn head ==="; head -2 yarn.tiny 2>&1
+          } >> debug.log
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          {
-            echo "=== java ==="; java -version 2>&1 || true
-            echo "=== ls ==="; ls -la; ls -la tr-libs 2>&1 || true
-            echo "=== yarn head ==="; head -2 yarn.tiny 2>&1 || true
-            echo "=== remapper smoke ==="; java -cp 'tr-libs/*' net.fabricmc.tinyremapper.Main --help 2>&1 | head -20 || true
-          } > debug.log
-          git add debug.log
-          git commit -m "Decompile debug dump [skip ci]" || true
-          git push || true
+          git add -f debug.log
+          git commit -m "Decompile debug dump [skip ci]"
+          git push
+          exit 0
