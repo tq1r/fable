@@ -65,10 +65,9 @@ jobs:
         run: |
           exec > >(tee -a debug.log) 2>&1
           java -cp 'tr-libs/*' net.fabricmc.tinyremapper.Main \
-            --from intermediary --to named \
             bagel/bagel-client-1.21-v1.9.1.jar \
             bagel-yarn.jar \
-            yarn.tiny
+            yarn.tiny intermediary named
 
       - name: Decompile with Vineflower
         run: |
