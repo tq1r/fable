@@ -61,18 +61,12 @@ jobs:
       - name: Delete previously committed decompilation (re-runs stay clean)
         run: rm -rf decompiled-src
 
-      - name: Remap intermediary -> Yarn named
+      - name: Decompile with Vineflower (original intermediary jar)
         run: |
           exec > >(tee -a debug.log) 2>&1
-          java -cp 'tr-libs/*' net.fabricmc.tinyremapper.Main \
-            bagel/bagel-client-1.21-v1.9.1.jar \
-            bagel-yarn.jar \
-            yarn.tiny intermediary named
-
-      - name: Decompile with Vineflower
-        run: |
-          exec > >(tee -a debug.log) 2>&1
-          java -jar vineflower.jar bagel-yarn.jar decompiled-src
+          java -jar vineflower.jar bagel/bagel-client-1.21-v1.9.1.jar decompiled-src
+          mkdir -p tools && cp yarn.tiny tools/yarn-1.21.tiny
+          ls -la tools/
           find decompiled-src -name '*.java' | wc -l
 
       - name: Commit decompiled sources back to branch
