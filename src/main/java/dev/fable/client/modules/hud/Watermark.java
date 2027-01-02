@@ -9,6 +9,7 @@ import dev.fable.client.module.settings.CheckboxSetting;
 import dev.fable.client.util.ColorUtil;
 import java.util.ArrayList;
 import java.util.Comparator;
+import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.util.Identifier;
 import net.minecraft.client.gui.DrawContext;
 
@@ -70,10 +71,10 @@ public final class Watermark extends HudModule {
             int headerWidth = 51 + restWidth + 8;
             context.fill(x, y, 4 + headerWidth, y + 12, -1290529770);
             context.fill(x, y, 6, y + 12, -5723984);
-            context.getMatrices().push();
+            context.getMatrices().pushMatrix();
             int drawX = x + 4;
             int markY = y + 2;
-            context.drawTexture(FABLE_WATERMARK, drawX, markY, 0.0F, 0.0F, 51, 8, 128, 20);
+            context.drawTexture(RenderPipelines.GUI_TEXTURED, FABLE_WATERMARK, drawX, markY, 0.0F, 0.0F, 51, 8, 128, 20);
             drawX += 53;
 
             for (int i = 0; i < ((String)rest).length(); i++) {
@@ -88,7 +89,7 @@ public final class Watermark extends HudModule {
                }
             }
 
-            context.getMatrices().pop();
+            context.getMatrices().popMatrix();
             HudEditor.registerBounds(this, x, y, headerWidth, totalHeight);
             if (this.showActive.isChecked()) {
                ArrayList<Module> enabled = new ArrayList<>();

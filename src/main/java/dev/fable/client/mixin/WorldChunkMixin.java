@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(WorldChunk.class)
 public class WorldChunkMixin {
    @Inject(at = @At("RETURN"), method = "setBlockState", cancellable = false, require = 0)
-   private void fable$onBlockChanged(BlockPos pos, BlockState state, boolean notify, CallbackInfoReturnable<BlockState> cir) {
+   private void fable$onBlockChanged(BlockPos pos, BlockState state, int notify, CallbackInfoReturnable<BlockState> cir) {
       try {
          EvidenceEngine engine = EvidenceEngine.getInstance();
          if (!engine.isActive()) {

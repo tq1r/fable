@@ -15,14 +15,26 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(TitleScreen.class)
+/**
+ * Retargeted to Screen for 1.21.11: TitleScreen does not declare init() — the
+ * "called when a screen is opened or resized" hook lives on Screen (method_25426)
+ * and Mixin only matches methods declared by the target class itself. This mixin
+ * therefore targets Screen and guards with instanceof TitleScreen, so the button
+ * appears on the title screen only. require = 0: worst case the button is
+ * missing, never a crash.
+ */
+@Mixin(Screen.class)
 public abstract class TitleScreenMixin extends Screen {
    protected TitleScreenMixin(Text title) {
       super(title);
    }
 
-   @Inject(method = "init", at = @At("TAIL"))
+   @Inject(method = "init()V", at = @At("TAIL"), require = 0)
    private void fable$addLicenseButton(CallbackInfo ci) {
+      if (!((Object) this instanceof TitleScreen)) {
+         return;
+      }
+
       int bw = 110;
       int bh = 20;
       int x = this.width - bw - 8;

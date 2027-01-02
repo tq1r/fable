@@ -60,7 +60,7 @@ public final class SpotifyArtCache {
                      }
                   }
 
-                  texture = new NativeImageBackedTexture(image);
+                  texture = new NativeImageBackedTexture(() -> "fable-spotify-art", image);
                   texture.upload();
                   FableClient.MC.getTextureManager().registerTexture(TEXTURE_ID, texture);
                   lastArtVersion = artVersion;

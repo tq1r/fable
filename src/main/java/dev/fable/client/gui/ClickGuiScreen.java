@@ -4,8 +4,11 @@ import dev.fable.client.FableClient;
 import dev.fable.client.render.nanovg.NVGRenderer;
 import dev.fable.client.util.SoundManager;
 import net.minecraft.text.Text;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.input.CharInput;
+import net.minecraft.client.input.KeyInput;
 
 public final class ClickGuiScreen extends Screen {
    private final ClickGui gui;
@@ -44,7 +47,10 @@ public final class ClickGuiScreen extends Screen {
    public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
    }
 
-   public boolean mouseClicked(double mouseX, double mouseY, int button) {
+   public boolean mouseClicked(Click click, boolean doubled) {
+      double mouseX = click.x();
+      double mouseY = click.y();
+      int button = click.button();
       int gearX = this.width - 16 - 8;
       int gearY = 8;
       if (button == 0 && mouseX >= gearX && mouseX <= gearX + 16 && mouseY >= gearY && mouseY <= gearY + 16) {
@@ -58,25 +64,26 @@ public final class ClickGuiScreen extends Screen {
          SoundManager.get().click();
       }
 
-      return handled ? true : super.mouseClicked(mouseX, mouseY, button);
+      return handled ? true : super.mouseClicked(click, doubled);
    }
 
-   public boolean mouseReleased(double mouseX, double mouseY, int button) {
-      this.gui.onMouseReleased(mouseX, mouseY, button);
-      return super.mouseReleased(mouseX, mouseY, button);
+   public boolean mouseReleased(Click click) {
+      this.gui.onMouseReleased(click.x(), click.y(), click.button());
+      return super.mouseReleased(click);
    }
 
-   public boolean mouseDragged(double mouseX, double mouseY, int button, double deltaX, double deltaY) {
-      return this.gui.onMouseDragged(mouseX, mouseY, button, deltaX, deltaY) ? true : super.mouseDragged(mouseX, mouseY, button, deltaX, deltaY);
+   public boolean mouseDragged(Click click, double deltaX, double deltaY) {
+      return this.gui.onMouseDragged(click.x(), click.y(), click.button(), deltaX, deltaY) ? true : super.mouseDragged(click, deltaX, deltaY);
    }
 
    public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
       return this.gui.onMouseScrolled(mouseX, mouseY, verticalAmount) ? true : super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
    }
 
-   public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+   public boolean keyPressed(KeyInput input) {
+      int keyCode = input.key();
       if (this.gui.isBinding()) {
-         this.gui.onKeyPressed(keyCode, scanCode, modifiers);
+         this.gui.onKeyPressed(keyCode, input.scancode(), input.modifiers());
          return true;
       }
 
@@ -106,12 +113,12 @@ public final class ClickGuiScreen extends Screen {
          ClickGui.searchQuery = "";
          return true;
       } else {
-         return super.keyPressed(keyCode, scanCode, modifiers);
+         return super.keyPressed(input);
       }
    }
 
-   public boolean charTyped(char code, int modifiers) {
-      return this.gui.charTyped(code, modifiers) ? true : super.charTyped(code, modifiers);
+   public boolean charTyped(CharInput input) {
+      return this.gui.charTyped((char)input.codepoint(), input.modifiers()) ? true : super.charTyped(input);
    }
 
    public void close() {
