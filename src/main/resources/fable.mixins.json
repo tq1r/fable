@@ -6,7 +6,6 @@
   "client": [
     "MinecraftClientMixin",
     "MouseMixin",
-    "WorldRendererMixin",
     "KeyboardMixin",
     "GameRendererMixin",
     "CameraMixin",

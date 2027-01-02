@@ -27,11 +27,13 @@ public class GameRendererMixin {
       }
    }
 
-   @Inject(at = @At(value = "RETURN", ordinal = 1), method = "getFov(Lnet/minecraft/client/render/Camera;FZ)D", cancellable = true)
-   private void onGetFov(Camera camera, float tickDelta, boolean changingFov, CallbackInfoReturnable<Double> cir) {
+   // 1.21.11: getFov returns float (was double on 1.21), single RETURN — descriptor
+   // pinned to the new shape so the AP maps it cleanly.
+   @Inject(at = @At("RETURN"), method = "getFov(Lnet/minecraft/client/render/Camera;FZ)F", cancellable = true, require = 0)
+   private void onGetFov(Camera camera, float tickDelta, boolean changingFov, CallbackInfoReturnable<Float> cir) {
       Zoom zoom = (Zoom)FableClient.MODULES.getByName("Zoom");
-      if (zoom != null && zoom.isZooming()) {
-         cir.setReturnValue(cir.getReturnValueD() / zoom.getCurrentFactor(tickDelta));
+      if (zoom != null && zoom.isEnabled()) {
+         cir.setReturnValue((float)((double)cir.getReturnValue().floatValue() / zoom.getCurrentFactor(tickDelta)));
       }
    }
 
